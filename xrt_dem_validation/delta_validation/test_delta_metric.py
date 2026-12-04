@@ -4,6 +4,7 @@ from delta_metric import (
     compute_delta,
     contribution_band,
     contribution_fractions,
+    count_flat_runs,
     sigma_from_mc,
 )
 
@@ -213,3 +214,42 @@ def test_band_threshold_can_be_changed():
 
     np.testing.assert_array_equal(contribution_band(dem, k, 0.02), [1, 1, 1])
     np.testing.assert_array_equal(contribution_band(dem, k, 0.10), [0, 1, 0])
+
+
+# ---------------------------------------------------------------------------
+# count_flat_runs (diagnostic only)
+# ---------------------------------------------------------------------------
+
+
+def test_flat_runs_exact_and_roundoff():
+    mc = np.array(
+        [
+            [10.0, 10.0, 10.0],  # stuck at XRTpy bound
+            [1e22, 1e22 * (1 + 1e-12), 1e22],  # IDL start with round-off
+            [1e20, 5e21, 3e19],  # a real DEM
+        ]
+    )
+
+    assert count_flat_runs(mc) == 2
+
+
+def test_flat_runs_ignore_non_finite():
+    mc = np.array([[np.inf, 1.0, 1.0], [np.nan, np.nan, np.nan], [5.0, 5.0, 5.0]])
+
+    assert count_flat_runs(mc) == 1
+    assert count_flat_runs(np.full((2, 3), np.inf)) == 0
+
+
+def test_flat_runs_needs_2d_input():
+    with pytest.raises(ValueError, match="must be 2-D"):
+        count_flat_runs(np.ones(5))
+
+
+def test_sigma_keeps_flat_runs():
+    # Eq. 3 as written: flat runs are counted, but NOT dropped from sigma.
+    mc = np.array([[10.0, 10.0], [10.0, 10.0], [1.0, 2.0], [3.0, 4.0]])
+
+    _, n_used = sigma_from_mc(mc)
+
+    assert count_flat_runs(mc) == 2
+    assert n_used == 4

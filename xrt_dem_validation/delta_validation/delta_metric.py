@@ -198,3 +198,38 @@ def contribution_band(dem, forward_matrix, threshold=0.02):
     """
     fractions = contribution_fractions(dem, forward_matrix)
     return np.any(fractions >= threshold, axis=0)
+
+
+def count_flat_runs(mc_dems, rtol=1e-6):
+    """
+    Count Monte Carlo runs that are flat: the same value in every bin.
+
+    A flat run is a solve that never moved, for example stuck at the
+    starting guess (IDL: 1e22) or at the knot bound (XRTpy: 10). This is a
+    diagnostic only: ``sigma_from_mc`` does NOT drop these runs, so Eq. 3
+    is applied exactly as written.
+
+    A run counts as flat if max - min <= rtol * max|value| across its bins.
+    A relative test is used instead of ``==`` because a stuck value can carry
+    tiny round-off that differs from bin to bin.
+
+    Parameters
+    ----------
+    mc_dems : array-like, shape (n_runs, n_T)
+        Monte Carlo DEM solutions (rows 1..N only).
+    rtol : float, optional
+        Relative tolerance for "the same value". Default 1e-6.
+
+    Returns
+    -------
+    int
+        Number of finite runs that are flat. Non-finite runs are not counted.
+    """
+    mc_dems = np.asarray(mc_dems, dtype=float)
+    if mc_dems.ndim != 2:
+        raise ValueError(f"mc_dems must be 2-D (n_runs, n_T); got {mc_dems.shape}")
+
+    finite = mc_dems[np.all(np.isfinite(mc_dems), axis=1)]
+    spread = np.ptp(finite, axis=1)
+    scale = np.max(np.abs(finite), axis=1)
+    return int(np.sum(spread <= rtol * scale))
