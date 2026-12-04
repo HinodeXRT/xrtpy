@@ -181,7 +181,7 @@ def draw_panel(ax, dem_id, bands):
         ha="right",
         va="top",
         fontsize=9,
-        bbox=dict(boxstyle="round", fc="white", ec="0.7", alpha=0.85),
+        bbox={"boxstyle": "round", "fc": "white", "ec": "0.7", "alpha": 0.85},
     )
 
 

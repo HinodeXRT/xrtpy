@@ -201,7 +201,7 @@ def draw_panel(ax, idl_vals, py_vals, title, xlabel):
         ha="right",
         va="top",
         fontsize=10,
-        bbox=dict(boxstyle="round", fc="white", ec="0.7", alpha=0.85),
+        bbox={"boxstyle": "round", "fc": "white", "ec": "0.7", "alpha": 0.85},
     )
 
     ax.set_title(title, fontsize=13)
