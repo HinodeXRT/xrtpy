@@ -95,6 +95,25 @@ def test_flat_base_is_flagged():
     assert row["base_flat"] is True
 
 
+def test_flat_base_with_roundoff_is_flagged():
+    # IDL's stuck base is 1e22 with tiny round-off between bins (DEM 64)
+    truth, base, K = _case([1e22, 1e22 * (1 + 1e-12), 1e22])
+    mc = _mc(np.array([10.0, 20.0, 30.0]), np.ones(3))
+
+    row = score_loaded(9, "idl", truth, base, mc, K, FILTERS)
+
+    assert row["base_flat"] is True
+
+
+def test_failed_base_is_not_called_flat():
+    truth, base, K = _case([np.inf, np.inf, np.inf])
+    mc = _mc(np.array([10.0, 20.0, 30.0]), np.ones(3))
+
+    row = score_loaded(9, "xrtpy", truth, base, mc, K, FILTERS)
+
+    assert row["base_flat"] is False
+
+
 def test_filters_differ_from_K():
     truth, base, K = _case([11.0, 22.0, 33.0])
     mc = _mc(base["dem"], np.ones(3))

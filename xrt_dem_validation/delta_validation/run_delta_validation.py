@@ -119,7 +119,7 @@ def score_loaded(dem_id, solver, truth, base, mc_dems, K, K_filters, threshold=0
         "band_logT": "",
         "worst_bin_logT": np.nan,
         "worst_bin_share": np.nan,
-        "base_flat": bool(np.ptp(base["dem"]) == 0),
+        "base_flat": count_flat_runs(np.atleast_2d(base["dem"])) == 1,
         "forward_check_dex": np.nan,
         "status": "ok",
     }
