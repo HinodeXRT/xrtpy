@@ -77,7 +77,7 @@ def idl_mc():
     with IDL_MC_CSV.open() as f:
         reader = csv.reader(f)
         next(reader)  # header
-        for dem_id, mc_run, chisq in reader:
+        for _dem_id, mc_run, chisq in reader:
             if int(mc_run) >= 1:
                 vals.append(float(chisq))
     return np.array(vals)
