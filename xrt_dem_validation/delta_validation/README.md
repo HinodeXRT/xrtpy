@@ -49,6 +49,7 @@ but never change it.
 | `delta_inputs.py` | Loaders (truth, XRTpy `.npz`, IDL `.sav`), `build_forward_matrix`, `forward_check_dex` |
 | `run_delta_validation.py` | Scores every DEM × solver → `data/delta_results/delta_results.csv` |
 | `plot_delta_checks.py` | One figure per DEM: truth, base, MC median, ±σ, band, worst bin → `plots/delta_validation/dem_checks/` |
+| `plot_chisq_vs_delta.py` | Step 6: log χ²_obs vs log Δ per solver (R, slope), Δ_IDL vs Δ_XRTpy, fit summary and not-plotted CSVs |
 | `test_*.py` | Tests for the files above |
 
 ## Run (from `xrt_dem_validation/`)
@@ -56,6 +57,7 @@ but never change it.
     python delta_validation/run_delta_validation.py              # all DEMs
     python delta_validation/run_delta_validation.py --dem 0 159  # a few
     python delta_validation/plot_delta_checks.py --dem 0 64 103 159
+    python delta_validation/plot_chisq_vs_delta.py
 
 Every run of the run script rewrites the CSV. The plots read the CSV.
 
@@ -89,7 +91,7 @@ Use `python -m ...` so the tools come from the active environment.
 3. [x] 2% band per solver (`contribution_band()`)
 4. [x] Run script: Δ for all 162 DEMs × {XRTpy, IDL} → CSV
 5. [x] Check Δ visually on a few DEMs (`plot_delta_checks.py`)
-6. [ ] Figure 4-style plot: log χ²_obs vs log Δ, with R and slope
+6. [x] Figure 4-style plot: log χ²_obs vs log Δ, with R and slope
 7. [ ] Later, after talking with Kathy: σ around the base or log-space Δ
    as a sensitivity check (separate step)
 
@@ -122,6 +124,44 @@ Use `python -m ...` so the tools come from the active environment.
   medians with that in mind.
 - **XRTpy's responses give 17–30% more signal than IDL's** for the same
   date (thin filters most). Separate from Δ; worth a look with Kathy and Mark.
+
+## Step 6: χ²_obs vs Δ (Dec 2026)
+
+How DEMs appear on the plot:
+
+- Scored, normal base DEM: filled marker, in both fits.
+- Scored, FLAT base DEM: hollow marker. The fit is shown **with and
+  without** them.
+- Not scored (Δ = NaN) or χ² not finite: cannot go on log axes. Counted in
+  the panel title and listed in `data/delta_results/delta_not_plotted.csv`.
+
+R is the Pearson correlation of log10 χ² and log10 Δ; slope and intercept
+come from a straight-line fit in log space.
+
+| | Points | R | Slope |
+|---|---|---|---|
+| XRTpy, all plotted | 126 | +0.14 | +0.21 |
+| XRTpy, normal base only | 104 | −0.08 | −0.22 |
+| IDL, all plotted | 147 | +0.44 | +0.56 |
+| IDL, normal base only | 140 | +0.52 | +0.82 |
+
+- **XRTpy: no relation.** Normal-base χ² runs 5e-4 to ~30 (the intensities
+  are reproduced well), but Δ spans ~1 to 1e4, plus two outliers (1e15,
+  1e20). The 22 flat bases sit at χ² ≈ 1e4 with Δ anywhere from 1e-13 to 1e8.
+- **IDL: a moderate rising trend** in the main cloud (χ² 0.003 to ~100).
+  A few extreme points (e.g. χ² ≈ 4e9, Δ ≈ 3e19) carry much of the fit.
+  Only 7 of IDL's 19 flat bases are plotted; the other 12 are among the
+  15 σ = 0 DEMs (a stuck base usually comes with stuck MC runs).
+- **Δ_IDL vs Δ_XRTpy** (114 DEMs scored by both): IDL smaller in 84,
+  XRTpy smaller in 30. The points form a cross, not a diagonal: the extreme
+  Δ values happen on **different DEMs** for each solver, so the breakdowns
+  are solver-specific, not only a property of Eq. 3.
+- Read the comparison with the earlier findings in mind: stuck MC runs
+  widen σ (mostly IDL), and single-bin domination and flat bases distort Δ
+  (mostly XRTpy). This is a result about Δ as written on this setup.
+- Possible additions for the sensitivity step (not part of Eq. 3 as
+  written): a rank correlation (Spearman), which a few extreme points
+  cannot dominate.
 
 Question for Kathy: for DEMs spanning many orders of magnitude, did you see
 σ ≈ MC median in linear space, and did single edge bins dominate Δ?
