@@ -91,12 +91,7 @@ def read_intensity_file(txt_path: Path):
         stripped = line.strip()
         low = stripped.lower()
 
-        if (
-            low.startswith("dem index")
-            or low.startswith("units")
-            or low.startswith("temperature")
-            or low.startswith("filter")
-        ):
+        if low.startswith(("dem index", "units", "temperature", "filter")):
             continue
 
         parts = stripped.split()
