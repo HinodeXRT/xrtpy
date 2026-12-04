@@ -205,7 +205,7 @@ def main():
     bands = load_bands()
 
     fig, axes = plt.subplots(2, 2, figsize=(11, 8.5), sharex=True, sharey=True)
-    for ax, dem_id in zip(axes.flat, args.dems):
+    for ax, dem_id in zip(axes.flat, args.dems, strict=True):
         draw_panel(ax, dem_id, bands)
 
     for ax in axes[-1, :]:
