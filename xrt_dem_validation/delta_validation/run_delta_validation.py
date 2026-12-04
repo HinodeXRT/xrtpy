@@ -50,7 +50,12 @@ from delta_inputs import (
     load_xrtpy_base,
     load_xrtpy_mc,
 )
-from delta_metric import compute_delta, contribution_band, sigma_from_mc
+from delta_metric import (
+    compute_delta,
+    contribution_band,
+    count_flat_runs,
+    sigma_from_mc,
+)
 
 OUT_CSV = DATA_DIR / "delta_results" / "delta_results.csv"
 
@@ -75,6 +80,7 @@ COLUMNS = [
     "n_temp",
     "chisq_obs",
     "n_mc_used",
+    "n_mc_flat",
     "band_logT",
     "worst_bin_logT",
     "worst_bin_share",
@@ -109,6 +115,7 @@ def score_loaded(dem_id, solver, truth, base, mc_dems, K, K_filters, threshold=0
         "n_temp": 0,
         "chisq_obs": base["chisq"],
         "n_mc_used": 0,
+        "n_mc_flat": count_flat_runs(mc_dems),
         "band_logT": "",
         "worst_bin_logT": np.nan,
         "worst_bin_share": np.nan,
@@ -198,6 +205,8 @@ def print_summary(rows):
         for status, count in Counter(r["status"] for r in mine).most_common():
             print(f"  {count:4d}  {status}")
         print(f"  {sum(r['base_flat'] for r in mine):4d}  base DEM flat")
+        n_flat = sum(r["n_mc_flat"] for r in mine)
+        print(f"  {n_flat:6d}  flat MC runs (kept in sigma, as written)")
         scored = [r for r in mine if np.isfinite(r["delta"])]
         if scored:
             deltas = np.array([r["delta"] for r in scored])
