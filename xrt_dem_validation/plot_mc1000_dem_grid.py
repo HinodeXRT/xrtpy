@@ -69,7 +69,7 @@ def load_bands():
     bands = {}
     if not BANDS_CSV.exists():
         return bands
-    with open(BANDS_CSV) as f:
+    with BANDS_CSV.open() as f:
         for row in csv.DictReader(f):
             temps = [float(x) for x in row["temps"].split()] if row["temps"] else []
             bands[int(row["dem_id"])] = temps

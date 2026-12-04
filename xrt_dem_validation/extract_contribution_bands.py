@@ -97,7 +97,7 @@ def main():
         if temps:
             n_with += 1
 
-    with open(OUT_CSV, "w", newline="") as f:
+    with OUT_CSV.open("w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["dem_id", "n_temps", "temps"])
         for dem_id, temps in sorted(rows):

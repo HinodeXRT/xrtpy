@@ -65,7 +65,7 @@ def xrtpy_base_and_mc():
 # ── IDL loaders (from CSV) ────────────────────────────────────────────────────
 def idl_base():
     vals = []
-    with open(IDL_BASE_CSV) as f:
+    with IDL_BASE_CSV.open() as f:
         for row in csv.DictReader(f):
             vals.append(float(row["chisq"]))
     return np.array(vals)
@@ -74,7 +74,7 @@ def idl_base():
 def idl_mc():
     """All MC chi-square (mc_run >= 1), skipping the base rows."""
     vals = []
-    with open(IDL_MC_CSV) as f:
+    with IDL_MC_CSV.open() as f:
         reader = csv.reader(f)
         next(reader)  # header
         for dem_id, mc_run, chisq in reader:
