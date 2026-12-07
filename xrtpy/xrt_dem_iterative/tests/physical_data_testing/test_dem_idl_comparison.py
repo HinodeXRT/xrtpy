@@ -201,7 +201,7 @@ def test_modeled_intensities_order_of_magnitude(solved):
     log_ratio = np.log10(np.maximum(ratio, 1e-99))
 
     print(f"\n  [{case.label}]  log10(mod/obs):")
-    for f, lr in zip(case.filters, log_ratio):
+    for f, lr in zip(case.filters, log_ratio, strict=True):
         print(f"    {f:<22} {lr:+.3f}{'  ← !' if abs(lr) > 1.0 else ''}")
 
     assert np.all(np.abs(log_ratio) < 2.0), (
@@ -266,7 +266,7 @@ def test_diagnostic_print_full_comparison(solved):
     print(f"  {'Filter':<22} {'Observed':>10} {'Modeled':>10} {'log10(M/O)':>11}")
     print(f"  {'-' * 55}")
     for f, obs, mod in zip(
-        case.filters, case.intensities_array, xrtpy.modeled_intensities
+        case.filters, case.intensities_array, xrtpy.modeled_intensities, strict=True
     ):
         lr = np.log10(max(mod / obs, 1e-99))
         print(

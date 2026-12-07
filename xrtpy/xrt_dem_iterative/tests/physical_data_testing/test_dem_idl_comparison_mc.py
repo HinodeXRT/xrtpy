@@ -269,7 +269,7 @@ def test_idl_mc_loaded_correctly(mc_solved):
 
 def test_xrtpy_mc_produced_correctly(mc_solved):
     """XRTpy MC must have the right shape and no NaNs."""
-    case, idl, xrtpy = mc_solved
+    case, _idl, xrtpy = mc_solved
     expected_shape = (case.mc_runs + 1, len(xrtpy.logT))
     assert xrtpy.mc_dem.shape == expected_shape, (
         f"[{case.label}] mc_dem shape {xrtpy.mc_dem.shape} != {expected_shape}"

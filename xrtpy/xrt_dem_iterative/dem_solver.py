@@ -533,11 +533,9 @@ class XRTDEMIterative:
         """
         # number of bins including endpoints - if default values are used - end value is 26
         self.n_bins = (
-            int(
-                round(
-                    (self._maximum_bound_temperature - self._minimum_bound_temperature)
-                    / self._logarithmic_temperature_step_size
-                )
+            round(
+                (self._maximum_bound_temperature - self._minimum_bound_temperature)
+                / self._logarithmic_temperature_step_size
             )
             + 1
         )

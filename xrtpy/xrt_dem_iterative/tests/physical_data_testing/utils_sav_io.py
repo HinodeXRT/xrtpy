@@ -251,8 +251,6 @@ def load_idl_mc_sav(sav_path: str | Path) -> IDLMCResult:
             f"logT not found in {sav_path.name}. Keys: {sorted(data.keys())}"
         )
 
-    nT = len(logT)
-
     # Load the complete DEM array.
     dem_all = None
     for key in ("dem_out", "dem", "dem0"):
