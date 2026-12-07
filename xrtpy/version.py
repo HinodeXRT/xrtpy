@@ -3,12 +3,12 @@
 from __future__ import annotations
 
 __all__ = [
+    "__commit_id__",
     "__version__",
     "__version_tuple__",
+    "commit_id",
     "version",
     "version_tuple",
-    "__commit_id__",
-    "commit_id",
 ]
 
 version: str
@@ -18,7 +18,7 @@ version_tuple: tuple[int | str, ...]
 commit_id: str | None
 __commit_id__: str | None
 
-__version__ = version = '0.5.2rc1.dev312+g010385e89.d20261110'
-__version_tuple__ = version_tuple = (0, 5, 2, 'rc1', 'dev312', 'g010385e89.d20261110')
+__version__ = version = "0.5.2rc1.dev312+g010385e89.d20261110"
+__version_tuple__ = version_tuple = (0, 5, 2, "rc1", "dev312", "g010385e89.d20261110")
 
-__commit_id__ = commit_id = 'g010385e89'
+__commit_id__ = commit_id = "g010385e89"

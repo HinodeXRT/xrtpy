@@ -3,7 +3,9 @@
 Computes the DEM goodness-of-fit parameter Δ (Reeves & Weber, draft, Eq. 3)
 for the synthetic DEMs, for XRTpy and IDL:
 
-    Δ = (1 / n_temp) * sqrt( Σ (DEM_true − DEM_calc)² / σ² )
+```
+Δ = (1 / n_temp) * sqrt( Σ (DEM_true − DEM_calc)² / σ² )
+```
 
 The sum runs over the "band" bins, and n_temp is the number of band bins.
 
@@ -21,21 +23,23 @@ The sum runs over the "band" bins, and n_temp is the number of band bins.
 
 ## Files
 
-| File | Purpose |
-|---|---|
-| `delta_metric.py` | Δ, σ, band, and flat-run count (no file I/O) |
-| `delta_inputs.py` | Loaders for truth, XRTpy, and IDL files; forward matrix K |
-| `run_delta_validation.py` | Scores every DEM × solver → CSV |
-| `plot_delta_checks.py` | One figure per DEM: truth, base DEM, ±σ, band |
-| `plot_chisq_vs_delta.py` | log χ²_obs vs log Δ per solver (R, slope); Δ_IDL vs Δ_XRTpy |
-| `test_*.py` | Tests |
+| File                      | Purpose                                                     |
+| ------------------------- | ----------------------------------------------------------- |
+| `delta_metric.py`         | Δ, σ, band, and flat-run count (no file I/O)                |
+| `delta_inputs.py`         | Loaders for truth, XRTpy, and IDL files; forward matrix K   |
+| `run_delta_validation.py` | Scores every DEM × solver → CSV                             |
+| `plot_delta_checks.py`    | One figure per DEM: truth, base DEM, ±σ, band               |
+| `plot_chisq_vs_delta.py`  | log χ²_obs vs log Δ per solver (R, slope); Δ_IDL vs Δ_XRTpy |
+| `test_*.py`               | Tests                                                       |
 
 ## Run (from `xrt_dem_validation/`)
 
-    python delta_validation/run_delta_validation.py              # all DEMs
-    python delta_validation/run_delta_validation.py --dem 0 159  # selected DEMs
-    python delta_validation/plot_delta_checks.py --dem 0 159
-    python delta_validation/plot_chisq_vs_delta.py
+```
+python delta_validation/run_delta_validation.py              # all DEMs
+python delta_validation/run_delta_validation.py --dem 0 159  # selected DEMs
+python delta_validation/plot_delta_checks.py --dem 0 159
+python delta_validation/plot_chisq_vs_delta.py
+```
 
 Outputs:
 
@@ -45,20 +49,22 @@ Outputs:
 
 ## CSV columns (`delta_results.csv`)
 
-| Column | Meaning |
-|---|---|
-| `dem_id`, `solver` | DEM index; `xrtpy` or `idl` |
-| `delta`, `n_temp` | Δ and the number of band bins |
-| `chisq_obs` | χ² of the base solve |
-| `n_mc_used` | MC runs used for σ |
-| `n_mc_flat` | MC runs with the same value in every bin (included in σ) |
-| `band_logT` | logT of the band bins |
-| `worst_bin_logT`, `worst_bin_share` | band bin contributing most to the sum, and its share |
-| `base_flat` | base DEM has the same value in every bin |
-| `forward_check_dex` | max \|log10(K·DEM / saved modeled intensity)\| |
-| `status` | `ok`, or why Δ could not be computed |
+| Column                              | Meaning                                                  |
+| ----------------------------------- | -------------------------------------------------------- |
+| `dem_id`, `solver`                  | DEM index; `xrtpy` or `idl`                              |
+| `delta`, `n_temp`                   | Δ and the number of band bins                            |
+| `chisq_obs`                         | χ² of the base solve                                     |
+| `n_mc_used`                         | MC runs used for σ                                       |
+| `n_mc_flat`                         | MC runs with the same value in every bin (included in σ) |
+| `band_logT`                         | logT of the band bins                                    |
+| `worst_bin_logT`, `worst_bin_share` | band bin contributing most to the sum, and its share     |
+| `base_flat`                         | base DEM has the same value in every bin                 |
+| `forward_check_dex`                 | max \|log10(K·DEM / saved modeled intensity)\|           |
+| `status`                            | `ok`, or why Δ could not be computed                     |
 
 ## Tests
 
-    python -m pytest delta_validation -v
-    python -m ruff check delta_validation
+```
+python -m pytest delta_validation -v
+python -m ruff check delta_validation
+```
