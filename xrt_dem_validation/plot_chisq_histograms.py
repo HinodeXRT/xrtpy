@@ -66,8 +66,7 @@ def xrtpy_base_and_mc():
 def idl_base():
     vals = []
     with IDL_BASE_CSV.open() as f:
-        for row in csv.DictReader(f):
-            vals.append(float(row["chisq"]))
+        vals.extend(float(row["chisq"]) for row in csv.DictReader(f))
     return np.array(vals)
 
 

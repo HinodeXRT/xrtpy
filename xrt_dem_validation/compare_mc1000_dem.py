@@ -345,15 +345,15 @@ def build_chisq_tables(
             len(xrtpy["chisq_mc"]),
         )
 
-        for run_index in range(n_runs):
-            long_rows.append(
-                {
-                    "dem_id": dem_id,
-                    "run": run_index + 1,
-                    "chisq_idl": idl["chisq_mc"][run_index],
-                    "chisq_xrtpy": xrtpy["chisq_mc"][run_index],
-                }
-            )
+        long_rows.extend(
+            {
+                "dem_id": dem_id,
+                "run": run_index + 1,
+                "chisq_idl": idl["chisq_mc"][run_index],
+                "chisq_xrtpy": xrtpy["chisq_mc"][run_index],
+            }
+            for run_index in range(n_runs)
+        )
 
         summary_rows.append(
             {

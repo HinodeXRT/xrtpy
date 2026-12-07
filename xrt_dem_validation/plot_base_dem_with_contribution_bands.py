@@ -87,10 +87,7 @@ def _runs_by_T(dem, nT):
 
 
 def _decode(arr):
-    out = []
-    for x in np.atleast_1d(arr):
-        out.append(x.decode() if isinstance(x, bytes) else str(x))
-    return out
+    return [x.decode() if isinstance(x, bytes) else str(x) for x in np.atleast_1d(arr)]
 
 
 def load_bands():
