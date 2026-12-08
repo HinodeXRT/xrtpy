@@ -7,12 +7,12 @@ New Features
   implementation of the IDL routine :file:`xrt_dem_iterative2.pro`. This solver
   uses spline-parameterized DEM curves and iterative least-squares fitting to
   infer the DEM from Hinode/XRT multi-filter
-  observations. (`#PR <https://github.com/HinodeXRT/xrtpy/pull/PR>`__)
+  observations. (`#367 <https://github.com/HinodeXRT/xrtpy/pull/367>`__)
 - Added Monte Carlo uncertainty estimation to the DEM solver through the
   ``monte_carlo_runs`` parameter. Perturbed intensity realizations are used
   to estimate the spread in :math:`\mathrm{DEM}(T)`.
 - Added support for user-supplied intensity uncertainties through the
-  ``intensity_errors`` parameter. If not provided, the default uncertainty is
+  ``intensity_uncertainties`` parameter. If not provided, the default uncertainty is
   ``max(0.03 * intensity, 2 DN/s/pix)``, matching the IDL behavior.
 - Added ``plot_dem()`` and ``plot_dem_mc()`` methods to
   :class:`~xrtpy.xrt_dem_iterative.XRTDEMIterative` for visualizing the base
@@ -45,4 +45,4 @@ Compatibility
 - Requires Python 3.11 or later.
 - Added support for Python 3.14. (`#401
   <https://github.com/HinodeXRT/xrtpy/pull/401>`__)
-- Added dependencies on ``lmfit`` and ``scipy``.
+- Added a dependency on ``lmfit``.
