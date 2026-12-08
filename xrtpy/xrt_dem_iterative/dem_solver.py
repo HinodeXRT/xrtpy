@@ -670,8 +670,9 @@ class XRTDEMIterative:
 
             log10(DEM(T)) = 1.0  for all temperature bins
 
-        which corresponds to DEM(T) = 1 in arbitrary units. This reproduces the
-        IDL initial condition exactly.
+        which corresponds to DEM(T) = 10 in the solver's scaled units, i.e.
+        10 * normalization_factor = 1e22 cm^-5 K^-1 with the default
+        normalization. This reproduces the IDL initial condition exactly.
 
         Parameters
         ----------
