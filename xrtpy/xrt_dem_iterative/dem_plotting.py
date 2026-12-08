@@ -5,6 +5,7 @@ __all__ = [
 
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib.lines import Line2D
 
 
 def _build_filter_str(filters, max_filters=6):
@@ -178,9 +179,10 @@ def plot_dem_mc(
 
     # Legend
     if has_mc and N > 0 and mc_handle is not None:
-        mc_handle.set_alpha(1.0)  # full opacity for the legend swatch
+        # Separate legend swatch at full opacity; leaves the plotted MC curve unchanged
+        mc_legend = Line2D([], [], color=mc_color, linewidth=lw_mc)
         ax.legend(
-            handles=[base_handle, mc_handle],
+            handles=[base_handle, mc_legend],
             labels=["Base DEM", f"MC realizations (N={N})"],
         )
     else:
