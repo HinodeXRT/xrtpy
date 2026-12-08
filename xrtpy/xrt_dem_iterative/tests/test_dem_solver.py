@@ -705,6 +705,24 @@ def test_init_rejects_non_positive_step_size():
         )
 
 
+def test_init_rejects_step_that_does_not_divide_range():
+    """A step that does not divide the logT range evenly must raise ValueError.
+    E.g. [5.5, 8.0] with step=0.3 → 8.33 steps; the grid would otherwise be
+    built with a different spacing (0.3125) than the step used in dlnT (0.3).
+    """
+    filters = ["Al-poly", "Ti-poly"]
+    intensities = np.array([500.0, 800.0])
+    responses = generate_temperature_responses(filters, "2012-10-27T00:00:00")
+
+    with pytest.raises(ValueError, match="whole multiple"):
+        XRTDEMIterative(
+            filters,
+            intensities,
+            responses,
+            logarithmic_temperature_step_size=0.3,
+        )
+
+
 def test_init_rejects_temperature_range_outside_response():
     """Requesting logT outside response bounds must raise ValueError.
     Expected: ValueError explaining the mismatch and hinting at valid range.

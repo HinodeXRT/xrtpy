@@ -131,6 +131,17 @@ class XRTDEMIterative:
                 "logarithmic_temperature_step_size must be a positive scalar."
             )
 
+        # The grid must land exactly on maximum_bound_temperature; otherwise
+        # create_logT_grid() would silently use a different step than dlogT.
+        n_steps = (
+            self._maximum_bound_temperature - self._minimum_bound_temperature
+        ) / self._logarithmic_temperature_step_size
+        if not np.isclose(n_steps, round(n_steps), rtol=0, atol=1e-6):
+            raise ValueError(
+                "(maximum_bound_temperature - minimum_bound_temperature) must be a "
+                "whole multiple of logarithmic_temperature_step_size."
+            )
+
         n_pts = (
             int(
                 np.floor(
