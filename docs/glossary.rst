@@ -23,9 +23,8 @@ Glossary
       where :math:`I_i^{\mathrm{model}}` is the intensity predicted by the DEM forward
       model for filter :math:`i`, :math:`I_i^{\mathrm{obs}}` is the observed intensity,
       and :math:`\sigma_i` is the intensity uncertainty. A lower :math:`\chi^2` indicates
-      a better fit. In :class:`~xrtpy.xrt_dem_iterative.XRTDEMIterative`, the
-      :math:`\chi^2` of the observations is also a useful proxy for how well the recovered
-      DEM matches the true DEM.
+      a better fit. Because DEM inversion is ill-posed, a low :math:`\chi^2` shows that
+      the DEM reproduces the observations, but not that it matches the true DEM.
 
    Deconvolution
       A numerical image processing technique used to correct for the blurring caused by the telescope's Point Spread Function (PSF), improving sharpness and visibility of fine structures.
@@ -85,13 +84,13 @@ Glossary
    Spline Knots
       Selected temperature locations used to parameterize the DEM curve in
       :class:`~xrtpy.xrt_dem_iterative.XRTDEMIterative`. The DEM is represented
-      by a cubic spline, with the DEM values at a small number of knot locations
+      by a cubic spline, with the :math:`\log_{10}(\mathrm{DEM})` values at a small number of knot locations
       in :math:`\log_{10}(T)` space optimized during fitting. The number of knots
       is set to
 
       .. math::
 
-         \min\left(N_{\mathrm{filters}} - 1,\, 7\right),
+         \min\left(\max\left(N_{\mathrm{filters}} - 1,\, 1\right),\, 7\right),
 
       which limits the number of fitted spline parameters relative to the
       available observational constraints and matches the behavior of the IDL

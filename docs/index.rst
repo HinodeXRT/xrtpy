@@ -44,7 +44,7 @@ Whether you're conducting research or just beginning to explore the world of X-r
 Published Work
 --------------
 
-The following paper describes the XRTpy package and its initial release- v0.4.0:
+The following paper describes the XRTpy package as of v0.4.0:
 
 :cite:p:`velasquez:2024`
 
