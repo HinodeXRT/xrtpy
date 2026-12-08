@@ -95,7 +95,9 @@ LogT grid construction
 The solver constructs a uniformly spaced grid in :math:`\log_{10}(T)` between
 ``minimum_bound_temperature`` and ``maximum_bound_temperature`` using
 ``logarithmic_temperature_step_size``. The linear temperature grid is then computed as
-:math:`T = 10^{\log_{10}(T)}` (Kelvin).
+:math:`T = 10^{\log_{10}(T)}` (Kelvin). The range
+``maximum_bound_temperature - minimum_bound_temperature`` must be a whole
+multiple of ``logarithmic_temperature_step_size``; otherwise a ``ValueError`` is raised.
 
 .. rubric:: Notes
 
@@ -192,7 +194,7 @@ SolarSoft/IDL routine `xrt_dem_iterative2.pro <https://hesperia.gsfc.nasa.gov/ss
 Small numerical differences between the Python and IDL implementations can arise due to:
 
 * Different interpolation choices (``scipy.interpolate.CubicSpline`` with natural boundary conditions in Python versus IDL's tension spline with :math:`\sigma = 1.0`).
-* Response interpolation: IDL uses linear interpolation (``interpol``) to place the temperature responses onto the solver grid, while XRTpy uses ``scipy.interpolate.CubicSpline``. This can produce small but systematic differences in the response matrix, particularly where the response curve changes rapidly with temperature.
+* Temperature responses: XRTpy computes its own filter temperature responses, which for the same observation date can differ from the SolarSoft/IDL responses. Both codes interpolate the responses linearly onto the solver grid.
 * Differences in optimization libraries (`lmfit <https://lmfit.github.io/lmfit-py/>`__ versus IDL `MPFIT <https://www.nv5geospatialsoftware.com/docs/mpfit.html>`__).
 * Floating-point rounding and platform-specific details.
 
@@ -203,7 +205,6 @@ Users should expect the following when comparing XRTpy and IDL results:
 
 * **General agreement:** For well-constrained temperature bins (where the observed filters have strong sensitivity), the two implementations typically agree within a few percent.
 * **Low-emission temperature ranges:** At temperatures where little plasma is present - particularly at the cool and hot ends of the grid — relative differences tend to be larger. In these bins the DEM is poorly constrained by the data and the two optimizers may converge to different local minima.
-* **Response interpolation:** IDL uses linear interpolation (``interpol``) to place the temperature responses onto the solver grid, while XRTpy uses ``scipy.interpolate.CubicSpline``. This can produce small but systematic differences in the response matrix, particularly where the response curve changes rapidly with temperature.
 * **Optimizer sensitivity:** Because ``lmfit`` and IDL's ``MPFIT`` use different convergence criteria and step-size heuristics, solutions can diverge in cases where the chi-square surface has multiple shallow minima, such as observations with a complex multi-temperature structure.
 * **Monte Carlo spread as a guide:** A practical way to assess whether a difference between IDL and XRTpy is significant is to compare it against the Monte Carlo uncertainty spread. If the IDL solution falls within the XRTpy MC envelope (or vice versa), the difference is within the natural uncertainty of the inversion.
 
@@ -263,7 +264,8 @@ curves provides an estimate of the uncertainty in :math:`DEM(T)`.
 Extended example with options
 -----------------------------
 Below is an extended example showing additional constructor options.
-The values shown match the current defaults and are written out for clarity.
+The values shown match the current defaults, except ``monte_carlo_runs``,
+and are written out for clarity.
 
 .. code-block:: python
 
@@ -308,8 +310,8 @@ References
 The following references provide background on the Hinode/XRT instrument and
 its use in coronal diagnostics:
 
-- Golub, L., et al. (2004), Solar Physics, 243, 63. :cite:p:`golub:2004`
-- Weber, M. A., et al. (2004), Astrophysical Journal, 605, 528. :cite:p:`weber:2004`
+- :cite:t:`golub:2004`: DEM analysis with the X-Ray Telescope (XRT) for Solar-B.
+- :cite:t:`weber:2004`: Temperature diagnostics with multichannel imaging telescopes.
 
 Notes and warnings
 ------------------
