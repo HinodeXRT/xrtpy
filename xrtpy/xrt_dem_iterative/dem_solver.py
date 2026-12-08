@@ -282,7 +282,6 @@ class XRTDEMIterative:
 
         # 6) grid range inside every response
         for r in self.responses:
-            # logT_grid = np.log10(r.temperature.value)
             logT_grid = np.log10(r.temperature.to_value(u.K))
             if not (
                 self._minimum_bound_temperature >= logT_grid.min()
@@ -467,20 +466,8 @@ class XRTDEMIterative:
                     "See: https://hesperia.gsfc.nasa.gov/ssw/hinode/xrt/idl/util/xrt_dem_iterative2.pro\n\n"
                 ),
                 category=UserWarning,
-                stacklevel=2,  # 1
+                stacklevel=2,
             )
-
-        # JoyRemove - April 24,2026
-        # if not self._using_estimated_uncertainty:
-        #     print(
-        #         "\n"
-        #         + "=" * 72
-        #         + "\nWARNING: No intensity uncertainties were provided.\n"
-        #         "Using the default uncertainty model:\n"
-        #         f"    relative_uncertainty          = {self.relative_uncertainty}\n"
-        #         f"    min_observational_uncertainty = "
-        #         f"{self.min_observational_uncertainty.value} DN/s\n" + "=" * 72 + "\n"
-        #     )
 
         self._using_estimated_uncertainty = True
 
@@ -554,7 +541,6 @@ class XRTDEMIterative:
         # This matches the IDL temperature grid exactly. self.logT & self.T.
         # inclusive logT grid (IDL-style regular grid)
         # Units = 'log K. Runs from minimum_bound_temperature to Max_T with bin-width = DT
-        # SELFNOTEJOY- Do we need to add units - current holds no units- it's working correctly - Should this on the Test as well?- I don't think it- it's noted in IDL but used with units
 
         # np.linspace over np.arange - simple reproduces that reliably:endpoint included, exact number of bins, and no accumulating floating-point drift - Best match to IDL
         self.logT = np.linspace(
@@ -625,7 +611,6 @@ class XRTDEMIterative:
             rows.append(interp_func(self.logT))
 
         self.interpolated_responses = rows
-        # self._response_matrix = np.vstack(rows).astype(float) #JOY-UPDATED-JULY16
         self._response_matrix = np.maximum(np.vstack(rows).astype(float), 0.0)
 
         # Store the physical unit for clarity
@@ -766,8 +751,7 @@ class XRTDEMIterative:
         else:
             self._raw_estimated_dem_peaks = (np.array([]), np.array([]))
 
-        est_log_dem_on_grid = np.ones_like(self.logT)  # March2026
-        # est_log_dem_on_grid = np.zeros_like(self.logT) #Old
+        est_log_dem_on_grid = np.ones_like(self.logT)
 
         # Return the initial first guessed DEM
         # Store for later use by the solver
@@ -799,7 +783,7 @@ class XRTDEMIterative:
         # Number of channels
         n_line = len(self._observed_intensities)
 
-        # IDL: n_spl = min(n_line - 1, 7)  - Make this a keyword in the class so use can tune it?
+        # IDL: n_spl = min(n_line - 1, 7)
         self.n_spl = min(max(n_line - 1, 1), 7)
 
         # Weights and abundances (IDL sets all =1)
@@ -838,16 +822,6 @@ class XRTDEMIterative:
 
         params = Parameters()
 
-        # for i, val in enumerate(self.spline_log_dem):
-        #     # Start each knot from the IDL flat initial guess
-        #     # (log10 scaled DEM = 1.0), as xrt_dem_iter_solver line 233 does.
-        #     params.add(
-        #         f"knot_{i}",
-        #         value=float(val),
-        #         min=-20.0,
-        #         max=None,
-        #         vary=True,
-        #     )
         for i in range(self.n_spl):
             params.add(
                 f"knot_{i}",
@@ -855,14 +829,6 @@ class XRTDEMIterative:
                 min=-20.0,
                 vary=True,
             )
-        #     #MayJOY
-        # params.add(
-        #     f"knot_{i}",
-        #     value=0.0,
-        #     min=-20.0,
-        #     max=None,
-        #     vary=True
-        #     )
 
         return params
 
@@ -881,7 +847,6 @@ class XRTDEMIterative:
             log_dem = cs(self.logT)
 
         log_dem = np.clip(log_dem, -300.0, 300.0)
-        # log_dem = np.clip(log_dem, -20.0, 300.0) #Debugging - too forced
         dem = 10.0**log_dem
         return dem
 
@@ -914,17 +879,11 @@ class XRTDEMIterative:
         # 4. Residuals = (i_mod - y_obs) * weights / sigma
         residuals = (i_mod - y_scaled) * self.weights / sigma_scaled
 
-        # # chi^2 history, mostly for debugging
+        # chi^2 history, mostly for debugging
         chi2_val = np.sum(residuals**2)
-        # JOY March 2026
         if not hasattr(self, "_iteration_chi2"):
             self._iteration_chi2 = []
         self._iteration_chi2.append(chi2_val)
-
-        # chi2_val = np.sum(residuals**2)
-        # if not hasattr(self, "_iteration_chi2"):
-        #     self._iteration_chi2 = []
-        # self._iteration_chi2.append(chi2_val)
 
         return residuals
 
@@ -951,7 +910,7 @@ class XRTDEMIterative:
         # 3. initial guess (log10 DEM_model on grid)
         init_log_dem = self._estimate_initial_dem()  # flat ~ 1.0 in IDL
         self._initial_log_dem = init_log_dem
-        self._iteration_chi2 = []  # reset chi2 history for this solve pass JOY March 2026
+        self._iteration_chi2 = []  # reset chi2 history for this solve pass
 
         # 4. spline system using that initial guess
         self._prepare_spline_system()
@@ -962,20 +921,10 @@ class XRTDEMIterative:
         result = minimize(
             self._residuals, params0, max_nfev=self._max_iterations
         )  # method='leastsq'
-        # ########### JOY-UPDATED_July16
-        # # 5. run minimizer
-        # # IDL MPFIT's MAXITER caps LM *iterations*; lmfit's max_nfev caps
-        # # *function evaluations*. Each LM iteration costs ~(n_spl + 1)
-        # # evaluations (one per parameter for the Jacobian, plus the step),
-        # # so scale max_nfev to make max_iterations behave like MAXITER.
-        # result = minimize(
-        #     self._residuals,
-        #     params0,
-        #     max_nfev=self._max_iterations * (self.n_spl + 1),
-        # )  # method='leastsq' (default), analogous to IDL MPFIT
-        # ###############
+        # Note: lmfit's max_nfev caps function evaluations, while IDL MPFIT's
+        # MAXITER caps iterations (each costs about n_spl + 1 evaluations).
 
-        # THIS is the critical part – use *result.params*, not params0 <<<
+        # Use the fitted values (result.params), not the starting values (params0).
         dem_model = self._reconstruct_dem_from_knots(result.params)  # DEM_model(T)
         dem_phys = dem_model * nf
 
@@ -1045,7 +994,6 @@ class XRTDEMIterative:
         )
 
         # Store base solution
-        # self.logT_solution = self.logT.copy()  # alias - REMOVE after testing
         self.dem = dem_base  # [cm^-5 K^-1]
         self.chisq = chisq_base  # chi-square
         self.modeled_intensities = mod_base  # [DN/s/pix]
