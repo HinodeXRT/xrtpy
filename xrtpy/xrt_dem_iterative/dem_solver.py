@@ -1201,10 +1201,7 @@ class XRTDEMIterative:
         if hasattr(self, "mc_dem"):
             N = self.mc_dem.shape[0] - 1
             print(f" MC realizations:         {N}")
-            if N > 0:
-                mc_only = self.mc_dem[1:]  # (N, nT)
-                np.log10(np.clip(mc_only, 1e-99, None))
-            else:
+            if N == 0:
                 print(" MC array allocated but N=0 (no Monte Carlo runs performed).")
         else:
             print(" No Monte Carlo results available.")
