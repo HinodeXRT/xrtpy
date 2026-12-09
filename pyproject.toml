@@ -105,22 +105,6 @@ build-backend.source-include = [
 ]
 build-backend.wheel-exclude = [ "xrtpy/*/tests" ]
 
-[tool.ruff]
-target-version = "py311"
-lint.ignore = []
-lint.per-file-ignores."xrtpy/xrt_dem_iterative/**/*.py" = [
-  "B905",
-  "BLE001",
-  "C408",
-  "F841",
-  "FBT003",
-  "ICN001",
-  "PLC0415",
-  "PT006"
-]
-lint.per-file-ignores."xrtpy/xrt_dem_iterative/test/utils_sav_io.py" = [ "N815", "PERF203" ]
-lint.per-file-ignores."xrtpy/xrt_dem_iterative/utils_sav_io.py" = [ "N815", "PERF203" ]
-
 [tool.codespell]
 ignore-words-list = """
 4rd,
@@ -170,7 +154,6 @@ ini_options.xfail_strict = true
 [tool.coverage]
 run.source = [ "xrtpy" ]
 run.omit = [
-  "xrtpy/xrt_dem_iterative/tests/physical_data_plot_scripts/*",
   "xrtpy/xrt_dem_iterative/tests/physical_data_testing/*",
 ]
 run.branch = true
