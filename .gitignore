@@ -148,5 +148,3 @@ dmypy.json
 
 # local directory
 idl_routines/
-
-/uv.lock
