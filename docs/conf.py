@@ -230,6 +230,7 @@ html_sidebars = {
     "feedback_communication*": [],
     "contributing*": [],
     "code_of_conduct*": [],
+    "dem_overview*": [],
 }
 # Add any paths that contain custom static files (such as style sheets) here,
 # relative to this directory. They are copied after the builtin static files,
