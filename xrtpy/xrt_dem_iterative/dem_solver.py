@@ -437,7 +437,7 @@ class XRTDEMIterative:
     @property
     def intensity_uncertainties(self) -> u.Quantity:
         """
-        Return the intensity uncertainty values.
+        Return the intensity uncertainty values as a `~astropy.units.Quantity`.
 
         If the user supplied intensity_uncertainties, those values are returned.
         Otherwise a default model is used:
@@ -445,10 +445,9 @@ class XRTDEMIterative:
             sigma = max(0.03 * intensity, 2 DN/s/pix)
 
         This behavior mirrors the default uncertainty logic of the IDL routine
-        xrt_dem_iterative2.pro.
+        :file:`xrt_dem_iterative2.pro`.
 
-        `~astropy.units.Quantity`
-        Intensity uncertainties in DN/s for each filter.
+        Intensity uncertainties are in DN/s for each filter.
 
         For details, see:
         https://hesperia.gsfc.nasa.gov/ssw/hinode/xrt/idl/util/xrt_dem_iterative2.pro
@@ -960,8 +959,6 @@ class XRTDEMIterative:
             Chi-square of the base fit (sum of squared residuals).
         modeled_intensities : ndarray (n_channels,)
             Best-fit modeled intensities in [DN s^-1 pix^-1].
-        _base_fit_result : lmfit.MinimizerResult
-            Full lmfit result object for diagnostics.
 
         Monte Carlo products
         --------------------
