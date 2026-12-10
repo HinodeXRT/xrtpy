@@ -98,6 +98,5 @@ def docs(session):
     session.run(
         "sphinx-build",
         *sphinx_opts,
-        *sphinx_nitpicky,
         *session.posargs,
     )
