@@ -373,7 +373,7 @@ class XRTDEMIterative:
         -------
         `~astropy.units.Quantity`
             Intensities in DN/s/pix for each filter channel.
-            Where "pix" means a one-arcsecond, full -resolution XRT pixel.
+            Where "pix" means a one-arcsecond, full-resolution XRT pixel.
         """
         return self._observed_intensities * (u.DN / u.s)
 
