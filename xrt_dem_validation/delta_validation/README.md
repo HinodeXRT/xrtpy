@@ -30,7 +30,7 @@ The sum runs over the "band" bins, and n_temp is the number of band bins.
 | `run_delta_validation.py` | Scores every DEM × solver → CSV                             |
 | `plot_delta_checks.py`    | One figure per DEM: truth, base DEM, ±σ, band               |
 | `plot_chisq_vs_delta.py`  | log χ²_obs vs log Δ per solver (R, slope); Δ_IDL vs Δ_XRTpy |
-| `test_*.py`               | Tests                                                       |
+| `check_*.py`              | Tests (named `check_` so the main pytest run skips them)    |
 
 ## Run (from `xrt_dem_validation/`)
 
@@ -65,6 +65,6 @@ Outputs:
 ## Tests
 
 ```
-python -m pytest delta_validation -v
+python -m pytest delta_validation/check_*.py -v
 python -m ruff check delta_validation
 ```
