@@ -80,6 +80,17 @@ def build(session: nox.Session) -> None:
     session.run("twine", "check", "dist/*", *session.posargs)
 
 
+sphinx_opts: tuple[str, ...] = (
+    "docs",
+    "docs/_build/html",
+    "-W",
+    "--keep-going",
+    "-b",
+    "html",
+    "-n",
+)
+
+
 @nox.session(python=docpython)
 def docs(session):
     """
@@ -87,16 +98,17 @@ def docs(session):
 
     This session may require installation of pandoc and graphviz.
     """
-    sphinx_paths = ["docs", "docs/_build/html"]
-    sphinx_fail_on_warnings = ["-W", "--keep-going"]
-    sphinx_builder = ["-b", "html"]
-    sphinx_nitpicky = ["-n"]
-    sphinx_opts = (
-        sphinx_paths + sphinx_fail_on_warnings + sphinx_builder + sphinx_nitpicky
-    )
     session.install(".[docs]")
-    session.run(
-        "sphinx-build",
-        *sphinx_opts,
-        *session.posargs,
-    )
+    session.run("sphinx-build", *sphinx_opts, *session.posargs)
+
+
+@nox.session(python=docpython, name="docs-no-examples")
+def docs_no_examples(session):
+    """
+    Build documentation with Sphinx without running the gallery examples.
+
+    This is much faster than the ``docs`` session and needs no data downloads.
+    Examples that have not been run before appear without their output.
+    """
+    session.install(".[docs]")
+    session.run("sphinx-build", *sphinx_opts, "-D", "plot_gallery=0", *session.posargs)
