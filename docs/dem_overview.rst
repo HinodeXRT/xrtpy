@@ -198,7 +198,7 @@ Small numerical differences between the Python and IDL implementations can arise
 * Differences in optimization libraries (`lmfit <https://lmfit.github.io/lmfit-py/>`__ versus IDL `MPFIT <https://www.nv5geospatialsoftware.com/docs/mpfit.html>`__).
 * Floating-point rounding and platform-specific details.
 
-Within these limits,git push the Python implementation is intended to produce
+Within these limits, the Python implementation is intended to produce
 results that are consistent with the IDL tool.
 
 Users should expect the following when comparing XRTpy and IDL results:
