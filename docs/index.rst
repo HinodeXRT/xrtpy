@@ -18,7 +18,7 @@ Whether you're conducting research or just beginning to explore the world of X-r
 
    **New in v0.6.0:** XRTpy now includes
    :class:`~xrtpy.xrt_dem_iterative.XRTDEMIterative`, a Python implementation
-   of the IDL routine ``xrt_dem_iterative2.pro`` for computing Differential
+   of the IDL routine :file:`xrt_dem_iterative2.pro` for computing Differential
    Emission Measures from Hinode/XRT observations. See :ref:`xrtpy-dem-overview`
    and the :ref:`changelog <xrtpy-changelog>` for details.
 
