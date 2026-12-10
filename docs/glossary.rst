@@ -94,7 +94,7 @@ Glossary
 
       which limits the number of fitted spline parameters relative to the
       available observational constraints and matches the behavior of the IDL
-      routine ``xrt_dem_iterative2.pro``.
+      routine :file:`xrt_dem_iterative2.pro`.
 
    Temperature Response
       The expected response of the instrument to isothermal plasma as a function of temperature, given in units of DN cm\ :sup:`5` s\ :sup:`−1` pix\ :sup:`−1` for each filter channel. Calculated using CHIANTI atomic models and user-defined abundances.
