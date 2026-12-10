@@ -229,7 +229,7 @@ class XRTDEMIterative:
 
     def validate_inputs(self) -> None:
         """
-        Validate user-provided inputs. Raises ValueError on any issue.
+        Validate user-provided inputs. Raises `ValueError` on any issue.
 
         Intentionally separate from __init__ so tests and users can construct
         the object first, then explicitly validate (matches test expectations).
