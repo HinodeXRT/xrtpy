@@ -80,3 +80,6 @@ ignore = [
 "xrt_dem_validation/*" = [
   "INP001",  # Implicit-namespace-package. Standalone validation scripts, not a package.
 ]
+
+[lint.isort]
+known-first-party = ["xrtpy"]
