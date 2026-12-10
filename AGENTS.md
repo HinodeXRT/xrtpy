@@ -9,8 +9,8 @@ XRTpy analyzes observations from the X-Ray Telescope (XRT) on the Hinode spacecr
 nox (with the uv backend) runs tests, linting, builds and docs, the same way CI does (`.github/workflows/ci.yml`).
 
 ```sh
-nox -s 'tests-3.13(all)'          # full test suite (also: (cov), (lowest-direct))
-nox -s 'tests-3.13(all)' -- xrtpy/response/tests/test_channel.py::test_name  # one test
+nox -s 'tests-3.15(all)'          # full test suite (also: (cov), (lowest-direct))
+nox -s 'tests-3.15(all)' -- xrtpy/response/tests/test_channel.py::test_name  # one test
 nox -s lint                       # all pre-commit hooks on all files
 nox -s docs                       # Sphinx with -W -n (warnings and nitpicky refs are errors)
 nox -s build                      # uv build + twine check
