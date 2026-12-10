@@ -253,8 +253,9 @@ graphviz_dot_args = [
 
 sphinx_gallery_conf = {
     "backreferences_dir": Path("generated") / "modules",
-    # Temporarily don't execute sorting_data.py: it downloads over 60 files from
-    # the VSO, which takes about 25 minutes or fails when the archive is slow.
+    # Don't execute sorting_data.py: it downloads 65 files from the VSO, which
+    # can take about 25 minutes or fail when the archive is slow. The example
+    # shows animations made beforehand instead (in docs/_static/images).
     "filename_pattern": r"^((?!skip_|sorting_data\.py).)*$",
     "examples_dirs": Path("..") / "examples",
     "within_subsection_order": "ExampleTitleSortKey",
