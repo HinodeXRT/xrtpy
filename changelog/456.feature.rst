@@ -1,0 +1,5 @@
+Sped up `~xrtpy.xrt_dem_iterative.XRTDEMIterative.solve` by about a factor of five by evaluating
+the DEM spline with a precomputed basis matrix instead of constructing a new
+`~scipy.interpolate.CubicSpline` for each residual evaluation. Fitted results can differ
+slightly from before in poorly constrained cases, because the fit amplifies floating-point
+roundoff.
