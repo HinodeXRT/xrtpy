@@ -36,6 +36,7 @@ repos:
   - id: check-illegal-windows-names
   - id: name-tests-test
     args: [--pytest-test-first]
+    exclude: utils_sav_io\.py$
   - id: detect-private-key
   - id: fix-byte-order-marker
   - id: mixed-line-ending
