@@ -46,5 +46,8 @@ Most tests compare XRTpy output against reference values produced by SolarSoft I
 - Supported Python is `>=3.11`. CI tests 3.11 (lowest-direct dependency resolution) through 3.15.
 - The version is set statically in `pyproject.toml` (build backend `uv_build`); `xrtpy.__version__` comes from `importlib.metadata`.
 - New package data files go inside the package directory; `uv_build` includes them automatically. Package tests are excluded from the wheel.
-- Changelog entries go in `changelog/<PR number>.<type>.rst` as one or more lines of RST. Types used so far: `feature`, `bugfix`, `removal`, `doc`, `internal`. Released notes live in `docs/changelog/<version>.rst`; there is no towncrier configuration.
+- Add changelog entries directly to `docs/changelog/<version>.rst` for the upcoming release, where `<version>` is the `version` in `pyproject.toml` (a workflow bumps it to the next development version after each release). Don't add files to `changelog/`.
+  - Put each entry as a bullet under the matching section heading in that file (such as "New Features", "Bug Fixes", "Deprecations and Removals", "Documentation Updates" or "Testing and Infrastructure"), adding the section if needed.
+  - End each entry with a link to its pull request, like `` (`#367 <https://github.com/HinodeXRT/xrtpy/pull/367>`__) ``.
+  - If the file doesn't exist yet, create it with the title `XRTpy v<version>` and add it to the top of the toctree in `docs/changelog/index.rst`.
 - pre-commit runs ruff (check and format), codespell, typos, blacken-docs, sphinx-lint, mdformat and pyproject-fmt. Add spelling false positives to `[tool.codespell]` in `pyproject.toml` or to `_typos.toml`. The `name-tests-test` hook requires test files to be named `test_*.py`.
