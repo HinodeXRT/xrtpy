@@ -39,6 +39,8 @@ Testing and Infrastructure
 - Added Python 3.14 to the supported Python versions and continuous
   integration test matrix. (`#401
   <https://github.com/HinodeXRT/xrtpy/pull/401>`__)
+- Added :file:`AGENTS.md` with guidance for AI coding agents. (`#455
+  <https://github.com/HinodeXRT/xrtpy/pull/455>`__)
 
 Compatibility
 -------------
