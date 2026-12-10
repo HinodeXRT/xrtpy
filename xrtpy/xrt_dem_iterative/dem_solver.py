@@ -24,13 +24,13 @@ class XRTDEMIterative:
 
     Parameters
     ----------
-    observed_channel : str or list of str, required
+    observed_channel : str or list of str
         Names of the filters used in the observation (for example,
         "Al-mesh", "Be-thin"). Must correspond one-to-one with the
         temperature_responses argument.
-    observed_intensities : array-like, required
+    observed_intensities : array-like
         Observed intensities for each filter channel. Units are DN/s/pix.
-    temperature_responses : list, required
+    temperature_responses : list
         List of TemperatureResponseFundamental objects matching the filters.
         Units are DN s^-1 pix^-1 cm^5. These can be created using
         xrtpy.response.tools.generate_temperature_responses().
