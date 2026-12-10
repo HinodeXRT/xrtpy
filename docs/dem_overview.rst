@@ -204,7 +204,7 @@ results that are consistent with the IDL tool.
 Users should expect the following when comparing XRTpy and IDL results:
 
 * **General agreement:** Agreement is best in temperature bins constrained by several filters. Even there, the two codes can converge to different solutions, so compare any difference against the Monte Carlo spread (see below).
-* **Low-emission temperature ranges:** At temperatures where little plasma is present - particularly at the cool and hot ends of the grid — relative differences tend to be larger. In these bins the DEM is poorly constrained by the data and the two optimizers may converge to different local minima.
+* **Weakly constrained temperature ranges:** At temperatures where XRT's filters are less sensitive or little plasma is present — particularly at the cool and hot ends of the grid — relative differences tend to be larger. In these bins the DEM is poorly constrained by the data and the two optimizers may converge to different local minima.
 * **Optimizer sensitivity:** Because ``lmfit`` and IDL's ``MPFIT`` use different convergence criteria and step-size heuristics, solutions can diverge in cases where the chi-square surface has multiple shallow minima, such as observations with a complex multi-temperature structure.
 * **Monte Carlo spread as a guide:** A practical way to assess whether a difference between IDL and XRTpy is significant is to compare it against the Monte Carlo uncertainty spread. If the IDL solution falls within the XRTpy MC envelope (or vice versa), the difference is within the natural uncertainty of the inversion.
 
