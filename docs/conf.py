@@ -253,12 +253,17 @@ graphviz_dot_args = [
 
 sphinx_gallery_conf = {
     "backreferences_dir": Path("generated") / "modules",
-    "filename_pattern": "^((?!skip_).)*$",
+    # Temporarily don't execute sorting_data.py: it downloads over 60 files from
+    # the VSO, which takes about 25 minutes or fails when the archive is slow.
+    "filename_pattern": r"^((?!skip_|sorting_data\.py).)*$",
     "examples_dirs": Path("..") / "examples",
     "within_subsection_order": "ExampleTitleSortKey",
     "gallery_dirs": Path("generated") / "gallery",
     "matplotlib_animations": True,
-    "default_thumb_file": "https://raw.githubusercontent.com/HinodeXRT/xrtpy/main/docs/_static/images/XRTpy_logo.png",
+    # Sphinx-Gallery reads this as a local file, not a URL.
+    "default_thumb_file": str(
+        Path(__file__).parent / "_static" / "images" / "XRTpy_logo.png"
+    ),
     "abort_on_example_error": False,
     "plot_gallery": "True",
     "remove_config_comments": True,
