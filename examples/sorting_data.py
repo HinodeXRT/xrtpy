@@ -63,7 +63,7 @@ ani = xrt_seq.plot(
 )
 
 ##############################################################################
-# .. image:: /_static/images/sorting_data_all.gif
+# .. image:: /_static/images/sorting_data_all.webp
 #    :alt: Animation of all 65 downloaded XRT Al-poly images
 
 ##############################################################################
@@ -82,7 +82,7 @@ ani = xrt_seq_filtered_shape.plot(
 )
 
 ##############################################################################
-# .. image:: /_static/images/sorting_data_all.gif
+# .. image:: /_static/images/sorting_data_all.webp
 #    :alt: Animation of the XRT Al-poly images that are 384 by 384 pixels
 
 ##############################################################################
@@ -102,7 +102,7 @@ ani = xrt_seq_filtered_exp_time.plot(
 )
 
 ##############################################################################
-# .. image:: /_static/images/sorting_data_short_exposure.gif
+# .. image:: /_static/images/sorting_data_short_exposure.webp
 #    :alt: Animation of the XRT Al-poly images with exposure times shorter than 0.1 s
 
 ##############################################################################
