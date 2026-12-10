@@ -95,7 +95,7 @@ LogT grid construction
 The solver constructs a uniformly spaced grid in :math:`\log_{10}(T)` between
 ``minimum_bound_temperature`` and ``maximum_bound_temperature`` using
 ``logarithmic_temperature_step_size``. The linear temperature grid is then computed as
-:math:`T = 10^{\log_{10}(T)}` (Kelvin). The range
+:math:`T = 10^{\log_{10}(T)}` (kelvin). The range
 ``maximum_bound_temperature - minimum_bound_temperature`` must be a whole
 multiple of ``logarithmic_temperature_step_size``.
 
