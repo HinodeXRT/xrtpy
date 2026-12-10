@@ -1,1 +1,0 @@
-Removed the installation of pandoc from the documentation build in continuous integration.
