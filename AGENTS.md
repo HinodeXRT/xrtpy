@@ -2,7 +2,7 @@
 
 This file provides guidance to AI coding agents working with code in this repository.
 
-XRTpy analyzes observations from the X-Ray Telescope (XRT) on the Hinode spacecraft. It ports, and is validated against, SolarSoft IDL routines.
+XRTpy analyzes observations from the X-Ray Telescope (XRT) on the Hinode spacecraft. It ports, and is validated against, [SolarSoft IDL](https://www.lmsal.com/solarsoft/) routines.
 
 ## Commands
 
@@ -29,9 +29,9 @@ The core is a chain of classes in `xrtpy/response/`, each built on the previous 
 1. `effective_area.py`: `EffectiveAreaFundamental(filter_name, observation_date)` combines channel transmission with time-dependent contamination on the CCD and filters (`xrt_contam_on_ccd.sav`, `xrt_contam_on_filter.geny`) and the DEHP optical constants (`n_DEHP.txt`). It accepts single filters and filter-wheel combinations like `"Al-poly/Ti-poly"` through `parse_filter_input`. The filter-wheel index mappings at the top of the module must match the `.genx` channel order.
 1. `temperature_response.py`: `TemperatureResponseFundamental(filter_name, observation_date, abundance_model)` integrates the effective area against CHIANTI emission spectra (`XRT_emiss_model.*.geny`; coronal, photospheric or hybrid abundances).
 1. Consumers of temperature responses:
-   - `temperature_from_filter_ratio.py`: the filter-ratio temperature and emission measure method on pairs of sunpy Maps (counterpart of IDL `xrt_teem.pro`; its docstring notes where behavior differs).
+   - `temperature_from_filter_ratio.py`: the filter-ratio temperature and emission measure method on pairs of sunpy Maps (counterpart of IDL [`xrt_teem.pro`](https://hesperia.gsfc.nasa.gov/ssw/hinode/xrt/idl/response/xrt_teem.pro); its docstring notes where behavior differs).
    - `response/tools/multi_filter_response.py`: `generate_temperature_responses` builds responses for several filters at once.
-   - `xrtpy/xrt_dem_iterative/`: `XRTDEMIterative`, a port of IDL `xrt_dem_iterative2.pro` (spline-parameterized DEM fit with lmfit, optional Monte Carlo errors). `dem_plotting.py` holds its plotting.
+   - `xrtpy/xrt_dem_iterative/`: `XRTDEMIterative`, a port of IDL [`xrt_dem_iterative2.pro`](https://hesperia.gsfc.nasa.gov/ssw/hinode/xrt/idl/util/xrt_dem_iterative2.pro) (spline-parameterized DEM fit with lmfit, optional Monte Carlo errors). `dem_plotting.py` holds its plotting.
 
 Other subpackages:
 
