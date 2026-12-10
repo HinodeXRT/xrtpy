@@ -367,7 +367,7 @@ class XRTDEMIterative:
         self,
     ) -> u.Quantity:
         """
-        Observed intensities with physical units.
+        Observed intensities with engineering units.
 
         Returns
         -------
