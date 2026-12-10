@@ -626,7 +626,7 @@ class XRTDEMIterative:
 
         Units: DN s^-1 pix^-1 cm⁵ per emission measure.
 
-        Equivalent to ``Res_Mat`` in IDL's ``xrt_dem_iterative2.pro``.
+        Equivalent to ``Res_Mat`` in IDL's :file:`xrt_dem_iterative2.pro`.
 
         Raises
         ------
