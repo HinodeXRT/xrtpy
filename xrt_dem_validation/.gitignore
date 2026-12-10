@@ -1,9 +1,5 @@
 # Generated outputs: stay local, never committed
 plots/
-data/IDL_synthetic_dem_data/
-data/IDL_monte_carlo_synthetic_dem_data/
-
-
 __pycache__/
 data/contribution_bands.csv
 data/xrtpy_base_dem_results/
