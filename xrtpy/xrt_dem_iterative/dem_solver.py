@@ -492,7 +492,7 @@ class XRTDEMIterative:
     def normalization_factor(self):
         """
         Scaling factor used during DEM optimization to stabilize the spline fit.
-        Corresponds to ``normalization_factor`` in IDL (default 1e21).
+        Corresponds to ``normalization_factor`` in IDL (default ``1e21``).
         """
         return self._normalization_factor
 
