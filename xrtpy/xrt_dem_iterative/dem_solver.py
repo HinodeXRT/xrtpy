@@ -511,7 +511,7 @@ class XRTDEMIterative:
         This builds a uniformly spaced grid in :math:`\\log_{10}(T)` between
         ``minimum_bound_temperature`` and ``maximum_bound_temperature``, using
         ``logarithmic_temperature_step_size``. The linear temperature grid is then
-        computed as :math:`T = 10^{\\log_{10}(T)}` in Kelvin.
+        computed as :math:`T = 10^{\\log_{10}(T)}` in kelvin.
 
         Notes
         -----
