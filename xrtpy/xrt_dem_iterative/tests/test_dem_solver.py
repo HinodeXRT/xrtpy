@@ -566,6 +566,18 @@ def test_user_provided_intensity_uncertainties_are_used():
     np.testing.assert_allclose(result.value, uncertainties)
 
 
+def test_init_optional_arguments_are_keyword_only():
+    """Optional arguments must be passed by name, not by position.
+    Expected: TypeError when a fourth positional argument is given.
+    """
+    filters = ["Al-poly", "Ti-poly"]
+    intensities = np.array([500.0, 800.0])
+    responses = generate_temperature_responses(filters, "2012-10-27T00:00:00")
+
+    with pytest.raises(TypeError):
+        XRTDEMIterative(filters, intensities, responses, [15.0, 24.0])
+
+
 def test_init_rejects_boolean_monte_carlo_runs():
     """monte_carlo_runs=True is a bool, not an int — must raise TypeError.
     Expected: TypeError is raised immediately in __init__.
