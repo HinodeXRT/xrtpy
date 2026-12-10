@@ -516,7 +516,7 @@ class XRTDEMIterative:
         Notes
         -----
         This mirrors the "regular logT grid" used by the IDL routine
-        ``xrt_dem_iterative2.pro``.
+        :file:`xrt_dem_iterative2.pro`.
 
         Attributes created
         ------------------
