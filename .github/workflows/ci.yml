@@ -26,8 +26,13 @@ jobs:
       matrix:
         include:
 
-        - name: Tests, Python 3.14, Ubuntu
+        - name: Tests, Python 3.15, Ubuntu
           os: ubuntu-latest
+          nox_session: tests-3.15(all)
+          python: '3.15'
+
+        - name: Tests, Python 3.14, Windows
+          os: windows-latest
           nox_session: tests-3.14(all)
           python: '3.14'
 
@@ -46,9 +51,9 @@ jobs:
           nox_session: tests-3.11(lowest-direct)
           python: '3.11'
 
-        - name: Packaging, Python 3.13, Ubuntu
+        - name: Packaging, Python 3.14, Ubuntu
           os: ubuntu-latest
-          python: '3.13'
+          python: '3.14'
           nox_session: build
 
         - name: Documentation, Python 3.13, Ubuntu
