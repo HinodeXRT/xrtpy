@@ -18,7 +18,7 @@ class XRTDEMIterative:
     Differential Emission Measure (DEM) solver for Hinode/XRT observations.
 
     This class implements a Python version of the IDL routine
-    ``xrt_dem_iterative2.pro``, using spline-parameterized DEM curves and
+    :file:`xrt_dem_iterative2.pro`, using spline-parameterized DEM curves and
     iterative least-squares fitting. It supports Monte Carlo uncertainty analysis
     and closely mirrors the logic of the original IDL algorithm.
 
