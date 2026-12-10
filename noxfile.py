@@ -4,7 +4,7 @@ import nox
 
 nox.options.default_venv_backend = "uv"
 
-supported_python_versions = ("3.11", "3.12", "3.13", "3.14")
+supported_python_versions = ("3.11", "3.12", "3.13", "3.14", "3.15")
 
 maxpython = max(supported_python_versions)
 minpython = min(supported_python_versions)
@@ -75,10 +75,8 @@ def lint(session: nox.Session) -> None:
 @nox.session
 def build(session: nox.Session) -> None:
     """Build & verify the source distribution and wheel."""
-    session.install("twine", "build")
-    build_command = ("python", "-m", "build")
-    session.run(*build_command, "--sdist")
-    session.run(*build_command, "--wheel")
+    session.install("twine", "uv")
+    session.run("uv", "build", "--sdist", "--wheel")
     session.run("twine", "check", "dist/*", *session.posargs)
 
 

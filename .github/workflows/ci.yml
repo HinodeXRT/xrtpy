@@ -26,8 +26,13 @@ jobs:
       matrix:
         include:
 
-        - name: Tests, Python 3.14, Ubuntu
+        - name: Tests, Python 3.15, Ubuntu
           os: ubuntu-latest
+          nox_session: tests-3.15(all)
+          python: '3.15'
+
+        - name: Tests, Python 3.14, Windows
+          os: windows-latest
           nox_session: tests-3.14(all)
           python: '3.14'
 
@@ -46,9 +51,9 @@ jobs:
           nox_session: tests-3.11(lowest-direct)
           python: '3.11'
 
-        - name: Packaging, Python 3.13, Ubuntu
+        - name: Packaging, Python 3.14, Ubuntu
           os: ubuntu-latest
-          python: '3.13'
+          python: '3.14'
           nox_session: build
 
         - name: Documentation, Python 3.13, Ubuntu
@@ -59,7 +64,7 @@ jobs:
     steps:
 
     - name: Checkout code
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
 
     - name: Install Graphviz for doc builds
       if: startsWith(matrix.nox_session, 'docs')
@@ -73,7 +78,7 @@ jobs:
         sudo apt-get install -y pandoc
 
     - name: Install uv
-      uses: astral-sh/setup-uv@v5
+      uses: astral-sh/setup-uv@v7
       with:
         python-version: ${{ matrix.python }}
 
@@ -83,7 +88,7 @@ jobs:
 
     - name: Upload coverage reports to Codecov
       if: ${{ contains(matrix.nox_session, 'cov') }}
-      uses: codecov/codecov-action@v5
+      uses: codecov/codecov-action@v7
       with:
         file: ./coverage.xml
         fail_ci_if_error: false
