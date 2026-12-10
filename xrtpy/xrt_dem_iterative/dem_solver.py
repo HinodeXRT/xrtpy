@@ -831,6 +831,46 @@ class XRTDEMIterative:
 
         return params
 
+    def _spline_basis(self) -> np.ndarray:
+        """
+        Return the matrix that maps knot values of log10(DEM) to log10(DEM) on self.logT.
+
+        A natural cubic spline is linear in its knot values, so evaluating the
+        spline through knot values ``y`` on ``self.logT`` equals ``B @ y``,
+        where column ``j`` of ``B`` is the spline through the ``j``-th unit
+        vector. Building ``B`` once avoids constructing a new spline on every
+        residual evaluation of the least-squares fit.
+
+        The matrix is cached, and rebuilt whenever ``self.spline_logT`` or
+        ``self.logT`` change.
+
+        Returns
+        -------
+        ndarray, shape (n_T, n_spl)
+            The spline basis matrix. For ``n_spl == 1`` it is a column of
+            ones, which gives a constant DEM.
+        """
+        cache = getattr(self, "_spline_basis_cache", None)
+        if (
+            cache is not None
+            and np.array_equal(cache[0], self.spline_logT)
+            and np.array_equal(cache[1], self.logT)
+        ):
+            return cache[2]
+
+        if self.n_spl == 1:
+            basis = np.ones((len(self.logT), 1))
+        else:
+            cs = CubicSpline(self.spline_logT, np.eye(self.n_spl), bc_type="natural")
+            basis = cs(self.logT)
+
+        self._spline_basis_cache = (
+            np.array(self.spline_logT, copy=True),
+            np.array(self.logT, copy=True),
+            basis,
+        )
+        return basis
+
     def _reconstruct_dem_from_knots(self, params):
         """
         Construct DEM(T) on self.logT using spline of log10(DEM) at knot positions.
@@ -838,12 +878,7 @@ class XRTDEMIterative:
         """
         knot_vals = np.array([params[f"knot_{i}"].value for i in range(self.n_spl)])
 
-        if self.n_spl == 1:
-            # Constant DEM across all temperatures
-            log_dem = np.full_like(self.logT, knot_vals[0])
-        else:
-            cs = CubicSpline(self.spline_logT, knot_vals, bc_type="natural")
-            log_dem = cs(self.logT)
+        log_dem = self._spline_basis() @ knot_vals
 
         log_dem = np.clip(log_dem, -300.0, 300.0)
         dem = 10.0**log_dem
