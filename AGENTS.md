@@ -40,6 +40,8 @@ Other subpackages:
 
 Most tests compare XRTpy output against reference values produced by SolarSoft IDL, stored under `xrtpy/*/tests/data/` (for example, effective areas and temperature responses for each filter and abundance model). `IDL_scripts/IDL_test_scripts/` holds the IDL scripts that generate them. `xrt_dem_validation/` holds synthetic DEM validation data (truth DEMs, intensities, Monte Carlo results) that is separate from the test suite.
 
+The scripts in `xrt_dem_validation/` and `IDL_scripts/` should not be run without asking for confirmation first (since they are not part of the package).
+
 ## Conventions
 
 - Public functions and classes use `astropy.units` Quantities; properties annotate their return units (for example, `-> u.cm**2`).
