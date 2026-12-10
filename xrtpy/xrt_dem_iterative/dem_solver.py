@@ -940,7 +940,7 @@ class XRTDEMIterative:
         """
         High-level DEM solver.
 
-        Python analogue of IDL's xrt_dem_iterative2.pro:
+        Python analogue of IDL's :file:`xrt_dem_iterative2.pro`:
 
         1. Validate inputs.
         2. Build the logT grid and interpolate temperature responses.
