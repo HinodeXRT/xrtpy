@@ -57,6 +57,12 @@ Testing and Infrastructure
   performs static type checking with `ty <https://docs.astral.sh/ty/>`__, and
   added this session to continuous integration.
 
+Bug Fixes
+---------
+- Fixed ``xrtpy.util.filename2repo_path`` raising an `AttributeError` for
+  JPEG2000 (:file:`.jp2`) filenames. (`#478
+  <https://github.com/HinodeXRT/xrtpy/pull/478>`__)
+
 Compatibility
 -------------
 - Requires Python 3.11 or later.
