@@ -38,7 +38,7 @@ build:
       set -e
       export VIRTUAL_ENV="$READTHEDOCS_VIRTUALENV_PATH"
       uv pip install numpy
-      export PKG_CONFIG_PATH="$("$VIRTUAL_ENV/bin/python" -c 'import numpy, pathlib; print(pathlib.Path(numpy.__file__).parent / "_core" / "lib" / "pkgconfig")')"
+      export PKG_CONFIG_PATH="$("$VIRTUAL_ENV/bin/numpy-config" --pkgconfigdir)"
       uv pip install ".[docs]"
     build:
       html:
