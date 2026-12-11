@@ -53,6 +53,7 @@ class XRTDEMIterative:
     Notes
     -----
     - All lists (observed_channel, observed_intensities, temperature_responses) must be the same length.
+    - All parameters after ``temperature_responses`` are keyword-only.
     - The log10(T) range must lie inside the native temperature grid provided by all filter responses.
     - If intensity_uncertainties is not provided, a default model is used to estimate uncertainties.
     """
@@ -66,6 +67,7 @@ class XRTDEMIterative:
         observed_channel,
         observed_intensities,
         temperature_responses,
+        *,
         intensity_uncertainties=None,
         minimum_bound_temperature=5.5,
         maximum_bound_temperature=8.0,
@@ -796,7 +798,7 @@ class XRTDEMIterative:
         self.pm_matrix = (self._response_matrix * T_linear * self.dlnT).astype(float)
 
         # Knot positions are evenly spaced in logT (IDL spl_t)
-        self.spline_logT = np.linspace(self.logT.min(), self.logT.max(), self.n_spl)
+        self.spline_logT = np.linspace(self.logT.min(), self.logT.max(), self.n_spl)  # ty: ignore[invalid-argument-type]
 
         # Initial spline DEM values: sample from initial logDEM grid -  IDL uses a cubic spline
         # (IDL spline(est_t, est_dem, spl_t))
@@ -1159,5 +1161,5 @@ class XRTDEMIterative:
         print("\n" + "=" * 76 + "\n")
 
 
-XRTDEMIterative.plot_dem = dem_plotting.plot_dem
-XRTDEMIterative.plot_dem_mc = dem_plotting.plot_dem_mc
+XRTDEMIterative.plot_dem = dem_plotting.plot_dem  # ty: ignore[missing-attribute]
+XRTDEMIterative.plot_dem_mc = dem_plotting.plot_dem_mc  # ty: ignore[missing-attribute]

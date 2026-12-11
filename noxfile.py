@@ -1,3 +1,4 @@
+import pathlib
 import sys
 
 import nox
@@ -9,6 +10,8 @@ supported_python_versions = ("3.11", "3.12", "3.13", "3.14", "3.15")
 maxpython = max(supported_python_versions)
 minpython = min(supported_python_versions)
 docpython = "3.13"
+
+PYPROJECT = nox.project.load_toml("pyproject.toml")
 
 current_python = f"{sys.version_info.major}.{sys.version_info.minor}"
 
@@ -49,7 +52,7 @@ def tests(session, test_specifier: nox._parametrize.Param) -> None:
 
     pytest_options: list[str] = (
         with_coverage if test_specifier == "with code coverage" else []
-    )
+    )  # ty: ignore[invalid-assignment]
 
     session.install("uv")
     session.install(".[tests]", *install_options)
@@ -68,6 +71,19 @@ def lint(session: nox.Session) -> None:
         "run",
         "--all-files",
         "--show-diff-on-failure",
+        *session.posargs,
+    )
+
+
+@nox.session(python=maxpython)
+def typecheck(session: nox.Session) -> None:
+    """Perform static type checking with ty."""
+    session.install(".[tests]", *nox.project.dependency_groups(PYPROJECT, "typecheck"))
+    session.run(
+        "ty",
+        "check",
+        "--python",
+        pathlib.Path(session.virtualenv.location),
         *session.posargs,
     )
 
