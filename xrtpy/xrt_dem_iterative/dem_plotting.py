@@ -100,7 +100,7 @@ def plot_dem(solver):
             color="gray",
             style="italic",
         )
-        plt.tight_layout(rect=[0, 0.05, 1, 1])  # ty: ignore[invalid-argument-type]
+        plt.tight_layout(rect=(0, 0.05, 1, 1))
     else:
         plt.tight_layout()
 
@@ -219,7 +219,7 @@ def plot_dem_mc(
             color="gray",
             style="italic",
         )
-        plt.tight_layout(rect=[0, 0.05, 1, 1])  # ty: ignore[invalid-argument-type]
+        plt.tight_layout(rect=(0, 0.05, 1, 1))
     else:
         plt.tight_layout()
 
