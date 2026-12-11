@@ -50,8 +50,6 @@ Testing and Infrastructure
 - Added a ``typecheck`` dependency group and a ``typecheck`` nox session that
   performs static type checking with `ty <https://docs.astral.sh/ty/>`__, and
   added this session to continuous integration.
-- Changed type annotations in the form ``u.Quantity[u.cm]`` to the equivalent
-  ``Annotated[u.Quantity, u.cm]`` form, which static type checkers accept.
 
 Compatibility
 -------------
