@@ -288,7 +288,7 @@ class EffectiveAreaFundamental:
             self._ccd_contamination,
             kind="linear",
         )
-        return interpolater(self.observation_date.utime)
+        return interpolater(self.observation_date.utime)  # ty: ignore[missing-attribute]
 
     @staticmethod
     def _get_filter_wheel_number(filter_name: str) -> int:
@@ -342,7 +342,7 @@ class EffectiveAreaFundamental:
     @property
     def filter_observation_date_to_seconds(self):
         """Returns the observation date in seconds (utime)."""
-        return self.observation_date.utime
+        return self.observation_date.utime  # ty: ignore[missing-attribute]
 
     @property
     def _filter1_data(self):
@@ -367,7 +367,7 @@ class EffectiveAreaFundamental:
         return self._filter_contamination[filter2_index][self._filter2_wheel]
 
     @property
-    def contamination_on_filter1(self) -> u.angstrom:
+    def contamination_on_filter1(self) -> u.angstrom:  # ty: ignore[invalid-type-form]
         """
         Interpolates contamination layer thickness on filter1.
         """
@@ -376,7 +376,7 @@ class EffectiveAreaFundamental:
             self._filter1_data,
             kind="linear",
         )
-        return interpolater(self.observation_date.utime)
+        return interpolater(self.observation_date.utime)  # ty: ignore[missing-attribute]
 
     @property
     def contamination_on_filter2(self) -> u.Quantity | None:
@@ -396,7 +396,7 @@ class EffectiveAreaFundamental:
             self._filter2_data,
             kind="linear",
         )
-        return interpolater(self.observation_date.utime)
+        return interpolater(self.observation_date.utime)  # ty: ignore[missing-attribute]
 
     @cached_property
     def n_DEHP_attributes(self):
@@ -675,7 +675,7 @@ class EffectiveAreaFundamental:
         )
 
     @u.quantity_input
-    def effective_area(self) -> u.cm**2:
+    def effective_area(self) -> u.cm**2:  # ty: ignore[invalid-type-form]
         r"""
         Calculate the Effective Area.
 

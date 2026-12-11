@@ -52,7 +52,7 @@ def tests(session, test_specifier: nox._parametrize.Param) -> None:
 
     pytest_options: list[str] = (
         with_coverage if test_specifier == "with code coverage" else []
-    )
+    )  # ty: ignore[invalid-assignment]
 
     session.install("uv")
     session.install(".[tests]", *install_options)
