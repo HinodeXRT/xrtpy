@@ -798,7 +798,7 @@ class XRTDEMIterative:
         self.pm_matrix = (self._response_matrix * T_linear * self.dlnT).astype(float)
 
         # Knot positions are evenly spaced in logT (IDL spl_t)
-        self.spline_logT = np.linspace(self.logT.min(), self.logT.max(), self.n_spl)  # ty: ignore[invalid-argument-type]
+        self.spline_logT = np.linspace(np.min(self.logT), np.max(self.logT), self.n_spl)
 
         # Initial spline DEM values: sample from initial logDEM grid -  IDL uses a cubic spline
         # (IDL spline(est_t, est_dem, spl_t))
