@@ -116,7 +116,7 @@ class IDLMCResult:
 # ---------------------------------------------------------------------------
 
 
-def _parse_filter_token(token: str) -> tuple[str, float] | tuple[None, None]:
+def _parse_filter_token(token: str) -> tuple[str, float] | None:
     for key in _FILTER_KEYS_SORTED:
         if token.startswith(key):
             remainder = token[len(key) :]
@@ -124,7 +124,7 @@ def _parse_filter_token(token: str) -> tuple[str, float] | tuple[None, None]:
                 return _FILTER_MAP[key], float(remainder)
             except ValueError:
                 continue
-    return None, None
+    return None
 
 
 def _parse_mc_token(token: str) -> int:
@@ -167,8 +167,9 @@ def parse_sav_filename(sav_path: str | Path) -> SavCase:
         if mc > 0:
             mc_runs = mc
             continue
-        fname, val = _parse_filter_token(token)
-        if fname is not None:
+        parsed = _parse_filter_token(token)
+        if parsed is not None:
+            fname, val = parsed
             filters.append(fname)
             intensities.append(val)
 

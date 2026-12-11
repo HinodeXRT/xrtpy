@@ -581,7 +581,7 @@ def calculate_TE_errors(map1, map2, T_e, EM, model_ratio, tresp1, tresp2, Trange
     # (h*c/lambda) * 1/(eV per electron) * 1/gain
     e2dn = (h.to(u.eV * u.s) * c.to(u.angstrom / u.s) / (wvl * eVe * gain)).value
     dwvl = wvl[1:] - wvl[:-1]
-    dwvl = np.append(dwvl, dwvl[-1]).value
+    dwvl = np.append(dwvl.value, dwvl.value[-1])
 
     Tmodel = tresp1.CHIANTI_temperature.value
     logTmodel = np.log10(Tmodel)

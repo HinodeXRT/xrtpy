@@ -56,6 +56,11 @@ jobs:
           python: '3.14'
           nox_session: build
 
+        - name: Static type checking, Python 3.15, Ubuntu
+          os: ubuntu-latest
+          python: '3.15'
+          nox_session: typecheck
+
         - name: Documentation, Python 3.13, Ubuntu
           os: ubuntu-latest
           python: '3.13'
@@ -70,21 +75,29 @@ jobs:
       if: startsWith(matrix.nox_session, 'docs')
       uses: ts-graphviz/setup-graphviz@v2
 
-    - name: Install pandoc for doc builds
-      # This step requires Ubuntu
-      if: startsWith(matrix.nox_session, 'docs')
-      run: |
-        sudo apt update
-        sudo apt-get install -y pandoc
-
     - name: Install uv
       uses: astral-sh/setup-uv@v7
       with:
         python-version: ${{ matrix.python }}
 
+    - name: Cache data downloaded by gallery examples
+      # Lets doc builds succeed when the data archives (e.g., umbra.nascom.nasa.gov) are down
+      if: startsWith(matrix.nox_session, 'docs')
+      uses: actions/cache@v6
+      with:
+        path: |
+          ~/sunpy/data
+          ~/.astropy/cache
+        key: gallery-data-${{ hashFiles('examples/**/*.py') }}
+        restore-keys: gallery-data-
+
     - name: Run the check
       # Add --frozen back if adopting uv.lock ; see PlasmaPy's .github/workflows/ci.yml
       run: uv run --python ${{ matrix.python }} --with nox nox -s '${{ matrix.nox_session }}'
+
+    - name: Show size of data downloaded by gallery examples
+      if: ${{ always() && startsWith(matrix.nox_session, 'docs') }}
+      run: du -ah ~/sunpy/data || true
 
     - name: Upload coverage reports to Codecov
       if: ${{ contains(matrix.nox_session, 'cov') }}
