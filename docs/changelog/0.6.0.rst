@@ -39,6 +39,10 @@ Testing and Infrastructure
 - Added Python 3.14 to the supported Python versions and continuous
   integration test matrix. (`#401
   <https://github.com/HinodeXRT/xrtpy/pull/401>`__)
+- Cached the data downloaded by gallery examples in the documentation
+  build on GitHub Actions, so that the build does not fail when the
+  data archives are unreachable. (`#461
+  <https://github.com/HinodeXRT/xrtpy/pull/461>`__)
 
 Compatibility
 -------------
