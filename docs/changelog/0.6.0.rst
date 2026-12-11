@@ -30,6 +30,10 @@ Documentation Updates
 - Updated the general documentation, including the XRT overview, getting
   started guide, glossary, and documentation index. (`#398
   <https://github.com/HinodeXRT/xrtpy/pull/398>`__)
+- Changed the light leak removal example to download its synoptic composite
+  image, and removed that image from :file:`xrtpy/image_correction/data/example_data/`,
+  reducing the size of the wheel by 4.2 MB. (`#476
+  <https://github.com/HinodeXRT/xrtpy/pull/476>`__)
 
 Testing and Infrastructure
 --------------------------
