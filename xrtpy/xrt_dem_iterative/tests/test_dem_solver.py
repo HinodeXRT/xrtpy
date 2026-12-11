@@ -1046,7 +1046,7 @@ def _solver_with_knots(n_spl: int) -> XRTDEMIterative:
     x = XRTDEMIterative(filters, np.array([300.0]), responses)
     x.create_logT_grid()
     x.n_spl = n_spl
-    x.spline_logT = np.linspace(x.logT.min(), x.logT.max(), n_spl)
+    x.spline_logT = np.linspace(np.min(x.logT), np.max(x.logT), n_spl)
     return x
 
 

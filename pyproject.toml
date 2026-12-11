@@ -8,7 +8,8 @@ version = "0.6.0"
 description = "For analyzing data from the X-Ray Telescope (XRT) on the Hinode spacecraft."
 readme = "README.md"
 keywords = [ "Hinode", "Solar Physics", "x-ray", "XRT" ]
-license = { file = "LICENSE" }
+license = "BSD-2-Clause"
+license-files = [ "LICENSE", "licenses/*" ]
 authors = [
   { name = "Joy Velasquez", email = "joy.velasquez@cfa.harvard.edu" },
   { name = "Jonathan Slavin", email = "jslavin@cfa.harvard.edu" },
@@ -23,7 +24,6 @@ requires-python = ">=3.11"
 classifiers = [
   "Development Status :: 4 - Beta",
   "Intended Audience :: Science/Research",
-  "License :: OSI Approved :: BSD License",
   "Operating System :: OS Independent",
   "Programming Language :: Python :: 3 :: Only",
   "Programming Language :: Python :: 3.11",
@@ -80,8 +80,11 @@ typecheck = [
   "ty>=1",
 ]
 
-# Match the files that setuptools and setuptools_scm put in the sdist
-# (all git-tracked files except package tests) and wheel (no tests).
+# The sdist contains what is needed to build the package and its docs and
+# to run the nox sessions, but not package tests (whose data are too large)
+# or files that are not part of the package (IDL_scripts/, joss/, and
+# xrt_dem_validation/). The wheel contains the package without its tests.
+# Neither contains the data files that XRTpy does not use.
 [tool.uv]
 build-backend.module-root = ""
 build-backend.source-exclude = [
@@ -89,11 +92,13 @@ build-backend.source-exclude = [
   "docs/api",
   "docs/generated",
   "docs/sg_execution_times.rst",
-  "xrtpy/*/tests",
+  "xrtpy/**/tests",
+  # Data files that XRTpy does not use
+  "xrtpy/data",
+  "xrtpy/response/data/.gitignore",
+  "xrtpy/response/data/xrt_contam_on_ccd.geny",
 ]
 build-backend.source-include = [
-  ".codecov.yaml",
-  ".github/**",
   ".gitignore",
   ".pre-commit-config.yaml",
   ".readthedocs.yaml",
@@ -103,13 +108,18 @@ build-backend.source-include = [
   "conftest.py",
   "docs/**",
   "examples/**",
-  "IDL_scripts/**",
-  "joss/**",
   "licenses/**",
   "noxfile.py",
   "pytest.ini",
+  "typings/**",
 ]
-build-backend.wheel-exclude = [ "xrtpy/*/tests" ]
+build-backend.wheel-exclude = [
+  "xrtpy/**/tests",
+  # Data files that XRTpy does not use
+  "xrtpy/data",
+  "xrtpy/response/data/.gitignore",
+  "xrtpy/response/data/xrt_contam_on_ccd.geny",
+]
 
 [tool.codespell]
 ignore-words-list = """
@@ -128,6 +138,11 @@ tne,
 ue
 """
 skip = "*.genx,*.geny,*.png,*egg*,.git,.hypothesis,.nox,.tox,.idea,__pycache__,_build"
+
+[tool.ty]
+src.exclude = [ "xrt_dem_validation/" ]
+# Partial type stubs for dependencies that lack type annotations
+environment.extra-paths = [ "typings" ]
 
 [tool.pytest]
 ini_options.testpaths = [ "." ]
