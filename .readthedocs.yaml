@@ -12,6 +12,9 @@ build:
   apt_packages:
   - graphviz
   jobs:
+    build:
+      html:
+      - python -m sphinx -T -v --keep-going -b html -d _build/doctrees -D language=en docs $READTHEDOCS_OUTPUT/html
     post_build:
     - echo $'\n'For help deciphering documentation build error messages, see:$'\n\n'\ \ https://xrtpy.readthedocs.io/en/latest/contributing.html#troubleshooting
 
