@@ -22,6 +22,7 @@ if on_rtd:
     os.environ["PARFIVE_HIDE_PROGRESS"] = "True"
 
 # -- Imports -------------------------------------------------------------------
+import astropy.units as u
 from astropy.utils.exceptions import AstropyDeprecationWarning
 from matplotlib import MatplotlibDeprecationWarning
 from sunpy.util.exceptions import (
@@ -287,13 +288,20 @@ _ANNOTATED_QUANTITY = re.compile(
 def _readable_quantity_annotations(
     _app, _what, _name, _obj, _options, signature, return_annotation
 ):
-    """Render ``Annotated[Quantity, Unit("X")]`` as ``Quantity['X']``."""
+    """
+    Render ``Annotated[Quantity, Unit("X")]`` as ``Quantity['X']``, with the
+    unit in Unicode (e.g., ``Quantity['cm³ ph Å⁻¹ s⁻¹ sr⁻¹']``).
+    """
 
     def _rewrite(text: str | None) -> str | None:
         if not text:
             return text
         return _ANNOTATED_QUANTITY.sub(
-            lambda match: f"~astropy.units.Quantity['{match.group(1)}']", text
+            lambda match: (
+                "~astropy.units.Quantity"
+                f"['{u.Unit(match.group(1)).to_string('unicode')}']"
+            ),
+            text,
         )
 
     return _rewrite(signature), _rewrite(return_annotation)
