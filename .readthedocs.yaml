@@ -8,7 +8,8 @@ sphinx:
 build:
   os: ubuntu-lts-latest
   tools:
-    python: '3.15'
+    # Read the Docs doesn't offer Python 3.15 yet, so uv installs it below.
+    python: latest
   apt_packages:
   - graphviz
   jobs:
@@ -22,18 +23,19 @@ build:
         fi
         git fetch origin main:refs/remotes/origin/main || true
       fi
+    pre_create_environment:
+    - asdf plugin add uv
+    - asdf install uv latest
+    - asdf global uv latest
+    create_environment:
+    - uv venv --python 3.15 "$READTHEDOCS_VIRTUALENV_PATH"
+    install:
+    - VIRTUAL_ENV="$READTHEDOCS_VIRTUALENV_PATH" uv pip install ".[docs]"
     build:
       html:
       - cd docs && $READTHEDOCS_VIRTUALENV_PATH/bin/python -m sphinx -T -v -b html -d _build/doctrees -D language=$READTHEDOCS_LANGUAGE . $READTHEDOCS_OUTPUT/html
     post_build:
     - echo $'\n'For help deciphering documentation build error messages, see:$'\n\n'\ \ https://xrtpy.readthedocs.io/en/latest/contributing.html#troubleshooting
-
-python:
-  install:
-  - method: pip
-    path: .
-    extra_requirements:
-    - docs
 
 formats:
 - htmlzip
