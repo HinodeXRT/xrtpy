@@ -76,6 +76,7 @@ urls.Repository = "https://github.com/HinodeXRT/xrtpy"
 
 [dependency-groups]
 typecheck = [
+  "nox>=2026.10.20",
   "ty>=1",
 ]
 
