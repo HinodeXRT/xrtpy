@@ -8,7 +8,7 @@ from typing import Any, NamedTuple
 
 import numpy as np
 from astropy import units as u
-from astropy.constants import c, h
+from astropy.constants import c, h  # ty: ignore[missing-module-member]
 from sunpy.coordinates.sun import B0, angular_radius
 from sunpy.image.resample import reshape_image_to_4d_superpixel
 from sunpy.map import Map
@@ -581,7 +581,7 @@ def calculate_TE_errors(map1, map2, T_e, EM, model_ratio, tresp1, tresp2, Trange
     # (h*c/lambda) * 1/(eV per electron) * 1/gain
     e2dn = (h.to(u.eV * u.s) * c.to(u.angstrom / u.s) / (wvl * eVe * gain)).value
     dwvl = wvl[1:] - wvl[:-1]
-    dwvl = np.append(dwvl, dwvl[-1]).value
+    dwvl = np.append(dwvl, dwvl[-1]).value  # ty: ignore[missing-attribute]
 
     Tmodel = tresp1.CHIANTI_temperature.value
     logTmodel = np.log10(Tmodel)
