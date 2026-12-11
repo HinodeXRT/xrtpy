@@ -569,7 +569,7 @@ def test_plot_title_without_filter_names(
     """The title leaves out the filter list when there are no filter names."""
     x = _plotting_solver(monte_carlo_runs=0)
     x.solve()
-    monkeypatch.setattr(XRTDEMIterative, "filter_names", property(lambda self: []))
+    monkeypatch.setattr(XRTDEMIterative, "filter_names", property(lambda _self: []))
     getattr(x, method)()
     assert plt.gca().get_title() == title
     plt.close("all")
@@ -579,9 +579,10 @@ def test_plot_dem_mc_without_mc_results() -> None:
     """plot_dem_mc shows only the base DEM when there are no MC results."""
     x = _plotting_solver(monte_carlo_runs=0)
     x.solve()
-    x.mc_dem = None
+    del x.mc_dem
     x.plot_dem_mc()
     legend = plt.gca().get_legend()
+    assert legend is not None
     assert [text.get_text() for text in legend.get_texts()] == ["Base DEM"]
     plt.close("all")
 
