@@ -91,7 +91,7 @@ build-backend.source-exclude = [
   "docs/api",
   "docs/generated",
   "docs/sg_execution_times.rst",
-  "xrtpy/*/tests",
+  "xrtpy/**/tests",
 ]
 build-backend.source-include = [
   ".gitignore",
@@ -108,7 +108,7 @@ build-backend.source-include = [
   "pytest.ini",
   "typings/**",
 ]
-build-backend.wheel-exclude = [ "xrtpy/*/tests" ]
+build-backend.wheel-exclude = [ "xrtpy/**/tests" ]
 
 [tool.codespell]
 ignore-words-list = """
