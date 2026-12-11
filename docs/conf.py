@@ -4,6 +4,8 @@ Configuration file for the Sphinx documentation builder.
 
 # -- stdlib imports ------------------------------------------------------------
 import os
+import re
+import subprocess
 import warnings
 from datetime import datetime, timezone
 from pathlib import Path
@@ -21,6 +23,7 @@ if on_rtd:
     os.environ["PARFIVE_HIDE_PROGRESS"] = "True"
 
 # -- Imports -------------------------------------------------------------------
+import astropy.units as u
 from astropy.utils.exceptions import AstropyDeprecationWarning
 from matplotlib import MatplotlibDeprecationWarning
 from sunpy.util.exceptions import (
@@ -230,6 +233,7 @@ html_sidebars = {
     "feedback_communication*": [],
     "contributing*": [],
     "code_of_conduct*": [],
+    "dem_overview*": [],
 }
 # Add any paths that contain custom static files (such as style sheets) here,
 # relative to this directory. They are copied after the builtin static files,
@@ -250,14 +254,73 @@ graphviz_dot_args = [
 
 # -- Sphinx Gallery ------------------------------------------------------------
 
+# Examples that download data at run time. Read the Docs builds of pull
+# requests render these without running them, unless the pull request changes
+# one of the paths in WATCHED_PATHS (relative to the repository root).
+# Every other build, including local builds and the latest and stable
+# versions on Read the Docs, runs all of the examples.
+DOWNLOADING_EXAMPLES = (
+    "deconvolving.py",
+    "remove_lightleak.py",
+    "sorting_data.py",
+    "temperature_from_filter_ratios.py",
+)
+WATCHED_PATHS = (
+    "examples/",
+    "xrtpy/",
+    "pyproject.toml",
+    "docs/conf.py",
+    ".readthedocs.yaml",
+)
+
+
+def _run_downloading_examples() -> bool:
+    """
+    Return `False` only for a Read the Docs pull request build that leaves
+    every path in ``WATCHED_PATHS`` unchanged.
+
+    The comparison is against the merge base with ``origin/main``, which
+    the ``post_checkout`` job in ``.readthedocs.yaml`` fetches. If git
+    fails for any reason, the examples run.
+    """
+    if os.environ.get("READTHEDOCS_VERSION_TYPE") != "external":
+        return True
+    try:
+        # The arguments are constants, and git is found on PATH.
+        result = subprocess.run(  # noqa: S603
+            ["git", "diff", "--quiet", "origin/main...HEAD", "--", *WATCHED_PATHS],  # noqa: S607
+            cwd=Path(__file__).parent.parent,
+            check=False,
+        )
+    except OSError:
+        return True
+    # git diff --quiet exits with 0 for no changes, 1 for changes, and
+    # another status if it fails.
+    return result.returncode != 0
+
+
+_not_executed = ["skip_"]
+if not _run_downloading_examples():
+    _not_executed += [rf"[/\\]{re.escape(name)}$" for name in DOWNLOADING_EXAMPLES]
+    print(
+        "This pull request does not change any of "
+        f"{', '.join(WATCHED_PATHS)}, so these gallery examples will not "
+        f"be run: {', '.join(DOWNLOADING_EXAMPLES)}"
+    )
+
 sphinx_gallery_conf = {
     "backreferences_dir": Path("generated") / "modules",
-    "filename_pattern": "^((?!skip_).)*$",
+    # Examples with paths that match this pattern are run; the rest are
+    # rendered without output.
+    "filename_pattern": rf"^((?!{'|'.join(_not_executed)}).)*$",
     "examples_dirs": Path("..") / "examples",
     "within_subsection_order": "ExampleTitleSortKey",
     "gallery_dirs": Path("generated") / "gallery",
     "matplotlib_animations": True,
-    "default_thumb_file": "https://raw.githubusercontent.com/HinodeXRT/xrtpy/main/docs/_static/images/XRTpy_logo.png",
+    # Sphinx-Gallery reads this as a local file, not a URL.
+    "default_thumb_file": str(
+        Path(__file__).parent / "_static" / "images" / "XRTpy_logo.png"
+    ),
     "abort_on_example_error": False,
     "plot_gallery": "True",
     "remove_config_comments": True,
@@ -270,3 +333,40 @@ sphinx_gallery_conf = {
 # Python Repl + continuation, Bash, ipython and qtconsole + continuation, jupyter-console + continuation
 copybutton_prompt_text = r">>> |\.\.\. |\$ |In \[\d*\]: | {2,5}\.\.\.: | {5,8}: "
 copybutton_prompt_is_regexp = True
+
+# -- Signatures with unit-annotated Quantity return types ----------------------
+
+# Annotations like `Annotated[u.Quantity, u.cm**2]`, or the equivalent
+# `u.Quantity[u.cm**2]`, are typing.Annotated objects, which autodoc renders
+# as `Annotated[Quantity, Unit("cm2")]`.
+_ANNOTATED_QUANTITY = re.compile(
+    r"~?(?:typing\.)?Annotated\["
+    r"~?(?:astropy\.units\.(?:quantity\.)?)?Quantity, "
+    r"Unit\(\"([^\"]*)\"\)\]"
+)
+
+
+def _readable_quantity_annotations(
+    _app, _what, _name, _obj, _options, signature, return_annotation
+):
+    """
+    Render ``Annotated[Quantity, Unit("X")]`` as ``Quantity['X']``, with the
+    unit in Unicode (e.g., ``Quantity['cm³ ph Å⁻¹ s⁻¹ sr⁻¹']``).
+    """
+
+    def _rewrite(text: str | None) -> str | None:
+        if not text:
+            return text
+        return _ANNOTATED_QUANTITY.sub(
+            lambda match: (
+                "~astropy.units.Quantity"
+                f"['{u.Unit(match.group(1)).to_string('unicode')}']"
+            ),
+            text,
+        )
+
+    return _rewrite(signature), _rewrite(return_annotation)
+
+
+def setup(app):
+    app.connect("autodoc-process-signature", _readable_quantity_annotations)

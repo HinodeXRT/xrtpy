@@ -1,3 +1,4 @@
+import pathlib
 import sys
 
 import nox
@@ -5,11 +6,13 @@ import nox_uv
 
 nox.options.default_venv_backend = "uv"
 
-supported_python_versions = ("3.11", "3.12", "3.13", "3.14")
+supported_python_versions = ("3.11", "3.12", "3.13", "3.14", "3.15")
 
 maxpython = max(supported_python_versions)
 minpython = min(supported_python_versions)
 docpython = "3.13"
+
+PYPROJECT = nox.project.load_toml("pyproject.toml")
 
 current_python = f"{sys.version_info.major}.{sys.version_info.minor}"
 
@@ -44,12 +47,12 @@ test_specifiers: list = [
 def tests(session, test_specifier: nox._parametrize.Param) -> None:
     """Run tests with pytest."""
 
-    install_options = (
-        ["--resolution=lowest-direct"] if test_specifier == "lowest-direct" else []
+    install_options: tuple[str, ...] = (
+        ("--resolution=lowest-direct",) if test_specifier == "lowest-direct" else ()
     )
 
-    pytest_options: list[str] = (
-        with_coverage if test_specifier == "with code coverage" else []
+    pytest_options: tuple[str, ...] = (
+        with_coverage if test_specifier == "with code coverage" else ()
     )
 
     # session.install("uv")
@@ -73,13 +76,24 @@ def lint(session: nox.Session) -> None:
     )
 
 
+@nox.session(python=maxpython)
+def typecheck(session: nox.Session) -> None:
+    """Perform static type checking with ty."""
+    session.install(".", *nox.project.dependency_groups(PYPROJECT, "test", "typecheck"))
+    session.run(
+        "ty",
+        "check",
+        "--python",
+        pathlib.Path(session.virtualenv.location),
+        *session.posargs,
+    )
+
+
 @nox.session
 def build(session: nox.Session) -> None:
     """Build & verify the source distribution and wheel."""
-    session.install("twine", "build")
-    build_command = ("python", "-m", "build")
-    session.run(*build_command, "--sdist")
-    session.run(*build_command, "--wheel")
+    session.install("twine", "uv")
+    session.run("uv", "build", "--sdist", "--wheel")
     session.run("twine", "check", "dist/*", *session.posargs)
 
 
@@ -88,7 +102,7 @@ def docs(session):
     """
     Build documentation with Sphinx.
 
-    This session may require installation of pandoc and graphviz.
+    This session may require installation of graphviz.
     """
     sphinx_paths = ["docs", "docs/_build/html"]
     sphinx_fail_on_warnings = ["-W", "--keep-going"]
@@ -100,6 +114,5 @@ def docs(session):
     session.run(
         "sphinx-build",
         *sphinx_opts,
-        *sphinx_nitpicky,
         *session.posargs,
     )

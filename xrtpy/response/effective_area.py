@@ -2,11 +2,11 @@ __all__ = [
     "EffectiveAreaFundamental",
 ]
 
-import datetime
+import datetime as dt
 import math
 from functools import cached_property
 from pathlib import Path
-from typing import NamedTuple
+from typing import Annotated, NamedTuple
 
 import astropy.time
 import numpy as np
@@ -177,7 +177,7 @@ class EffectiveAreaFundamental:
         return self._is_combo
 
     @property
-    def observation_date(self) -> str:
+    def observation_date(self) -> astropy.time.Time:
         """
         Date of observation.
         """
@@ -207,9 +207,9 @@ class EffectiveAreaFundamental:
             -1
         ].datetime.strftime("%Y/%m/%d")
 
-        modified_time_datetime = datetime.datetime.fromtimestamp(  # noqa: DTZ006
-            modified_time_path
-        ).strftime("%Y/%m/%d")
+        modified_time_datetime = dt.datetime.fromtimestamp(modified_time_path).strftime(
+            "%Y/%m/%d"
+        )
 
         if observation_date > modified_time:
             raise ValueError(
@@ -367,7 +367,7 @@ class EffectiveAreaFundamental:
         return self._filter_contamination[filter2_index][self._filter2_wheel]
 
     @property
-    def contamination_on_filter1(self) -> u.angstrom:
+    def contamination_on_filter1(self) -> Annotated[u.Quantity, u.angstrom]:
         """
         Interpolates contamination layer thickness on filter1.
         """
@@ -675,7 +675,7 @@ class EffectiveAreaFundamental:
         )
 
     @u.quantity_input
-    def effective_area(self) -> u.cm**2:
+    def effective_area(self) -> Annotated[u.Quantity, u.cm**2]:
         r"""
         Calculate the Effective Area.
 

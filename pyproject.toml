@@ -1,21 +1,19 @@
 [build-system]
-build-backend = "setuptools.build_meta"
-requires = [
-  "setuptools>=62.1,!=71.0.1",
-  "setuptools-scm[toml]>=6.2",
-  "wheel>=0.34",
-]
+build-backend = "uv_build"
+requires = [ "uv-build>=0.13.7,<0.14" ]
 
 [project]
 name = "xrtpy"
+version = "0.6.0"
 description = "For analyzing data from the X-Ray Telescope (XRT) on the Hinode spacecraft."
 readme = "README.md"
 keywords = [ "Hinode", "Solar Physics", "x-ray", "XRT" ]
-license = { file = "LICENSE" }
+license = "BSD-2-Clause"
+license-files = [ "LICENSE", "licenses/*" ]
 authors = [
   { name = "Joy Velasquez", email = "joy.velasquez@cfa.harvard.edu" },
   { name = "Jonathan Slavin", email = "jslavin@cfa.harvard.edu" },
-  { name = "Nick Murpy", email = "namurphy@cfa.harvard.edu" },
+  { name = "Nick Murphy", email = "namurphy@cfa.harvard.edu" },
   { name = "Will Barnes" },
   { name = "Nabil Freij", email = "nabil.freij@gmail.com" },
   { name = "Stuart Mumford" },
@@ -26,17 +24,16 @@ requires-python = ">=3.11"
 classifiers = [
   "Development Status :: 4 - Beta",
   "Intended Audience :: Science/Research",
-  "License :: OSI Approved :: BSD License",
   "Operating System :: OS Independent",
   "Programming Language :: Python :: 3 :: Only",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
   "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
   "Topic :: Scientific/Engineering :: Astronomy",
   "Topic :: Scientific/Engineering :: Physics",
 ]
-dynamic = [ "version" ]
 dependencies = [
   "astropy>=6",
   "lmfit>=1.2.2",
@@ -75,18 +72,54 @@ docs = [
   "sunpy[map,net]>=7.0.5",
 ]
 nox = [
-  "nox>=2026.7.11",
+  "nox>=2026.10.20",
   "nox-uv>=0.8",
 ]
+typecheck = [
+  { include-group = "nox" },
+  "ty>=1",
+]
 
-[tool.setuptools]
-packages = [ "xrtpy" ]
-package-data."xrtpy.response" = [ "data/*.geny", "data/*.txt" ]
-package-data."xrtpy.response.tests" = [ "data/*/*/*.txt" ]
-package-data.xrtpy = [ "data/*" ]
-
-[tool.setuptools_scm]
-write_to = "xrtpy/version.py"
+# The sdist contains what is needed to build the package and its docs and
+# to run the nox sessions, but not package tests (whose data are too large)
+# or files that are not part of the package (IDL_scripts/, joss/, and
+# xrt_dem_validation/). The wheel contains the package without its tests.
+# Neither contains the data files that XRTpy does not use.
+[tool.uv]
+build-backend.module-root = ""
+build-backend.source-exclude = [
+  "docs/_build",
+  "docs/api",
+  "docs/generated",
+  "docs/sg_execution_times.rst",
+  "xrtpy/**/tests",
+  # Data files that XRTpy does not use
+  "xrtpy/data",
+  "xrtpy/response/data/.gitignore",
+  "xrtpy/response/data/xrt_contam_on_ccd.geny",
+]
+build-backend.source-include = [
+  ".gitignore",
+  ".pre-commit-config.yaml",
+  ".readthedocs.yaml",
+  ".ruff.toml",
+  "_typos.toml",
+  "changelog/**",
+  "conftest.py",
+  "docs/**",
+  "examples/**",
+  "licenses/**",
+  "noxfile.py",
+  "pytest.ini",
+  "typings/**",
+]
+build-backend.wheel-exclude = [
+  "xrtpy/**/tests",
+  # Data files that XRTpy does not use
+  "xrtpy/data",
+  "xrtpy/response/data/.gitignore",
+  "xrtpy/response/data/xrt_contam_on_ccd.geny",
+]
 
 [tool.codespell]
 ignore-words-list = """
@@ -105,6 +138,11 @@ tne,
 ue
 """
 skip = "*.genx,*.geny,*.png,*egg*,.git,.hypothesis,.nox,.tox,.idea,__pycache__,_build"
+
+[tool.ty]
+src.exclude = [ "xrt_dem_validation/" ]
+# Partial type stubs for dependencies that lack type annotations
+environment.extra-paths = [ "typings" ]
 
 [tool.pytest]
 ini_options.testpaths = [ "." ]
@@ -135,11 +173,11 @@ ini_options.norecursedirs = [
 ini_options.xfail_strict = true
 
 [tool.coverage]
-run.branch = true
-run.omit = [
-  "*/*version.py",
-]
 run.source = [ "xrtpy" ]
+run.omit = [
+  "xrtpy/xrt_dem_iterative/tests/physical_data_testing/*",
+]
+run.branch = true
 report.exclude_lines = [
   "@abstractmethod",
   "coverage: ignore",

@@ -581,7 +581,7 @@ def calculate_TE_errors(map1, map2, T_e, EM, model_ratio, tresp1, tresp2, Trange
     # (h*c/lambda) * 1/(eV per electron) * 1/gain
     e2dn = (h.to(u.eV * u.s) * c.to(u.angstrom / u.s) / (wvl * eVe * gain)).value
     dwvl = wvl[1:] - wvl[:-1]
-    dwvl = np.append(dwvl, dwvl[-1]).value
+    dwvl = np.append(dwvl.value, dwvl.value[-1])
 
     Tmodel = tresp1.CHIANTI_temperature.value
     logTmodel = np.log10(Tmodel)
@@ -754,7 +754,7 @@ def make_results_maps(hdr1, hdr2, T_e, EM, T_error, EMerror, extra_metadata):
     new_hdr["L1_file2"] = filename2
     extra_values, extra_comments = split_values_comments(extra_metadata)
     new_hdr.update(extra_values)
-    create_date = datetime.now().ctime()  # noqa: DTZ005
+    create_date = datetime.now().ctime()
     new_hdr["history"] = f"Created by temperature_from_filter_ratio {create_date}\n"
     Thdr = new_hdr.copy()
     Thdr["BUNIT"] = "log10(K)"

@@ -1,0 +1,96 @@
+XRTpy v0.6.0
+=========================
+
+New Features
+------------
+- Introduced :class:`~xrtpy.xrt_dem_iterative.XRTDEMIterative`, a Python
+  implementation of the IDL routine :file:`xrt_dem_iterative2.pro`. This solver
+  uses spline-parameterized DEM curves and iterative least-squares fitting to
+  infer the DEM from Hinode/XRT multi-filter
+  observations. (`#367 <https://github.com/HinodeXRT/xrtpy/pull/367>`__)
+- Added Monte Carlo uncertainty estimation to the DEM solver through the
+  ``monte_carlo_runs`` parameter. Perturbed intensity realizations are used
+  to estimate the spread in :math:`\mathrm{DEM}(T)`.
+- Added support for user-supplied intensity uncertainties through the
+  ``intensity_uncertainties`` parameter. If not provided, the default uncertainty is
+  ``max(0.03 * intensity, 2 DN/s/pix)``, matching the IDL behavior.
+- Added ``plot_dem()`` and ``plot_dem_mc()`` methods to
+  :class:`~xrtpy.xrt_dem_iterative.XRTDEMIterative` for visualizing the base
+  DEM solution and Monte Carlo ensemble.
+- Added a ``summary()`` method to
+  :class:`~xrtpy.xrt_dem_iterative.XRTDEMIterative` that reports the solver
+  configuration, inputs, and results.
+- Added a :file:`py.typed` marker (:pep:`561`) so that type checkers use
+  XRTpy's type annotations. (`#475 <https://github.com/HinodeXRT/xrtpy/pull/475>`__)
+- Made :mod:`xrtpy.image_correction`, :mod:`xrtpy.util` and
+  :mod:`xrtpy.xrt_dem_iterative` available as attributes of :mod:`xrtpy` after
+  ``import xrtpy``. (`#483 <https://github.com/HinodeXRT/xrtpy/pull/483>`__)
+
+Documentation Updates
+---------------------
+- Added a new DEM overview page introducing DEM analysis with Hinode/XRT,
+  describing the mathematical background, and providing worked examples
+  using :class:`~xrtpy.xrt_dem_iterative.XRTDEMIterative`.
+- Added an API reference page for ``xrtpy.xrt_dem_iterative``.
+- Updated the general documentation, including the XRT overview, getting
+  started guide, glossary, and documentation index. (`#398
+  <https://github.com/HinodeXRT/xrtpy/pull/398>`__)
+- Changed the light leak removal example to download its synoptic composite
+  image, and removed that image from :file:`xrtpy/image_correction/data/example_data/`,
+  reducing the size of the wheel by 4.2 MB. (`#476
+  <https://github.com/HinodeXRT/xrtpy/pull/476>`__)
+
+Testing and Infrastructure
+--------------------------
+- Enabled parallel test execution and improved pytest output and test
+  distribution settings. (`#400
+  <https://github.com/HinodeXRT/xrtpy/pull/400>`__)
+- Added Python 3.14 and 3.15 to the supported Python versions and continuous
+  integration test matrix. (`#401
+  <https://github.com/HinodeXRT/xrtpy/pull/401>`__ and `#451
+  <https://github.com/HinodeXRT/xrtpy/pull/451>`__)
+- Switched the build backend and frontend from setuptools to ``uv build``, and removed setuptools_scm. The version is now set statically in :file:`pyproject.toml`. (`#425
+  <https://github.com/HinodeXRT/xrtpy/pull/425>`__)
+- Added a check to the PyPI publish workflow that the release tag matches the version in :file:`pyproject.toml`, and a job that opens a pull request to bump the version to the next minor development version after each release. (`#428
+  <https://github.com/HinodeXRT/xrtpy/pull/428>`__)
+- Added :file:`AGENTS.md` with guidance for AI coding agents. (`#455
+  <https://github.com/HinodeXRT/xrtpy/pull/455>`__)
+- Cached the data downloaded by gallery examples in the documentation
+  build on GitHub Actions, so that the build does not fail when the
+  data archives are unreachable. (`#461
+  <https://github.com/HinodeXRT/xrtpy/pull/461>`__)
+- Changed type annotations that used bare `astropy.units` units, such as
+  ``-> u.cm``, to the ``u.Quantity[u.cm]`` form. (`#466
+  <https://github.com/HinodeXRT/xrtpy/pull/466>`__)
+- Added a ``typecheck`` dependency group and a ``typecheck`` nox session that
+  performs static type checking with `ty <https://docs.astral.sh/ty/>`__, and
+  added this session to continuous integration.
+- Included the license files in the wheel, set the license metadata with an
+  SPDX expression (``BSD-2-Clause``) following :pep:`639`, and removed the
+  deprecated license classifier. (`#471
+  <https://github.com/HinodeXRT/xrtpy/pull/471>`__)
+
+Bug Fixes
+---------
+- Fixed ``xrtpy.util.filename2repo_path`` raising an `AttributeError` for
+  JPEG2000 (:file:`.jp2`) filenames, and returning URLs with backslashes on
+  Windows. (`#478
+  <https://github.com/HinodeXRT/xrtpy/pull/478>`__)
+
+Compatibility
+-------------
+- Requires Python 3.11 or later.
+- Added a dependency on ``lmfit``.
+
+Deprecations
+------------
+- Support for Python 3.11 and 3.12 will be dropped in the subsequent release.
+- The ``dev``, ``tests``, and ``docs`` optional dependency categories will be removed in favor of dependency groups in a subsequent release.  These extras will no longer be installable with commands like ``pip install xrtpy[dev,tests,docs]``.
+
+Removals
+--------
+- Removed a duplicate copy of :file:`XRT_emiss_model.default_CHIANTI.geny` from
+  :file:`xrtpy/response/data/`, and excluded unused data files from the sdist
+  and wheel: :file:`xrtpy/response/data/xrt_contam_on_ccd.geny` (superseded by
+  :file:`xrt_contam_on_ccd.sav`) and the :file:`xrtpy/data/` directory. (`#473
+  <https://github.com/HinodeXRT/xrtpy/pull/473>`__)
