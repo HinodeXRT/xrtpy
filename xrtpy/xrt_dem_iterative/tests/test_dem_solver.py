@@ -5,6 +5,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pytest
 from lmfit import Parameters
+from scipy.interpolate import CubicSpline
 
 from xrtpy.response.channel import Channel
 from xrtpy.response.tools import generate_temperature_responses
@@ -1037,6 +1038,62 @@ def test_n_spl_formula_for_various_filter_counts(n_filters, expected_n_spl):
     x._prepare_spline_system()
 
     assert x.n_spl == expected_n_spl
+
+
+def _solver_with_knots(n_spl: int) -> XRTDEMIterative:
+    filters = ["Al-poly"]
+    responses = generate_temperature_responses(filters, "2015-06-01T00:00:00")
+    x = XRTDEMIterative(filters, np.array([300.0]), responses)
+    x.create_logT_grid()
+    x.n_spl = n_spl
+    x.spline_logT = np.linspace(np.min(x.logT), np.max(x.logT), n_spl)
+    return x
+
+
+@pytest.mark.parametrize("n_spl", [2, 3, 5, 7])
+def test_reconstruct_dem_from_knots_matches_natural_cubic_spline(n_spl):
+    """The precomputed spline basis must reproduce a natural cubic spline
+    through the knot values of log10(DEM)."""
+    x = _solver_with_knots(n_spl)
+    knot_vals = np.random.default_rng(42).uniform(18.0, 23.0, n_spl)
+
+    params = Parameters()
+    for i, value in enumerate(knot_vals):
+        params.add(f"knot_{i}", value=value)
+
+    expected_log_dem = CubicSpline(x.spline_logT, knot_vals, bc_type="natural")(x.logT)
+    log_dem = np.log10(x._reconstruct_dem_from_knots(params))
+
+    # The basis product and the spline evaluation differ only in the order of
+    # floating-point operations; log10 of 10**y adds a few ulps more.
+    np.testing.assert_allclose(log_dem, expected_log_dem, rtol=1e-13, atol=0)
+
+
+def test_reconstruct_dem_from_knots_single_knot_is_constant():
+    x = _solver_with_knots(1)
+    params = Parameters()
+    params.add("knot_0", value=21.0)
+
+    dem = x._reconstruct_dem_from_knots(params)
+
+    np.testing.assert_allclose(dem, np.full_like(x.logT, 1e21), rtol=1e-14, atol=0)
+
+
+def test_spline_basis_is_rebuilt_when_knot_positions_change():
+    x = _solver_with_knots(3)
+    params = Parameters()
+    for i, value in enumerate([20.0, 22.0, 19.0]):
+        params.add(f"knot_{i}", value=value)
+    x._reconstruct_dem_from_knots(params)
+
+    x.spline_logT = np.array([x.logT[0], x.logT[len(x.logT) // 4], x.logT[-1]])
+    expected_log_dem = CubicSpline(
+        x.spline_logT, [20.0, 22.0, 19.0], bc_type="natural"
+    )(x.logT)
+    log_dem = np.log10(x._reconstruct_dem_from_knots(params))
+
+    # Same reasoning as in test_reconstruct_dem_from_knots_matches_natural_cubic_spline.
+    np.testing.assert_allclose(log_dem, expected_log_dem, rtol=1e-13, atol=0)
 
 
 def test_build_lmfit_parameters_count_bounds_and_initial_values():
