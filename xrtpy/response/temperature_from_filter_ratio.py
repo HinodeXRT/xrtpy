@@ -8,7 +8,7 @@ from typing import Any, NamedTuple
 
 import numpy as np
 from astropy import units as u
-from astropy.constants import c, h  # ty: ignore[missing-module-member]
+from astropy.constants import c, h
 from sunpy.coordinates.sun import B0, angular_radius
 from sunpy.image.resample import reshape_image_to_4d_superpixel
 from sunpy.map import Map
