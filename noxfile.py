@@ -9,7 +9,7 @@ supported_python_versions = ("3.11", "3.12", "3.13", "3.14", "3.15")
 
 maxpython = max(supported_python_versions)
 minpython = min(supported_python_versions)
-docpython = "3.13"
+docpython = maxpython
 
 PYPROJECT = nox.project.load_toml("pyproject.toml")
 
@@ -59,7 +59,17 @@ def tests(session, test_specifier: nox._parametrize.Param) -> None:
 
     session.env["MPLBACKEND"] = "Agg"
 
-    session.run(*pytest_command, *pytest_options, *session.posargs)
+    # Run doctests only on the newest supported Python, since output such as
+    # reprs can change between versions. An empty doctest_plus turns off
+    # pytest-doctestplus, which collects docstring and RST doctests.
+    doctest_options = [] if session.python == maxpython else ["-o", "doctest_plus="]
+
+    session.run(
+        *pytest_command,
+        *pytest_options,
+        *doctest_options,
+        *session.posargs,
+    )
 
 
 @nox.session

@@ -61,9 +61,9 @@ jobs:
           python: '3.15'
           nox_session: typecheck
 
-        - name: Documentation, Python 3.13, Ubuntu
+        - name: Documentation, Python 3.15, Ubuntu
           os: ubuntu-latest
-          python: '3.13'
+          python: '3.15'
           nox_session: docs
 
     steps:

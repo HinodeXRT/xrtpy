@@ -8,7 +8,7 @@ sphinx:
 build:
   os: ubuntu-lts-latest
   tools:
-    python: latest
+    python: '3.15'
   apt_packages:
   - graphviz
   jobs:
