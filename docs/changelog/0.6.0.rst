@@ -20,6 +20,8 @@ New Features
 - Added a ``summary()`` method to
   :class:`~xrtpy.xrt_dem_iterative.XRTDEMIterative` that reports the solver
   configuration, inputs, and results.
+- Added a :file:`py.typed` marker (:pep:`561`) so that type checkers use
+  XRTpy's type annotations. (`#475 <https://github.com/HinodeXRT/xrtpy/pull/475>`__)
 
 Documentation Updates
 ---------------------
@@ -56,6 +58,10 @@ Testing and Infrastructure
 - Added a ``typecheck`` dependency group and a ``typecheck`` nox session that
   performs static type checking with `ty <https://docs.astral.sh/ty/>`__, and
   added this session to continuous integration.
+- Included the license files in the wheel, set the license metadata with an
+  SPDX expression (``BSD-2-Clause``) following :pep:`639`, and removed the
+  deprecated license classifier. (`#471
+  <https://github.com/HinodeXRT/xrtpy/pull/471>`__)
 
 Compatibility
 -------------
