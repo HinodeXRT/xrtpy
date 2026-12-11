@@ -170,7 +170,7 @@ def parse_sav_filename(sav_path: str | Path) -> SavCase:
         fname, val = _parse_filter_token(token)
         if fname is not None:
             filters.append(fname)
-            intensities.append(val)
+            intensities.append(val)  # ty: ignore[invalid-argument-type]
 
     if not filters:
         raise ValueError(

@@ -44,7 +44,7 @@ from pathlib import Path
 
 import numpy as np
 import pytest
-from utils_sav_io import (
+from utils_sav_io import (  # ty: ignore[import-not-found]
     IDLMCResult,
     SavCase,
     discover_mc_cases,

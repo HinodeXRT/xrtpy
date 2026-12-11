@@ -47,6 +47,9 @@ Testing and Infrastructure
 - Changed type annotations that used bare `astropy.units` units, such as
   ``-> u.cm``, to the ``u.Quantity[u.cm]`` form. (`#466
   <https://github.com/HinodeXRT/xrtpy/pull/466>`__)
+- Added a ``typecheck`` dependency group and a ``typecheck`` nox session that
+  performs static type checking with `ty <https://docs.astral.sh/ty/>`__, and
+  added this session to continuous integration.
 
 Compatibility
 -------------
