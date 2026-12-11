@@ -44,6 +44,8 @@ Testing and Infrastructure
   <https://github.com/HinodeXRT/xrtpy/pull/425>`__)
 - Added a check to the PyPI publish workflow that the release tag matches the version in :file:`pyproject.toml`, and a job that opens a pull request to bump the version to the next minor development version after each release. (`#428
   <https://github.com/HinodeXRT/xrtpy/pull/428>`__)
+- Added :file:`AGENTS.md` with guidance for AI coding agents. (`#455
+  <https://github.com/HinodeXRT/xrtpy/pull/455>`__)
 - Changed type annotations that used bare `astropy.units` units, such as
   ``-> u.cm``, to the ``u.Quantity[u.cm]`` form. (`#466
   <https://github.com/HinodeXRT/xrtpy/pull/466>`__)
