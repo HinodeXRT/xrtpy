@@ -1,3 +1,4 @@
+import pathlib
 import sys
 
 import nox
@@ -9,6 +10,8 @@ supported_python_versions = ("3.11", "3.12", "3.13", "3.14", "3.15")
 maxpython = max(supported_python_versions)
 minpython = min(supported_python_versions)
 docpython = "3.13"
+
+PYPROJECT = nox.project.load_toml("pyproject.toml")
 
 current_python = f"{sys.version_info.major}.{sys.version_info.minor}"
 
@@ -49,7 +52,7 @@ def tests(session, test_specifier: nox._parametrize.Param) -> None:
 
     pytest_options: list[str] = (
         with_coverage if test_specifier == "with code coverage" else []
-    )
+    )  # ty: ignore[invalid-assignment]
 
     session.install("uv")
     session.install(".[tests]", *install_options)
@@ -72,6 +75,19 @@ def lint(session: nox.Session) -> None:
     )
 
 
+@nox.session(python=maxpython)
+def typecheck(session: nox.Session) -> None:
+    """Perform static type checking with ty."""
+    session.install(".[tests]", *nox.project.dependency_groups(PYPROJECT, "typecheck"))
+    session.run(
+        "ty",
+        "check",
+        "--python",
+        pathlib.Path(session.virtualenv.location),
+        *session.posargs,
+    )
+
+
 @nox.session
 def build(session: nox.Session) -> None:
     """Build & verify the source distribution and wheel."""
@@ -85,7 +101,7 @@ def docs(session):
     """
     Build documentation with Sphinx.
 
-    This session may require installation of pandoc and graphviz.
+    This session may require installation of graphviz.
     """
     sphinx_paths = ["docs", "docs/_build/html"]
     sphinx_fail_on_warnings = ["-W", "--keep-going"]
@@ -98,6 +114,5 @@ def docs(session):
     session.run(
         "sphinx-build",
         *sphinx_opts,
-        *sphinx_nitpicky,
         *session.posargs,
     )

@@ -488,7 +488,7 @@ def test_plot_dem_runs_without_error():
         temperature_responses=responses,
     )
     x.solve()
-    x.plot_dem()
+    x.plot_dem()  # ty: ignore[missing-attribute]
     plt.close("all")
 
 
@@ -507,7 +507,7 @@ def test_plot_dem_mc_runs_without_error():
         monte_carlo_runs=0,
     )
     x.solve()
-    x.plot_dem_mc()
+    x.plot_dem_mc()  # ty: ignore[missing-attribute]
     plt.close("all")
 
     # With MC
@@ -518,7 +518,7 @@ def test_plot_dem_mc_runs_without_error():
         monte_carlo_runs=3,
     )
     x2.solve()
-    x2.plot_dem_mc()
+    x2.plot_dem_mc()  # ty: ignore[missing-attribute]
     plt.close("all")
 
 
