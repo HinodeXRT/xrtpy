@@ -74,6 +74,11 @@ urls.Documentation = "https://xrtpy.readthedocs.io"
 urls.Issues = "https://github.com/HinodeXRT/xrtpy/issues"
 urls.Repository = "https://github.com/HinodeXRT/xrtpy"
 
+[dependency-groups]
+typecheck = [
+  "ty>=1",
+]
+
 # Match the files that setuptools and setuptools_scm put in the sdist
 # (all git-tracked files except package tests) and wheel (no tests).
 [tool.uv]
