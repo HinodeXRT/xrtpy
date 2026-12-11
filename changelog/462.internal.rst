@@ -1,1 +1,1 @@
-Enabled verbose output and ``--keep-going`` for documentation builds on Read the Docs.
+Enabled verbose output for documentation builds on Read the Docs.
