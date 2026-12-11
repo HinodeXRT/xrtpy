@@ -108,6 +108,7 @@ build-backend.source-include = [
   "licenses/**",
   "noxfile.py",
   "pytest.ini",
+  "typings/**",
 ]
 build-backend.wheel-exclude = [ "xrtpy/*/tests" ]
 
@@ -128,6 +129,10 @@ tne,
 ue
 """
 skip = "*.genx,*.geny,*.png,*egg*,.git,.hypothesis,.nox,.tox,.idea,__pycache__,_build"
+
+[tool.ty]
+# Partial type stubs for dependencies that lack type annotations
+environment.extra-paths = [ "typings" ]
 
 [tool.pytest]
 ini_options.testpaths = [ "." ]
