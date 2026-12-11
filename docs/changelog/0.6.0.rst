@@ -50,6 +50,9 @@ Testing and Infrastructure
 - Added a ``typecheck`` dependency group and a ``typecheck`` nox session that
   performs static type checking with `ty <https://docs.astral.sh/ty/>`__, and
   added this session to continuous integration.
+- Changed the default thumbnail for gallery examples to a local file, so that
+  the documentation can be built without running the examples. (`#469
+  <https://github.com/HinodeXRT/xrtpy/pull/469>`__)
 
 Compatibility
 -------------
