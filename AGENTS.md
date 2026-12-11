@@ -44,7 +44,7 @@ The scripts in `xrt_dem_validation/` and `IDL_scripts/` should not be run withou
 
 ## Conventions
 
-- Public functions and classes use `astropy.units` Quantities; properties annotate their return units (for example, `-> u.Quantity[u.cm**2]` or `-> u.cm**2]`).
+- Public functions and classes use `astropy.units` Quantities; properties annotate their return units (for example, `-> u.Quantity[u.cm**2]` or `-> u.cm**2`).
 - Supported Python is `>=3.11`. CI tests 3.11 (lowest-direct dependency resolution) through 3.15.
 - The version is set statically in `pyproject.toml` (build backend `uv_build`); `xrtpy.__version__` comes from `importlib.metadata`.
 - New package data files go inside the package directory; `uv_build` includes them automatically. Package tests are excluded from the wheel.
