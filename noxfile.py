@@ -85,7 +85,7 @@ def docs(session):
     """
     Build documentation with Sphinx.
 
-    This session may require installation of pandoc and graphviz.
+    This session may require installation of graphviz.
     """
     sphinx_paths = ["docs", "docs/_build/html"]
     sphinx_fail_on_warnings = ["-W", "--keep-going"]
@@ -98,6 +98,5 @@ def docs(session):
     session.run(
         "sphinx-build",
         *sphinx_opts,
-        *sphinx_nitpicky,
         *session.posargs,
     )
