@@ -12,7 +12,7 @@ import matplotlib.pyplot as plt
 
 import xrtpy
 
-##############################################################################
+# %%
 # We begin by defining a filter channel by its common abbreviation.
 # In this example we will be exploring the titanium-on-polyimide filter.
 # For detailed information about various filter channels and their characteristics, you can refer to :ref:`xrtpy-about-xrt-filters`.
@@ -23,7 +23,7 @@ import xrtpy
 
 channel = xrtpy.response.Channel("Ti-poly")
 
-##############################################################################
+# %%
 # Now that we have created our channel, we can delve into the XRT instrument and its properties.
 # We will start by examining basic information about the XRT instrument.
 
@@ -31,7 +31,7 @@ print("Selected filter:", channel.name)
 print("\nObservatory:", channel.observatory)
 print("Instrument:", channel.instrument)
 
-##############################################################################
+# %%
 # It is important to note that most instrument properties of XRT remain the same
 # regardless of the specific filter being used. This means that many characteristics
 # and specifications of the XRT instrument, such as its dimensions,
@@ -47,7 +47,7 @@ print("Gain left: ", channel.ccd.ccd_gain_left)
 print("Gain right: ", channel.ccd.ccd_gain_right)
 print("eV pre electron: ", channel.ccd.ccd_energy_per_electron)
 
-##############################################################################
+# %%
 # We can explore the XRT entrance filter properties utilizing ``entrancefilter``.
 
 print(channel.entrancefilter.entrancefilter_name)
@@ -55,7 +55,7 @@ print("Material: ", channel.entrancefilter.entrancefilter_material)
 print("Thickness: ", channel.entrancefilter.entrancefilter_thickness)
 print("Density: ", channel.entrancefilter.entrancefilter_density)
 
-##############################################################################
+# %%
 # XRT data is recorded through nine X-ray filters, which are implemented using two filter wheels.
 #
 # By utilizing the ``channel.filter_#`` notation, where ``#`` represents filter wheel 1 or 2,
@@ -69,14 +69,14 @@ print("\nFilter material:", channel.filter_2.filter_material)
 print("Thickness: ", channel.filter_2.filter_thickness)
 print("Density: ", channel.filter_2.filter_density)
 
-##############################################################################
+# %%
 # We can explore geometry factors in the XRT using ``geometry``.
 
 print(channel.geometry.geometry_name)
 print("\nFocal length:", channel.geometry.geometry_focal_len)
 print("Aperture Area:", channel.geometry.geometry_aperture_area)
 
-##############################################################################
+# %%
 # The XRT is equipped with two mirrors and We can access the properties of these
 # mirrors using the ``channel_mirror_#`` notation, where ``#`` represents the
 # first or second mirror surface.
@@ -86,7 +86,7 @@ print("Material: ", channel.mirror_1.mirror_material)
 print("Density: ", channel.mirror_1.mirror_density)
 print("Graze_angle: ", channel.mirror_1.mirror_graze_angle)
 
-##############################################################################
+# %%
 # Finally we can explore the XRT transmission properties
 
 plt.figure()
