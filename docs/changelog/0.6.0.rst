@@ -66,7 +66,8 @@ Testing and Infrastructure
 Bug Fixes
 ---------
 - Fixed ``xrtpy.util.filename2repo_path`` raising an `AttributeError` for
-  JPEG2000 (:file:`.jp2`) filenames. (`#478
+  JPEG2000 (:file:`.jp2`) filenames, and returning URLs with backslashes on
+  Windows. (`#478
   <https://github.com/HinodeXRT/xrtpy/pull/478>`__)
 
 Compatibility

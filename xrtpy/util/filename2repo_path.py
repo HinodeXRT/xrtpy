@@ -1,5 +1,5 @@
 import logging
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 
 def filename2repo_path(
@@ -43,10 +43,10 @@ def filename2repo_path(
     # deal with issue of Path converting // to /
     if "//" in urlroot:
         trans, root = urlroot.split("//")
-        root = Path(root)
+        root = PurePosixPath(root)
     else:
         trans = "https:"
-        root = Path(urlroot)
+        root = PurePosixPath(urlroot)
 
     filename = Path(filename)
     if filename.suffix == ".jp2":
