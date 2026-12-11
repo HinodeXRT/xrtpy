@@ -1042,6 +1042,56 @@ class XRTDEMIterative:
             print(f"  - Monte Carlo complete ({N} runs)     ")  # final line after loop
         return self.dem
 
+    def plot_dem(self) -> None:
+        """
+        Plot the base DEM solution in log10 space.
+
+        Runs `~xrtpy.xrt_dem_iterative.XRTDEMIterative.solve` first if the
+        DEM has not been solved for yet. No Monte Carlo results are needed.
+        """
+        dem_plotting.plot_dem(self)
+
+    def plot_dem_mc(
+        self,
+        mc_color: str = "black",
+        base_color: str = "#1E90FF",
+        alpha_mc: float = 0.18,
+        lw_mc: float = 1.0,
+        lw_base: float = 2.0,
+        figsize: tuple[float, float] = (9, 6),
+    ) -> None:
+        """
+        Plot the base DEM solution together with the Monte Carlo ensemble.
+
+        Runs `~xrtpy.xrt_dem_iterative.XRTDEMIterative.solve` first if the
+        DEM has not been solved for yet. If there are no Monte Carlo results,
+        only the base DEM is plotted.
+
+        Parameters
+        ----------
+        mc_color : str, default: "black"
+            Color of the Monte Carlo realization curves.
+        base_color : str, default: "#1E90FF"
+            Color of the base DEM curve.
+        alpha_mc : float, default: 0.18
+            Opacity of the Monte Carlo realization curves.
+        lw_mc : float, default: 1.0
+            Line width of the Monte Carlo realization curves.
+        lw_base : float, default: 2.0
+            Line width of the base DEM curve.
+        figsize : tuple of float, default: (9, 6)
+            Figure width and height in inches.
+        """
+        dem_plotting.plot_dem_mc(
+            self,
+            mc_color=mc_color,
+            base_color=base_color,
+            alpha_mc=alpha_mc,
+            lw_mc=lw_mc,
+            lw_base=lw_base,
+            figsize=figsize,
+        )
+
     def summary(self):
         """
         Print a detailed, diagnostic summary of the DEM solver state.
@@ -1159,7 +1209,3 @@ class XRTDEMIterative:
         print(" • solver.plot_dem()     – Base DEM only")
         print(" • solver.plot_dem_mc()  – Base DEM + MC ensemble")
         print("\n" + "=" * 76 + "\n")
-
-
-XRTDEMIterative.plot_dem = dem_plotting.plot_dem  # ty: ignore[missing-attribute]
-XRTDEMIterative.plot_dem_mc = dem_plotting.plot_dem_mc  # ty: ignore[missing-attribute]
