@@ -80,8 +80,10 @@ typecheck = [
   "ty>=1",
 ]
 
-# Match the files that setuptools and setuptools_scm put in the sdist
-# (all git-tracked files except package tests) and wheel (no tests).
+# The sdist contains what is needed to build the package and its docs and
+# to run the nox sessions, but not package tests (whose data are too large)
+# or files that are not part of the package (IDL_scripts/, joss/, and
+# xrt_dem_validation/). The wheel contains the package without its tests.
 [tool.uv]
 build-backend.module-root = ""
 build-backend.source-exclude = [
@@ -101,8 +103,6 @@ build-backend.source-include = [
   "conftest.py",
   "docs/**",
   "examples/**",
-  "IDL_scripts/**",
-  "joss/**",
   "licenses/**",
   "noxfile.py",
   "pytest.ini",
