@@ -22,6 +22,9 @@ New Features
   configuration, inputs, and results.
 - Added a :file:`py.typed` marker (:pep:`561`) so that type checkers use
   XRTpy's type annotations. (`#475 <https://github.com/HinodeXRT/xrtpy/pull/475>`__)
+- Made :mod:`xrtpy.image_correction`, :mod:`xrtpy.util` and
+  :mod:`xrtpy.xrt_dem_iterative` available as attributes of :mod:`xrtpy` after
+  ``import xrtpy``. (`#483 <https://github.com/HinodeXRT/xrtpy/pull/483>`__)
 
 Documentation Updates
 ---------------------
