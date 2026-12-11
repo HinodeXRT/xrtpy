@@ -274,10 +274,11 @@ sphinx_gallery_conf = {
 copybutton_prompt_text = r">>> |\.\.\. |\$ |In \[\d*\]: | {2,5}\.\.\.: | {5,8}: "
 copybutton_prompt_is_regexp = True
 
-# -- Signatures with astropy.units.Quantity[unit] annotations ------------------
+# -- Signatures with unit-annotated Quantity return types ----------------------
 
-# Annotations like `u.Quantity[u.cm**2]` become typing.Annotated objects, which
-# autodoc renders as `Annotated[Quantity, Unit("cm2")]`.
+# Annotations like `Annotated[u.Quantity, u.cm**2]`, or the equivalent
+# `u.Quantity[u.cm**2]`, are typing.Annotated objects, which autodoc renders
+# as `Annotated[Quantity, Unit("cm2")]`.
 _ANNOTATED_QUANTITY = re.compile(
     r"~?(?:typing\.)?Annotated\["
     r"~?(?:astropy\.units\.(?:quantity\.)?)?Quantity, "

@@ -4,6 +4,7 @@ __all__ = [
 
 import logging
 from pathlib import Path
+from typing import Annotated
 
 import astropy.constants as const
 import numpy as np
@@ -188,19 +189,21 @@ class TemperatureResponseFundamental:
 
     @property
     @u.quantity_input
-    def pixel_size(self) -> u.Quantity[u.cm]:  # ty: ignore[invalid-type-form]
+    def pixel_size(self) -> Annotated[u.Quantity, u.cm]:
         """CCD pixel size. Units converted from μm to cm."""
         ccd_pixel_size = self._channel.ccd.ccd_pixel_size
         return ccd_pixel_size.to(u.cm)
 
     @property
     @u.quantity_input
-    def solid_angle_per_pixel(self) -> u.Quantity[u.sr / u.pix]:  # ty: ignore[invalid-type-form]
+    def solid_angle_per_pixel(self) -> Annotated[u.Quantity, u.sr / u.pix]:
         """This amount represents the solid angle, which is given in units of steradians over pixel."""
         return (self.pixel_size / self.focal_len) ** 2 * (u.sr / u.pix)
 
     @u.quantity_input
-    def spectra(self) -> u.Quantity[u.photon * u.cm**3 / (u.sr * u.s * u.Angstrom)]:  # ty: ignore[invalid-type-form]
+    def spectra(
+        self,
+    ) -> Annotated[u.Quantity, u.photon * u.cm**3 / (u.sr * u.s * u.Angstrom)]:
         """
         Interpolation between the spectra wavelength onto the channel wavelength.
 
@@ -220,7 +223,7 @@ class TemperatureResponseFundamental:
         return spectra_interpolate * u.Unit("photon cm3 sr-1 s-1 Angstrom-1")
 
     @u.quantity_input
-    def effective_area(self) -> u.Quantity[u.cm**2]:  # ty: ignore[invalid-type-form]
+    def effective_area(self) -> Annotated[u.Quantity, u.cm**2]:
         """
         Calculate the effective area.
 
@@ -232,7 +235,9 @@ class TemperatureResponseFundamental:
         return self._effective_area_fundamental.effective_area()
 
     @u.quantity_input
-    def integration(self) -> u.Quantity[u.electron * u.cm**5 / (u.s * u.pix)]:  # ty: ignore[invalid-type-form]
+    def integration(
+        self,
+    ) -> Annotated[u.Quantity, u.electron * u.cm**5 / (u.s * u.pix)]:
         """
         Perform the integration of the temperature response.
 
@@ -256,12 +261,14 @@ class TemperatureResponseFundamental:
 
     @property
     @u.quantity_input
-    def ccd_gain_right(self) -> u.Quantity[u.electron / u.DN]:  # ty: ignore[invalid-type-form]
+    def ccd_gain_right(self) -> Annotated[u.Quantity, u.electron / u.DN]:
         """Provide the camera gain in electrons per data number."""
         return self._channel.ccd.ccd_gain_right
 
     @u.quantity_input
-    def temperature_response(self) -> u.Quantity[u.DN * u.cm**5 / (u.s * u.pix)]:  # ty: ignore[invalid-type-form]
+    def temperature_response(
+        self,
+    ) -> Annotated[u.Quantity, u.DN * u.cm**5 / (u.s * u.pix)]:
         """
         Apply gain value to the Temperature Response.
 

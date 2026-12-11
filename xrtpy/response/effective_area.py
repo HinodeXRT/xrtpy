@@ -6,7 +6,7 @@ import datetime as dt
 import math
 from functools import cached_property
 from pathlib import Path
-from typing import NamedTuple
+from typing import Annotated, NamedTuple
 
 import astropy.time
 import numpy as np
@@ -367,7 +367,7 @@ class EffectiveAreaFundamental:
         return self._filter_contamination[filter2_index][self._filter2_wheel]
 
     @property
-    def contamination_on_filter1(self) -> u.Quantity[u.angstrom]:  # ty: ignore[invalid-type-form]
+    def contamination_on_filter1(self) -> Annotated[u.Quantity, u.angstrom]:
         """
         Interpolates contamination layer thickness on filter1.
         """
@@ -675,7 +675,7 @@ class EffectiveAreaFundamental:
         )
 
     @u.quantity_input
-    def effective_area(self) -> u.Quantity[u.cm**2]:  # ty: ignore[invalid-type-form]
+    def effective_area(self) -> Annotated[u.Quantity, u.cm**2]:
         r"""
         Calculate the Effective Area.
 
