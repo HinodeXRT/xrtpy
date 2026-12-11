@@ -12,6 +12,16 @@ build:
   apt_packages:
   - graphviz
   jobs:
+    # Pull request builds need main to find which files the pull request
+    # changes; see DOWNLOADING_EXAMPLES in docs/conf.py.
+    post_checkout:
+    - |
+      if [ "$READTHEDOCS_VERSION_TYPE" = "external" ]; then
+        if [ "$(git rev-parse --is-shallow-repository)" = "true" ]; then
+          git fetch --unshallow || true
+        fi
+        git fetch origin main:refs/remotes/origin/main || true
+      fi
     build:
       html:
       - cd docs && $READTHEDOCS_VIRTUALENV_PATH/bin/python -m sphinx -T -v -b html -d _build/doctrees -D language=$READTHEDOCS_LANGUAGE . $READTHEDOCS_OUTPUT/html
