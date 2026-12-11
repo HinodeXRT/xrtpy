@@ -6,7 +6,7 @@ Hinode_.
 import warnings
 from importlib.metadata import PackageNotFoundError, version
 
-from xrtpy import response
+from xrtpy import image_correction, response, util, xrt_dem_iterative
 
 try:
     __version__ = version("xrtpy")
@@ -15,4 +15,10 @@ except PackageNotFoundError:
     __version__ = "0.0.0"
 
 # Then you can be explicit to control what ends up in the namespace,
-__all__ = ["__version__", "response"]
+__all__ = [
+    "__version__",
+    "image_correction",
+    "response",
+    "util",
+    "xrt_dem_iterative",
+]
