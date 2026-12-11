@@ -92,8 +92,6 @@ build-backend.source-exclude = [
   "xrtpy/*/tests",
 ]
 build-backend.source-include = [
-  ".codecov.yaml",
-  ".github/**",
   ".gitignore",
   ".pre-commit-config.yaml",
   ".readthedocs.yaml",
