@@ -20,6 +20,8 @@ New Features
 - Added a ``summary()`` method to
   :class:`~xrtpy.xrt_dem_iterative.XRTDEMIterative` that reports the solver
   configuration, inputs, and results.
+- Added a :file:`py.typed` marker (:pep:`561`) so that type checkers use
+  XRTpy's type annotations. (`#475 <https://github.com/HinodeXRT/xrtpy/pull/475>`__)
 
 Documentation Updates
 ---------------------
@@ -56,6 +58,10 @@ Testing and Infrastructure
 - Added a ``typecheck`` dependency group and a ``typecheck`` nox session that
   performs static type checking with `ty <https://docs.astral.sh/ty/>`__, and
   added this session to continuous integration.
+- Included the license files in the wheel, set the license metadata with an
+  SPDX expression (``BSD-2-Clause``) following :pep:`639`, and removed the
+  deprecated license classifier. (`#471
+  <https://github.com/HinodeXRT/xrtpy/pull/471>`__)
 
 Bug Fixes
 ---------
@@ -72,3 +78,11 @@ Deprecations
 ------------
 - Support for Python 3.11 and 3.12 will be dropped in the subsequent release.
 - The ``dev``, ``tests``, and ``docs`` optional dependency categories will be removed in favor of dependency groups in a subsequent release.  These extras will no longer be installable with commands like ``pip install xrtpy[dev,tests,docs]``.
+
+Removals
+--------
+- Removed a duplicate copy of :file:`XRT_emiss_model.default_CHIANTI.geny` from
+  :file:`xrtpy/response/data/`, and excluded unused data files from the sdist
+  and wheel: :file:`xrtpy/response/data/xrt_contam_on_ccd.geny` (superseded by
+  :file:`xrt_contam_on_ccd.sav`) and the :file:`xrtpy/data/` directory. (`#473
+  <https://github.com/HinodeXRT/xrtpy/pull/473>`__)
