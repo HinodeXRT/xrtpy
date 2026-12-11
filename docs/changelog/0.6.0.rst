@@ -50,6 +50,9 @@ Testing and Infrastructure
 - Added a ``typecheck`` dependency group and a ``typecheck`` nox session that
   performs static type checking with `ty <https://docs.astral.sh/ty/>`__, and
   added this session to continuous integration.
+- Stopped pytest from collecting files in :file:`docs/generated`, which a
+  local documentation build creates. (`#468
+  <https://github.com/HinodeXRT/xrtpy/pull/468>`__)
 
 Compatibility
 -------------
