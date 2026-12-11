@@ -36,13 +36,29 @@ Testing and Infrastructure
 - Enabled parallel test execution and improved pytest output and test
   distribution settings. (`#400
   <https://github.com/HinodeXRT/xrtpy/pull/400>`__)
-- Added Python 3.14 to the supported Python versions and continuous
+- Added Python 3.14 and 3.15 to the supported Python versions and continuous
   integration test matrix. (`#401
-  <https://github.com/HinodeXRT/xrtpy/pull/401>`__)
+  <https://github.com/HinodeXRT/xrtpy/pull/401>`__ and `#451
+  <https://github.com/HinodeXRT/xrtpy/pull/451>`__)
+- Switched the build backend and frontend from setuptools to ``uv build``, and removed setuptools_scm. The version is now set statically in :file:`pyproject.toml`. (`#425
+  <https://github.com/HinodeXRT/xrtpy/pull/425>`__)
+- Added a check to the PyPI publish workflow that the release tag matches the version in :file:`pyproject.toml`, and a job that opens a pull request to bump the version to the next minor development version after each release. (`#428
+  <https://github.com/HinodeXRT/xrtpy/pull/428>`__)
+- Added :file:`AGENTS.md` with guidance for AI coding agents. (`#455
+  <https://github.com/HinodeXRT/xrtpy/pull/455>`__)
+- Changed type annotations that used bare `astropy.units` units, such as
+  ``-> u.cm``, to the ``u.Quantity[u.cm]`` form. (`#466
+  <https://github.com/HinodeXRT/xrtpy/pull/466>`__)
+- Added a ``typecheck`` dependency group and a ``typecheck`` nox session that
+  performs static type checking with `ty <https://docs.astral.sh/ty/>`__, and
+  added this session to continuous integration.
 
 Compatibility
 -------------
 - Requires Python 3.11 or later.
-- Added support for Python 3.14. (`#401
-  <https://github.com/HinodeXRT/xrtpy/pull/401>`__)
 - Added a dependency on ``lmfit``.
+
+Deprecations
+------------
+- Support for Python 3.11 and 3.12 will be dropped in the subsequent release.
+- The ``dev``, ``tests``, and ``docs`` optional dependency categories will be removed in favor of dependency groups in a subsequent release.  These extras will no longer be installable with commands like ``pip install xrtpy[dev,tests,docs]``.

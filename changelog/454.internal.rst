@@ -1,0 +1,1 @@
+Removed a duplicate ``-n`` flag passed to ``sphinx-build`` in the ``docs`` nox session.
