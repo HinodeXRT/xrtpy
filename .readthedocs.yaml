@@ -29,8 +29,17 @@ build:
     - asdf global uv latest
     create_environment:
     - uv venv --python 3.15 "$READTHEDOCS_VIRTUALENV_PATH"
+    # Some dependencies (such as numcodecs) have no Python 3.15 wheels yet
+    # and are built from source. Point pkg-config at the headers of the numpy
+    # in the virtualenv, so that meson doesn't use the older numpy that comes
+    # with the build image.
     install:
-    - VIRTUAL_ENV="$READTHEDOCS_VIRTUALENV_PATH" uv pip install ".[docs]"
+    - |
+      set -e
+      export VIRTUAL_ENV="$READTHEDOCS_VIRTUALENV_PATH"
+      uv pip install numpy
+      export PKG_CONFIG_PATH="$("$VIRTUAL_ENV/bin/python" -c 'import numpy, pathlib; print(pathlib.Path(numpy.__file__).parent / "_core" / "lib" / "pkgconfig")')"
+      uv pip install ".[docs]"
     build:
       html:
       - cd docs && $READTHEDOCS_VIRTUALENV_PATH/bin/python -m sphinx -T -v -b html -d _build/doctrees -D language=$READTHEDOCS_LANGUAGE . $READTHEDOCS_OUTPUT/html
