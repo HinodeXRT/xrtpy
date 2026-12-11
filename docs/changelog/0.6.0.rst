@@ -20,6 +20,8 @@ New Features
 - Added a ``summary()`` method to
   :class:`~xrtpy.xrt_dem_iterative.XRTDEMIterative` that reports the solver
   configuration, inputs, and results.
+- Added a :file:`py.typed` marker (:pep:`561`) so that type checkers use
+  XRTpy's type annotations. (`#475 <https://github.com/HinodeXRT/xrtpy/pull/475>`__)
 
 Documentation Updates
 ---------------------
