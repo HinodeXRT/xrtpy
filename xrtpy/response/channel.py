@@ -101,13 +101,13 @@ class Geometry:
 
     @property
     @u.quantity_input
-    def geometry_focal_len(self) -> u.cm:
+    def geometry_focal_len(self) -> u.Quantity[u.cm]:
         """XRT flight model geometry focal length."""
         return u.Quantity(self._geom_data["FOC_LEN"], u.cm)
 
     @property
     @u.quantity_input
-    def geometry_aperture_area(self) -> u.cm**2:
+    def geometry_aperture_area(self) -> u.Quantity[u.cm**2]:
         """XRT flight model geometry aperture area."""
         return u.Quantity(self._geom_data["APERTURE_AREA"], u.cm**2)
 
@@ -151,7 +151,7 @@ class EntranceFilter:
         self._en_filter_data = self._genx_file[self._channel_index]["EN_FILTER"]
 
     @property
-    def entrancefilter_density(self) -> u.g * u.cm**-3:
+    def entrancefilter_density(self) -> u.Quantity[u.g * u.cm**-3]:
         r"""XRT entrance filter material density in g/cm\ :sup:`3`\ ."""
         return u.Quantity(self._en_filter_data["DENS"], u.g * u.cm**-3)
 
@@ -182,7 +182,7 @@ class EntranceFilter:
 
     @property
     @u.quantity_input
-    def entrancefilter_wavelength(self) -> u.angstrom:
+    def entrancefilter_wavelength(self) -> u.Quantity[u.angstrom]:
         """Array of wavelengths for entrance filter transmission in angstroms."""
         return u.Quantity(self._en_filter_data["WAVE"], u.angstrom)[
             : self.number_of_wavelengths
@@ -190,7 +190,7 @@ class EntranceFilter:
 
     @property
     @u.quantity_input
-    def entrancefilter_thickness(self) -> u.angstrom:
+    def entrancefilter_thickness(self) -> u.Quantity[u.angstrom]:
         """XRT entrance filter material thickness in angstroms."""
         return u.Quantity(self._en_filter_data["THICK"], u.angstrom)
 
@@ -237,13 +237,13 @@ class Mirror:
 
     @property
     @u.quantity_input
-    def mirror_density(self) -> u.g * u.cm**-3:
+    def mirror_density(self) -> u.Quantity[u.g * u.cm**-3]:
         """Mirror mass density."""
         return u.Quantity(self._mirror_data["DENS"], u.g * u.cm**-3)
 
     @property
     @u.quantity_input
-    def mirror_graze_angle(self) -> u.deg:
+    def mirror_graze_angle(self) -> u.Quantity[u.deg]:
         """Mirror graze angle in units of degrees."""
         return u.Quantity(self._mirror_data["GRAZE_ANGLE"], u.deg)
 
@@ -259,7 +259,7 @@ class Mirror:
 
     @property
     @u.quantity_input
-    def mirror_reflection(self) -> u.angstrom:
+    def mirror_reflection(self) -> u.Quantity[u.angstrom]:
         """Reflection of a mirror."""
         return u.Quantity(self._mirror_data["REFL"], u.angstrom)[
             : self.number_of_wavelengths
@@ -267,7 +267,7 @@ class Mirror:
 
     @property
     @u.quantity_input
-    def mirror_wavelength(self) -> u.angstrom:
+    def mirror_wavelength(self) -> u.Quantity[u.angstrom]:
         """Array of wavelengths for mirror reflectance."""
         return u.Quantity(self._mirror_data["WAVE"], u.angstrom)[
             : self.number_of_wavelengths
@@ -321,7 +321,7 @@ class Filter:
 
     @property
     @u.quantity_input
-    def filter_density(self) -> u.g * u.cm**-3:
+    def filter_density(self) -> u.Quantity[u.g * u.cm**-3]:
         """XRT filter density."""
         return u.Quantity(self._fp_filter_data["DENS"], u.g * u.cm**-3)
 
@@ -352,7 +352,7 @@ class Filter:
 
     @property
     @u.quantity_input
-    def filter_thickness(self) -> u.angstrom:
+    def filter_thickness(self) -> u.Quantity[u.angstrom]:
         """Filter thickness."""
         return u.Quantity(self._fp_filter_data["THICK"], u.angstrom)
 
@@ -363,7 +363,7 @@ class Filter:
 
     @property
     @u.quantity_input
-    def filter_wavelength(self) -> u.angstrom:
+    def filter_wavelength(self) -> u.Quantity[u.angstrom]:
         """XRT filter wavelength in angstroms."""
         return u.Quantity(self._fp_filter_data["WAVE"], u.angstrom)[
             : self.number_of_wavelengths
@@ -411,25 +411,25 @@ class CCD:
 
     @property
     @u.quantity_input
-    def ccd_energy_per_electron(self) -> u.eV / u.electron:
+    def ccd_energy_per_electron(self) -> u.Quantity[u.eV / u.electron]:
         """The energy necessary to dislodge one electron."""
         return u.Quantity(self._ccd_data["EV_PER_EL"], u.eV / u.electron)
 
     @property
     @u.quantity_input
-    def ccd_full_well(self) -> u.electron:
+    def ccd_full_well(self) -> u.Quantity[u.electron]:
         """Number of electrons for a CCD full well."""
         return u.Quantity(self._ccd_data["FULL_WELL"], u.electron)
 
     @property
     @u.quantity_input
-    def ccd_gain_left(self) -> u.electron / u.DN:
+    def ccd_gain_left(self) -> u.Quantity[u.electron / u.DN]:
         """Gain when reading the left port of the CCD."""
         return u.Quantity(self._ccd_data["GAIN_L"], u.electron / u.DN)
 
     @property
     @u.quantity_input
-    def ccd_gain_right(self) -> u.electron / u.DN:
+    def ccd_gain_right(self) -> u.Quantity[u.electron / u.DN]:
         """Gain when reading the right port of the CCD."""
         return u.Quantity(self._ccd_data["GAIN_R"], u.electron / u.DN)
 
@@ -445,7 +445,7 @@ class CCD:
 
     @property
     @u.quantity_input
-    def ccd_pixel_size(self) -> u.micron:
+    def ccd_pixel_size(self) -> u.Quantity[u.micron]:
         """CCD pixel size in micrometers."""
         return u.Quantity(self._ccd_data["PIXEL_SIZE"], u.micron)
 
@@ -456,7 +456,7 @@ class CCD:
 
     @property
     @u.quantity_input
-    def ccd_wavelength(self) -> u.angstrom:
+    def ccd_wavelength(self) -> u.Quantity[u.angstrom]:
         """Array of wavelengths for the CCD quantum efficiency in angstroms."""
         return u.Quantity(self._ccd_data["WAVE"], u.angstrom)[
             : self.number_of_wavelengths
@@ -599,7 +599,7 @@ class Channel:
 
     @property
     @u.quantity_input
-    def wavelength(self) -> u.angstrom:
+    def wavelength(self) -> u.Quantity[u.angstrom]:
         """
         Array of wavelengths for every X-ray channel in angstroms.
         """
