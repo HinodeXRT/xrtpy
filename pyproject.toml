@@ -90,6 +90,10 @@ build-backend.source-exclude = [
   "docs/generated",
   "docs/sg_execution_times.rst",
   "xrtpy/*/tests",
+  # Data files that XRTpy does not use
+  "xrtpy/data",
+  "xrtpy/response/data/.gitignore",
+  "xrtpy/response/data/xrt_contam_on_ccd.geny",
 ]
 build-backend.source-include = [
   ".codecov.yaml",
@@ -110,7 +114,13 @@ build-backend.source-include = [
   "pytest.ini",
   "typings/**",
 ]
-build-backend.wheel-exclude = [ "xrtpy/*/tests" ]
+build-backend.wheel-exclude = [
+  "xrtpy/*/tests",
+  # Data files that XRTpy does not use
+  "xrtpy/data",
+  "xrtpy/response/data/.gitignore",
+  "xrtpy/response/data/xrt_contam_on_ccd.geny",
+]
 
 [tool.codespell]
 ignore-words-list = """

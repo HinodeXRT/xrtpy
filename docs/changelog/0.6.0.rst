@@ -69,8 +69,8 @@ Deprecations
 
 Removals
 --------
-- Removed unused data files from the package: a duplicate of
-  :file:`XRT_emiss_model.default_CHIANTI.geny` in :file:`xrtpy/response/data/`,
-  the superseded :file:`xrtpy/response/data/xrt_contam_on_ccd.geny`, and the
-  :file:`xrtpy/data/` directory. (`#473
+- Removed a duplicate copy of :file:`XRT_emiss_model.default_CHIANTI.geny` from
+  :file:`xrtpy/response/data/`, and excluded unused data files from the sdist
+  and wheel: :file:`xrtpy/response/data/xrt_contam_on_ccd.geny` (superseded by
+  :file:`xrt_contam_on_ccd.sav`) and the :file:`xrtpy/data/` directory. (`#473
   <https://github.com/HinodeXRT/xrtpy/pull/473>`__)
