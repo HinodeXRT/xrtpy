@@ -367,7 +367,7 @@ class EffectiveAreaFundamental:
         return self._filter_contamination[filter2_index][self._filter2_wheel]
 
     @property
-    def contamination_on_filter1(self) -> u.angstrom:  # ty: ignore[invalid-type-form]
+    def contamination_on_filter1(self) -> u.Quantity[u.angstrom]:  # ty: ignore[invalid-type-form]
         """
         Interpolates contamination layer thickness on filter1.
         """
@@ -675,7 +675,7 @@ class EffectiveAreaFundamental:
         )
 
     @u.quantity_input
-    def effective_area(self) -> u.cm**2:  # ty: ignore[invalid-type-form]
+    def effective_area(self) -> u.Quantity[u.cm**2]:  # ty: ignore[invalid-type-form]
         r"""
         Calculate the Effective Area.
 
