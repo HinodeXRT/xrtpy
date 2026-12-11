@@ -38,7 +38,7 @@ Testing and Infrastructure
   <https://github.com/HinodeXRT/xrtpy/pull/400>`__)
 - Added Python 3.14 and 3.15 to the supported Python versions and continuous
   integration test matrix. (`#401
-  <https://github.com/HinodeXRT/xrtpy/pull/401>`__ and (`#451
+  <https://github.com/HinodeXRT/xrtpy/pull/401>`__ and `#451
   <https://github.com/HinodeXRT/xrtpy/pull/451>`__)
 - Switched the build backend and frontend from setuptools to ``uv build``, and removed setuptools_scm. The version is now set statically in :file:`pyproject.toml`. (`#425
   <https://github.com/HinodeXRT/xrtpy/pull/425>`__)
@@ -48,6 +48,9 @@ Testing and Infrastructure
   build on GitHub Actions, so that the build does not fail when the
   data archives are unreachable. (`#461
   <https://github.com/HinodeXRT/xrtpy/pull/461>`__)
+- Changed type annotations that used bare `astropy.units` units, such as
+  ``-> u.cm``, to the ``u.Quantity[u.cm]`` form. (`#466
+  <https://github.com/HinodeXRT/xrtpy/pull/466>`__)
 
 Compatibility
 -------------

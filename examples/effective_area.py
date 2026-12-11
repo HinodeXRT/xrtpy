@@ -11,27 +11,27 @@ import matplotlib.pyplot as plt
 
 import xrtpy
 
-##############################################################################
+# %%
 # Let us begin by defining a filter channel using its abbreviation.
 # For example, if we want to explore the effective area for an aluminum-on-polyimide filter
 # channel, we need to specify the relevant abbreviation.
 
 xrt_filter = "Al-poly"
 
-##############################################################################
+# %%
 # `~.EffectiveAreaFundamental` allows us to accurately determine the effective area
 # based on the specified filter channel, date, and time.
 
 date_time = "2023-09-22T22:59:59"
 eaf = xrtpy.response.EffectiveAreaFundamental(xrt_filter, date_time)
 
-##############################################################################
+# %%
 # To actually calculate the effective area function we can call :meth:`~xrtpy.response.EffectiveAreaFundamental.effective_area`.
 
 effective_area = eaf.effective_area()
 print("Effective Area:\n", effective_area)
 
-##############################################################################
+# %%
 # Differences overtime arise from an increase of the contamination layer on the
 # CCD which blocks some of the X-rays thus reducing the effective area.
 # For detailed information about the calculation of the XRT CCD contaminant layer thickness,
@@ -47,7 +47,7 @@ eaf_launch = xrtpy.response.EffectiveAreaFundamental(
 )
 launch_effective_area = eaf_launch.effective_area()
 
-##############################################################################
+# %%
 # Finally, we can plot how the effective area has changed over time.
 
 plt.figure()

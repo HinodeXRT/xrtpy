@@ -13,14 +13,14 @@ import numpy as np
 
 import xrtpy
 
-##############################################################################
+# %%
 # A filter channel is defined by its common abbreviation, which represents
 # a specific type of filter used to modify the X-ray radiation observed.
 # In this example, we will explore the carbon-on-polyimide filter (abbreviated as "C-poly").
 
 xrt_filter = "C-poly"
 
-##############################################################################
+# %%
 # `~.TemperatureResponseFundamental` provides the functions and properties for
 # calculating the temperature response.
 
@@ -29,13 +29,13 @@ tpf = xrtpy.response.TemperatureResponseFundamental(
     xrt_filter, date_time, abundance_model="Photospheric"
 )
 
-##############################################################################
+# %%
 # To calculate the temperature response,we  can do the following:
 
 temperature_response = tpf.temperature_response()
 print("Temperature Response:\n", temperature_response)
 
-##############################################################################
+# %%
 # We will now visualize the temperature response function using CHIANTI.
 # These temperatures are of the plasma and are independent of the channel filter.
 #
@@ -44,7 +44,7 @@ print("Temperature Response:\n", temperature_response)
 
 chianti_temperature = np.log10(tpf.CHIANTI_temperature.to_value())
 
-##############################################################################
+# %%
 # Differences overtime arise from an increase of the contamination layer on the
 # CCD which blocks some of the X-rays thus reducing the effective area.
 # For detailed information about the calculation of the XRT CCD contaminant layer thickness,
@@ -61,7 +61,7 @@ launch_temperature_response = xrtpy.response.TemperatureResponseFundamental(
     xrt_filter, launch_datetime, abundance_model="Photospheric"
 ).temperature_response()
 
-##############################################################################
+# %%
 # Now we can plot the temperature response versus the log of the CHIANTI temperature
 # and compare the results for the launch date and the chosen date.
 
