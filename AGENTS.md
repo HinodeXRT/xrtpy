@@ -14,6 +14,7 @@ nox -s 'tests-3.15(all)' -- xrtpy/response/tests/test_channel.py::test_name  # o
 nox -s lint                       # all pre-commit hooks on all files
 nox -s docs                       # Sphinx with -W -n (warnings and nitpicky refs are errors)
 nox -s build                      # uv build + twine check
+nox -s typecheck                  # static type checking with ty
 ```
 
 - Running pytest directly needs the `tests` extra, because `pytest.ini` turns on `--arraydiff` and `doctest_plus` from pytest-astropy: `uv run --extra tests pytest xrtpy/response`.
@@ -44,7 +45,7 @@ The scripts in `xrt_dem_validation/` and `IDL_scripts/` should not be run withou
 
 ## Conventions
 
-- Public functions and classes use `astropy.units` Quantities; properties annotate their return units (for example, `-> u.Quantity[u.cm**2]` or `-> u.cm**2`).
+- Public functions and classes use `astropy.units` Quantities; properties annotate their return units with `typing.Annotated` (for example, `-> Annotated[u.Quantity, u.cm**2]`). Don't use `-> u.Quantity[u.cm**2]` or `-> u.cm**2`: ty rejects them. `@u.quantity_input` checks units at runtime, and the partial stub in `typings/astropy-stubs/` lets ty see the signatures of the functions it decorates.
 - Supported Python is `>=3.11`. CI tests 3.11 (lowest-direct dependency resolution) through 3.15.
 - The version is set statically in `pyproject.toml` (build backend `uv_build`); `xrtpy.__version__` comes from `importlib.metadata`.
 - New package data files go inside the package directory; `uv_build` includes them automatically. Package tests are excluded from the wheel.
