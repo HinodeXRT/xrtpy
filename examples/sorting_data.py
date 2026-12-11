@@ -4,15 +4,15 @@ Filtering and Visualizing
 =========================
 
 This example provides a simple overview of filtering and visualizing XRT data.
-
-.. note::
-
-   This example downloads 65 files (about 40 MB) from the Virtual Solar
-   Observatory, so it is not run when the documentation is built.
-   The animations shown here were made by running it beforehand.
 """
 
 # sphinx_gallery_thumbnail_path = "_static/images/sorting_data_thumb.png"
+
+# sphinx_gallery_start_ignore
+# This example downloads 65 files (about 40 MB) from the Virtual Solar
+# Observatory, so it is not run when the documentation is built.
+# The animations shown here were made by running it beforehand.
+# sphinx_gallery_end_ignore
 
 import astropy.units as u
 import matplotlib.pyplot as plt
