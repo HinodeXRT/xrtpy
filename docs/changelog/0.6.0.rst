@@ -72,3 +72,11 @@ Deprecations
 ------------
 - Support for Python 3.11 and 3.12 will be dropped in the subsequent release.
 - The ``dev``, ``tests``, and ``docs`` optional dependency categories will be removed in favor of dependency groups in a subsequent release.  These extras will no longer be installable with commands like ``pip install xrtpy[dev,tests,docs]``.
+
+Removals
+--------
+- Removed a duplicate copy of :file:`XRT_emiss_model.default_CHIANTI.geny` from
+  :file:`xrtpy/response/data/`, and excluded unused data files from the sdist
+  and wheel: :file:`xrtpy/response/data/xrt_contam_on_ccd.geny` (superseded by
+  :file:`xrt_contam_on_ccd.sav`) and the :file:`xrtpy/data/` directory. (`#473
+  <https://github.com/HinodeXRT/xrtpy/pull/473>`__)

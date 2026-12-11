@@ -84,6 +84,7 @@ typecheck = [
 # to run the nox sessions, but not package tests (whose data are too large)
 # or files that are not part of the package (IDL_scripts/, joss/, and
 # xrt_dem_validation/). The wheel contains the package without its tests.
+# Neither contains the data files that XRTpy does not use.
 [tool.uv]
 build-backend.module-root = ""
 build-backend.source-exclude = [
@@ -92,6 +93,10 @@ build-backend.source-exclude = [
   "docs/generated",
   "docs/sg_execution_times.rst",
   "xrtpy/**/tests",
+  # Data files that XRTpy does not use
+  "xrtpy/data",
+  "xrtpy/response/data/.gitignore",
+  "xrtpy/response/data/xrt_contam_on_ccd.geny",
 ]
 build-backend.source-include = [
   ".gitignore",
@@ -108,7 +113,13 @@ build-backend.source-include = [
   "pytest.ini",
   "typings/**",
 ]
-build-backend.wheel-exclude = [ "xrtpy/**/tests" ]
+build-backend.wheel-exclude = [
+  "xrtpy/**/tests",
+  # Data files that XRTpy does not use
+  "xrtpy/data",
+  "xrtpy/response/data/.gitignore",
+  "xrtpy/response/data/xrt_contam_on_ccd.geny",
+]
 
 [tool.codespell]
 ignore-words-list = """
