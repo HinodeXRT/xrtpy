@@ -260,7 +260,10 @@ sphinx_gallery_conf = {
     "within_subsection_order": "ExampleTitleSortKey",
     "gallery_dirs": Path("generated") / "gallery",
     "matplotlib_animations": True,
-    "default_thumb_file": "https://raw.githubusercontent.com/HinodeXRT/xrtpy/main/docs/_static/images/XRTpy_logo.png",
+    # Sphinx-Gallery reads this as a local file, not a URL.
+    "default_thumb_file": str(
+        Path(__file__).parent / "_static" / "images" / "XRTpy_logo.png"
+    ),
     "abort_on_example_error": False,
     "plot_gallery": "True",
     "remove_config_comments": True,
