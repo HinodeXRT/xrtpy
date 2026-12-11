@@ -15,7 +15,7 @@ from sunpy.net import attrs as a
 
 from xrtpy.response import temperature_from_filter_ratio
 
-##############################################################################
+# %%
 # To start, we will get XRT data via ``sunpy``.
 #
 # It is important to use images that same size and with the smallest time separation.
@@ -42,7 +42,7 @@ if len(data_files) < 2:
 xrt_map_1 = sunpy.map.Map(data_files[0])
 xrt_map_2 = sunpy.map.Map(data_files[1])
 
-##############################################################################
+# %%
 # The `xrtpy.response.temperature_from_filter_ratio` function has several options, mirroring
 # the IDL routine xrt_teem.pro in SolarSoft in most respects.A simple call with
 # no extra parameters calculates the temperature and (volume) emission measure
@@ -50,7 +50,7 @@ xrt_map_2 = sunpy.map.Map(data_files[1])
 
 T_EM = temperature_from_filter_ratio(xrt_map_1, xrt_map_2)
 
-##############################################################################
+# %%
 # The output is a namedtuple with attributes ``Tmap``, ``EMmap``, ``Terrmap``, and ``EMerrmap``.
 # As with the SolarSoft IDL routine xrt_teem.pro, the output images are logs of the quantities.
 #
@@ -75,7 +75,7 @@ plt.tight_layout()
 
 plt.show()
 
-##############################################################################
+# %%
 # If you want to do the same for Level 2 synoptic composite images, you have to use
 # `~.make_exposure_map` to generate the exposure maps for the composite images.
 # This is then passed to `xrtpy.response.temperature_from_filter_ratio` as the

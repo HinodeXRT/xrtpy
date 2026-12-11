@@ -14,7 +14,7 @@ from sunpy.net import attrs as a
 
 from xrtpy.image_correction import deconvolve
 
-##############################################################################
+# %%
 # We will search for XRT data from the Virtual Solar Observatory (VSO) and fetch the first result.
 
 result = Fido.search(
@@ -35,13 +35,13 @@ if len(data_file) < 1:
         f"Download errors: {data_file.errors}"
     )
 
-##############################################################################
+# %%
 # Typically most deconvolve routines use the Richardson-Lucy deconvolution algorithm.
 
 xrt_map = sunpy.map.Map(data_file)
 deconv_map = deconvolve(xrt_map)
 
-##############################################################################
+# %%
 # To see the effects of the deconvolution we plot both the before and after images.
 
 fig = plt.figure(figsize=(15, 10))

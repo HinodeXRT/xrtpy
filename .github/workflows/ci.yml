@@ -56,6 +56,11 @@ jobs:
           python: '3.14'
           nox_session: build
 
+        - name: Static type checking, Python 3.15, Ubuntu
+          os: ubuntu-latest
+          python: '3.15'
+          nox_session: typecheck
+
         - name: Documentation, Python 3.13, Ubuntu
           os: ubuntu-latest
           python: '3.13'
