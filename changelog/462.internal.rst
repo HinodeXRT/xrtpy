@@ -1,0 +1,1 @@
+Enabled verbose output and ``--keep-going`` for documentation builds on Read the Docs.
