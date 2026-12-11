@@ -21,6 +21,8 @@ nox -s typecheck                  # static type checking with ty
 - `pytest.ini` takes precedence over `[tool.pytest]` in `pyproject.toml`. It collects tests and RST doctests from `xrtpy` and `docs`, and sets `xfail_strict = true`.
 - The IDL comparison tests in `xrtpy/xrt_dem_iterative/tests/physical_data_testing/` are excluded by `norecursedirs` and from coverage. Run them by passing that path to pytest explicitly. They discover `.sav` cases in `data/validation/` automatically.
 - Docs build the gallery by executing every script in `examples/` (sphinx-gallery), so changes to the public API can break the docs build.
+  - Read the Docs builds of pull requests don't run the examples that download data (`DOWNLOADING_EXAMPLES` in `docs/conf.py`) unless the pull request changes a path in `WATCHED_PATHS`. Their preview pages show code without output. All other builds, including `nox -s docs` and the `latest` and `stable` versions, run every example.
+  - When adding an example that downloads data, add it to `DOWNLOADING_EXAMPLES`. To keep an example from ever running, start its filename with `skip_`.
 
 ## Architecture
 
