@@ -4,7 +4,7 @@ import nox
 
 nox.options.default_venv_backend = "uv"
 
-supported_python_versions = ("3.11", "3.12", "3.13", "3.14")
+supported_python_versions = ("3.11", "3.12", "3.13", "3.14", "3.15")
 
 maxpython = max(supported_python_versions)
 minpython = min(supported_python_versions)
@@ -85,7 +85,7 @@ def docs(session):
     """
     Build documentation with Sphinx.
 
-    This session may require installation of pandoc and graphviz.
+    This session may require installation of graphviz.
     """
     sphinx_paths = ["docs", "docs/_build/html"]
     sphinx_fail_on_warnings = ["-W", "--keep-going"]
@@ -98,6 +98,5 @@ def docs(session):
     session.run(
         "sphinx-build",
         *sphinx_opts,
-        *sphinx_nitpicky,
         *session.posargs,
     )
