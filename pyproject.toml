@@ -131,6 +131,7 @@ ue
 skip = "*.genx,*.geny,*.png,*egg*,.git,.hypothesis,.nox,.tox,.idea,__pycache__,_build"
 
 [tool.ty]
+src.exclude = [ "xrt_dem_validation/" ]
 # Partial type stubs for dependencies that lack type annotations
 environment.extra-paths = [ "typings" ]
 
