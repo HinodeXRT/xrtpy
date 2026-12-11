@@ -52,4 +52,5 @@ The scripts in `xrt_dem_validation/` and `IDL_scripts/` should not be run withou
   - Put each entry as a bullet under the matching section heading in that file (such as "New Features", "Bug Fixes", "Deprecations and Removals", "Documentation Updates" or "Testing and Infrastructure"), adding the section if needed.
   - End each entry with a link to its pull request, like `` (`#367 <https://github.com/HinodeXRT/xrtpy/pull/367>`__) ``.
   - If the file doesn't exist yet, create it with the title `XRTpy v<version>` and add it to the top of the toctree in `docs/changelog/index.rst`.
+  - Trivial changes that don't affect end users, such as small fixes to tests, continuous integration or development tooling, don't need a changelog entry.
 - pre-commit runs ruff (check and format), codespell, typos, blacken-docs, sphinx-lint, mdformat and pyproject-fmt. Add spelling false positives to `[tool.codespell]` in `pyproject.toml` or to `_typos.toml`. The `name-tests-test` hook requires test files to be named `test_*.py`.
