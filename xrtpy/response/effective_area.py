@@ -177,7 +177,7 @@ class EffectiveAreaFundamental:
         return self._is_combo
 
     @property
-    def observation_date(self) -> str:
+    def observation_date(self) -> astropy.time.Time:
         """
         Date of observation.
         """
@@ -288,7 +288,7 @@ class EffectiveAreaFundamental:
             self._ccd_contamination,
             kind="linear",
         )
-        return interpolater(self.observation_date.utime)  # ty: ignore[missing-attribute]
+        return interpolater(self.observation_date.utime)
 
     @staticmethod
     def _get_filter_wheel_number(filter_name: str) -> int:
@@ -342,7 +342,7 @@ class EffectiveAreaFundamental:
     @property
     def filter_observation_date_to_seconds(self):
         """Returns the observation date in seconds (utime)."""
-        return self.observation_date.utime  # ty: ignore[missing-attribute]
+        return self.observation_date.utime
 
     @property
     def _filter1_data(self):
@@ -376,7 +376,7 @@ class EffectiveAreaFundamental:
             self._filter1_data,
             kind="linear",
         )
-        return interpolater(self.observation_date.utime)  # ty: ignore[missing-attribute]
+        return interpolater(self.observation_date.utime)
 
     @property
     def contamination_on_filter2(self) -> u.Quantity | None:
@@ -396,7 +396,7 @@ class EffectiveAreaFundamental:
             self._filter2_data,
             kind="linear",
         )
-        return interpolater(self.observation_date.utime)  # ty: ignore[missing-attribute]
+        return interpolater(self.observation_date.utime)
 
     @cached_property
     def n_DEHP_attributes(self):

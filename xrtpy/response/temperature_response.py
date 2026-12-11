@@ -246,7 +246,7 @@ class TemperatureResponseFundamental:
         astropy.units.Quantity
             Integrated temperature response in electron cm^5 / (s pix).
         """
-        constants = const.h * const.c / self.wavelength / u.photon  # ty: ignore[missing-attribute]
+        constants = const.h * const.c / self.wavelength / u.photon
         constants *= self.solid_angle_per_pixel / self.ev_per_electron
         # Simple summing like this is appropriate for binned data like in the current
         # spectrum file. More recent versions of Chianti include the line width,

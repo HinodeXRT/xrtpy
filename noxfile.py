@@ -46,13 +46,13 @@ test_specifiers: list = [
 def tests(session, test_specifier: nox._parametrize.Param) -> None:
     """Run tests with pytest."""
 
-    install_options = (
-        ["--resolution=lowest-direct"] if test_specifier == "lowest-direct" else []
+    install_options: tuple[str, ...] = (
+        ("--resolution=lowest-direct",) if test_specifier == "lowest-direct" else ()
     )
 
-    pytest_options: list[str] = (
-        with_coverage if test_specifier == "with code coverage" else []
-    )  # ty: ignore[invalid-assignment]
+    pytest_options: tuple[str, ...] = (
+        with_coverage if test_specifier == "with code coverage" else ()
+    )
 
     session.install("uv")
     session.install(".[tests]", *install_options)
