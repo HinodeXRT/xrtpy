@@ -5,8 +5,10 @@ __all__ = [
 import warnings
 
 import astropy.units as u
+import matplotlib.pyplot as plt
 import numpy as np
 from lmfit import Parameters, minimize
+from matplotlib.lines import Line2D
 from scipy.interpolate import CubicSpline, interp1d
 
 from xrtpy.util.filters import validate_and_format_filters
@@ -1042,6 +1044,207 @@ class XRTDEMIterative:
             print(f"  - Monte Carlo complete ({N} runs)     ")  # final line after loop
         return self.dem
 
+    def plot_dem(self) -> None:
+        """
+        Plot the base DEM solution in log10 space.
+
+        Runs `~xrtpy.xrt_dem_iterative.XRTDEMIterative.solve` first if the
+        DEM has not been solved for yet. No Monte Carlo results are needed.
+        """
+        if not hasattr(self, "dem"):
+            self.solve()
+
+        logT = self.logT
+        dem = np.asarray(self.dem, dtype=float)
+
+        dem_safe = np.clip(dem, 1e-40, None)
+        log_dem = np.log10(dem_safe)
+
+        # Title
+        filter_str = dem_plotting._build_filter_str(getattr(self, "filter_names", None))
+        if filter_str:
+            title = f"Hinode/XRT \u2014 Base DEM Solution\nFilters: {filter_str}"
+        else:
+            title = "Hinode/XRT \u2014 Base DEM Solution"
+
+        fig, ax = plt.subplots(figsize=(8, 5))
+
+        ax.step(
+            logT,
+            log_dem,
+            where="mid",
+            color="black",
+            linewidth=2.0,
+            label="Base DEM",
+        )
+
+        ax.set_xlabel(r"$\log_{10}\,T$  [K]")
+        ax.set_ylabel(r"$\log_{10}$ DEM  [cm$^{-5}$ K$^{-1}$]")
+        ax.set_title(title)
+        ax.grid(visible=True, alpha=0.3)
+        ax.set_xlim(np.min(logT), np.max(logT))
+
+        # y-limits based on finite values
+        finite = np.isfinite(log_dem)
+        if np.any(finite):
+            y = log_dem[finite]
+            pad = 0.25 * (y.max() - y.min() + 1e-6)
+            ax.set_ylim(y.min() - pad, y.max() + pad)
+
+        ax.legend()
+
+        # Uncertainty footnote - only shown when default model is active
+        note = dem_plotting._uncertainty_note(self)
+        if note:
+            fig.text(
+                0.5,
+                0.01,
+                note,
+                ha="center",
+                va="bottom",
+                fontsize=8,
+                color="gray",
+                style="italic",
+            )
+            plt.tight_layout(rect=(0, 0.05, 1, 1))
+        else:
+            plt.tight_layout()
+
+        plt.show()
+
+    def plot_dem_mc(
+        self,
+        mc_color: str = "black",
+        base_color: str = "#1E90FF",
+        alpha_mc: float = 0.18,
+        lw_mc: float = 1.0,
+        lw_base: float = 2.0,
+        figsize: tuple[float, float] = (9, 6),
+    ) -> None:
+        """
+        Plot the base DEM solution together with the Monte Carlo ensemble.
+
+        Runs `~xrtpy.xrt_dem_iterative.XRTDEMIterative.solve` first if the
+        DEM has not been solved for yet. If there are no Monte Carlo results,
+        only the base DEM is plotted.
+
+        Parameters
+        ----------
+        mc_color : str, default: "black"
+            Color of the Monte Carlo realization curves.
+        base_color : str, default: "#1E90FF"
+            Color of the base DEM curve.
+        alpha_mc : float, default: 0.18
+            Opacity of the Monte Carlo realization curves.
+        lw_mc : float, default: 1.0
+            Line width of the Monte Carlo realization curves.
+        lw_base : float, default: 2.0
+            Line width of the base DEM curve.
+        figsize : tuple of float, default: (9, 6)
+            Figure width and height in inches.
+        """
+        if not hasattr(self, "dem"):
+            self.solve()
+
+        logT = self.logT
+        base_dem = np.asarray(self.dem, dtype=float)
+        base_safe_dem = np.clip(base_dem, 1e-100, None)
+        log_base_dem = np.log10(base_safe_dem)
+
+        has_mc = hasattr(self, "mc_dem") and self.mc_dem is not None
+        if has_mc:
+            mc_dem = np.asarray(self.mc_dem, dtype=float)  # shape (N+1, n_T)
+            N = max(0, mc_dem.shape[0] - 1)
+        else:
+            mc_dem = None
+            N = 0
+
+        # Title - filter string truncated to avoid overflow
+        filter_str = dem_plotting._build_filter_str(getattr(self, "filter_names", None))
+        if filter_str:
+            title = f"Hinode/XRT \u2014 DEM with Monte Carlo\nFilters: {filter_str}"
+        else:
+            title = "Hinode/XRT \u2014 DEM with Monte Carlo"
+
+        if N > 0:
+            title += f"  ({N} MC realizations)"
+
+        fig, ax = plt.subplots(figsize=figsize)
+
+        # Plot MC curves first (so base DEM renders on top)
+        mc_handle = None
+        if mc_dem is not None and N > 0:
+            for i in range(1, N + 1):
+                dem_i = np.clip(mc_dem[i, :], 1e-100, None)
+                (line,) = ax.step(
+                    logT,
+                    np.log10(dem_i),
+                    where="mid",
+                    color=mc_color,
+                    alpha=alpha_mc,
+                    linewidth=lw_mc,
+                )
+                if i == 1:
+                    mc_handle = line  # keep only one handle for the legend
+
+        # Base DEM on top
+        (base_handle,) = ax.step(
+            logT,
+            log_base_dem,
+            where="mid",
+            color=base_color,
+            linewidth=lw_base,
+            label="Base DEM",
+        )
+
+        # Legend
+        if has_mc and N > 0 and mc_handle is not None:
+            # Separate legend swatch at full opacity; leaves the plotted MC curve unchanged
+            mc_legend = Line2D([], [], color=mc_color, linewidth=lw_mc)
+            ax.legend(
+                handles=[base_handle, mc_legend],
+                labels=["Base DEM", f"MC realizations (N={N})"],
+            )
+        else:
+            ax.legend(handles=[base_handle], labels=["Base DEM"])
+
+        ax.set_title(title)
+        ax.set_xlabel(r"$\log_{10}\,T$  [K]")
+        ax.set_ylabel(r"$\log_{10}$ DEM  [cm$^{-5}$ K$^{-1}$]")
+        ax.grid(visible=True, alpha=0.3)
+        ax.set_xlim(np.min(logT), np.max(logT))
+
+        # y-limits - log_base_dem is already in log space
+        logs = [log_base_dem]
+        if mc_dem is not None and N > 0:
+            logs.append(np.log10(np.clip(mc_dem[1:, :], 1e-100, None)).ravel())
+        logs_all = np.concatenate(logs)
+
+        finite = np.isfinite(logs_all)
+        if np.any(finite):
+            y = logs_all[finite]
+            pad = 0.25 * (y.max() - y.min() + 1e-6)
+            ax.set_ylim(y.min() - pad, y.max() + pad)
+
+        # Uncertainty footnote - only shown when default model is active
+        note = dem_plotting._uncertainty_note(self)
+        if note:
+            fig.text(
+                0.5,
+                0.01,
+                note,
+                ha="center",
+                va="bottom",
+                fontsize=8,
+                color="gray",
+                style="italic",
+            )
+            plt.tight_layout(rect=(0, 0.05, 1, 1))
+        else:
+            plt.tight_layout()
+
+        plt.show()
+
     def summary(self):
         """
         Print a detailed, diagnostic summary of the DEM solver state.
@@ -1159,7 +1362,3 @@ class XRTDEMIterative:
         print(" • solver.plot_dem()     – Base DEM only")
         print(" • solver.plot_dem_mc()  – Base DEM + MC ensemble")
         print("\n" + "=" * 76 + "\n")
-
-
-XRTDEMIterative.plot_dem = dem_plotting.plot_dem  # ty: ignore[missing-attribute]
-XRTDEMIterative.plot_dem_mc = dem_plotting.plot_dem_mc  # ty: ignore[missing-attribute]

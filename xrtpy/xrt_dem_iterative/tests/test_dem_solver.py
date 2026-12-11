@@ -487,7 +487,7 @@ def test_plot_dem_runs_without_error():
         temperature_responses=responses,
     )
     x.solve()
-    x.plot_dem()  # ty: ignore[missing-attribute]
+    x.plot_dem()
     plt.close("all")
 
 
@@ -506,7 +506,7 @@ def test_plot_dem_mc_runs_without_error():
         monte_carlo_runs=0,
     )
     x.solve()
-    x.plot_dem_mc()  # ty: ignore[missing-attribute]
+    x.plot_dem_mc()
     plt.close("all")
 
     # With MC
@@ -517,7 +517,73 @@ def test_plot_dem_mc_runs_without_error():
         monte_carlo_runs=3,
     )
     x2.solve()
-    x2.plot_dem_mc()  # ty: ignore[missing-attribute]
+    x2.plot_dem_mc()
+    plt.close("all")
+
+
+def _plotting_solver(**kwargs) -> XRTDEMIterative:
+    filters = ["Al-poly", "Ti-poly", "Be-thin"]
+    intensities = np.array([500.0, 1800.0, 820.0], dtype=float)
+    responses = generate_temperature_responses(filters, "2012-10-27T00:00:00")
+    return XRTDEMIterative(
+        observed_channel=filters,
+        observed_intensities=intensities,
+        temperature_responses=responses,
+        **kwargs,
+    )
+
+
+@pytest.mark.parametrize("method", ["plot_dem", "plot_dem_mc"])
+def test_plot_solves_if_needed(method: str) -> None:
+    """Plotting before solve() runs the solver first."""
+    x = _plotting_solver(monte_carlo_runs=0)
+    assert not hasattr(x, "dem")
+    getattr(x, method)()
+    assert hasattr(x, "dem")
+    plt.close("all")
+
+
+@pytest.mark.parametrize("method", ["plot_dem", "plot_dem_mc"])
+def test_plot_has_no_uncertainty_note_for_user_uncertainties(method: str) -> None:
+    """The default uncertainty footnote is left out for user uncertainties."""
+    x = _plotting_solver(
+        monte_carlo_runs=0,
+        intensity_uncertainties=np.array([50.0, 180.0, 82.0]),
+    )
+    x.solve()
+    getattr(x, method)()
+    assert not plt.gcf().texts
+    plt.close("all")
+
+
+@pytest.mark.parametrize(
+    ("method", "title"),
+    [
+        ("plot_dem", "Hinode/XRT — Base DEM Solution"),
+        ("plot_dem_mc", "Hinode/XRT — DEM with Monte Carlo"),
+    ],
+)
+def test_plot_title_without_filter_names(
+    monkeypatch: pytest.MonkeyPatch, method: str, title: str
+) -> None:
+    """The title leaves out the filter list when there are no filter names."""
+    x = _plotting_solver(monte_carlo_runs=0)
+    x.solve()
+    monkeypatch.setattr(XRTDEMIterative, "filter_names", property(lambda _self: []))
+    getattr(x, method)()
+    assert plt.gca().get_title() == title
+    plt.close("all")
+
+
+def test_plot_dem_mc_without_mc_results() -> None:
+    """plot_dem_mc shows only the base DEM when there are no MC results."""
+    x = _plotting_solver(monte_carlo_runs=0)
+    x.solve()
+    del x.mc_dem
+    x.plot_dem_mc()
+    legend = plt.gca().get_legend()
+    assert legend is not None
+    assert [text.get_text() for text in legend.get_texts()] == ["Base DEM"]
     plt.close("all")
 
 
