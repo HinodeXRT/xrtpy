@@ -6,3 +6,5 @@ py:class optional
 py:obj numpy.datetime64
 # Epoch issue
 py:obj Time
+# u.Quantity[unit] annotations render as Annotated[Quantity, Unit("...")]
+py:class Unit

@@ -4,6 +4,7 @@ Configuration file for the Sphinx documentation builder.
 
 # -- stdlib imports ------------------------------------------------------------
 import os
+import re
 import warnings
 from datetime import datetime, timezone
 from pathlib import Path
@@ -21,6 +22,7 @@ if on_rtd:
     os.environ["PARFIVE_HIDE_PROGRESS"] = "True"
 
 # -- Imports -------------------------------------------------------------------
+import astropy.units as u
 from astropy.utils.exceptions import AstropyDeprecationWarning
 from matplotlib import MatplotlibDeprecationWarning
 from sunpy.util.exceptions import (
@@ -271,3 +273,39 @@ sphinx_gallery_conf = {
 # Python Repl + continuation, Bash, ipython and qtconsole + continuation, jupyter-console + continuation
 copybutton_prompt_text = r">>> |\.\.\. |\$ |In \[\d*\]: | {2,5}\.\.\.: | {5,8}: "
 copybutton_prompt_is_regexp = True
+
+# -- Signatures with astropy.units.Quantity[unit] annotations ------------------
+
+# Annotations like `u.Quantity[u.cm**2]` become typing.Annotated objects, which
+# autodoc renders as `Annotated[Quantity, Unit("cm2")]`.
+_ANNOTATED_QUANTITY = re.compile(
+    r"~?(?:typing\.)?Annotated\["
+    r"~?(?:astropy\.units\.(?:quantity\.)?)?Quantity, "
+    r"Unit\(\"([^\"]*)\"\)\]"
+)
+
+
+def _readable_quantity_annotations(
+    _app, _what, _name, _obj, _options, signature, return_annotation
+):
+    """
+    Render ``Annotated[Quantity, Unit("X")]`` as ``Quantity['X']``, with the
+    unit in Unicode (e.g., ``Quantity['cm³ ph Å⁻¹ s⁻¹ sr⁻¹']``).
+    """
+
+    def _rewrite(text: str | None) -> str | None:
+        if not text:
+            return text
+        return _ANNOTATED_QUANTITY.sub(
+            lambda match: (
+                "~astropy.units.Quantity"
+                f"['{u.Unit(match.group(1)).to_string('unicode')}']"
+            ),
+            text,
+        )
+
+    return _rewrite(signature), _rewrite(return_annotation)
+
+
+def setup(app):
+    app.connect("autodoc-process-signature", _readable_quantity_annotations)

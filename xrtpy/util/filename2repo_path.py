@@ -51,7 +51,7 @@ def filename2repo_path(
     filename = Path(filename)
     if filename.suffix == ".jp2":
         # need special handling for JPEG2000 files
-        parts = filename.split("_")
+        parts = filename.split("_")  # ty: ignore[missing-attribute]
         yr = parts[0]
         mo = parts[1]
         dy = parts[2]
