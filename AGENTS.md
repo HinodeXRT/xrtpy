@@ -13,6 +13,7 @@ nox -s 'tests-3.15(all)'          # full test suite (also: (cov), (lowest-direct
 nox -s 'tests-3.15(all)' -- xrtpy/response/tests/test_channel.py::test_name  # one test
 nox -s lint                       # all pre-commit hooks on all files
 nox -s docs                       # Sphinx with -W -n (warnings and nitpicky refs are errors)
+nox -s docs-no-examples           # same, without running the gallery examples (~15 s)
 nox -s build                      # uv build + twine check
 nox -s typecheck                  # static type checking with ty
 ```
@@ -22,6 +23,7 @@ nox -s typecheck                  # static type checking with ty
 - The IDL comparison tests in `xrtpy/xrt_dem_iterative/tests/physical_data_testing/` are excluded by `norecursedirs` and from coverage. Run them by passing that path to pytest explicitly. They discover `.sav` cases in `data/validation/` automatically.
 - Docs build the gallery by executing every script in `examples/` (sphinx-gallery), so changes to the public API can break the docs build.
   - Read the Docs builds of pull requests don't run the examples that download data (`DOWNLOADING_EXAMPLES` in `docs/conf.py`) unless the pull request changes a path in `WATCHED_PATHS`. Their preview pages show code without output. All other builds, including `nox -s docs` and the `latest` and `stable` versions, run every example.
+  - To fix documentation build problems that aren't related to the examples (such as broken cross-references, Sphinx warnings or reST errors), use `nox -s docs-no-examples`. It skips running the gallery examples (`-D plot_gallery=0`), so it takes about 15 seconds and downloads no data instead of taking several minutes. Run `nox -s docs` when a change could affect the examples or their output.
   - When adding an example that downloads data, add it to `DOWNLOADING_EXAMPLES`. To keep an example from ever running, start its filename with `skip_`.
 
 ## Architecture
