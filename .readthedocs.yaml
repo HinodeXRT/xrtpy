@@ -8,8 +8,12 @@ sphinx:
 build:
   os: ubuntu-lts-latest
   tools:
-    # Read the Docs doesn't offer Python 3.15 yet, so uv installs it below.
-    python: latest
+    # Build the docs only with a version of Python that Read the Docs
+    # supports (see build.tools.python in the configuration reference), and
+    # keep it the same as docpython in noxfile.py. Wait about six months after
+    # a new Python release before switching to it, so that Read the Docs and
+    # the dependencies (wheels for compiled packages) have caught up.
+    python: '3.14'
   apt_packages:
   - graphviz
   jobs:
@@ -23,28 +27,18 @@ build:
         fi
         git fetch origin main:refs/remotes/origin/main || true
       fi
-    pre_create_environment:
-    - asdf plugin add uv
-    - asdf install uv latest
-    - asdf global uv latest
-    create_environment:
-    - uv venv --python 3.15 "$READTHEDOCS_VIRTUALENV_PATH"
-    # Some dependencies (such as numcodecs) have no Python 3.15 wheels yet
-    # and are built from source. Point pkg-config at the headers of the numpy
-    # in the virtualenv, so that meson doesn't use the older numpy that comes
-    # with the build image.
-    install:
-    - |
-      set -e
-      export VIRTUAL_ENV="$READTHEDOCS_VIRTUALENV_PATH"
-      uv pip install numpy
-      export PKG_CONFIG_PATH="$("$VIRTUAL_ENV/bin/numpy-config" --pkgconfigdir)"
-      uv pip install ".[docs]"
     build:
       html:
       - cd docs && $READTHEDOCS_VIRTUALENV_PATH/bin/python -m sphinx -T -v -b html -d _build/doctrees -D language=$READTHEDOCS_LANGUAGE . $READTHEDOCS_OUTPUT/html
     post_build:
     - echo $'\n'For help deciphering documentation build error messages, see:$'\n\n'\ \ https://xrtpy.readthedocs.io/en/latest/contributing.html#troubleshooting
+
+python:
+  install:
+  - method: pip
+    path: .
+    extra_requirements:
+    - docs
 
 formats:
 - htmlzip

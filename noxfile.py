@@ -9,7 +9,13 @@ supported_python_versions = ("3.11", "3.12", "3.13", "3.14", "3.15")
 
 maxpython = max(supported_python_versions)
 minpython = min(supported_python_versions)
-docpython = maxpython
+
+# Build the docs only with a version of Python that Read the Docs supports,
+# and keep docpython the same as build.tools.python in .readthedocs.yaml.
+# Wait about six months after a new Python release before switching to it,
+# so that Read the Docs and the dependencies (wheels for compiled packages)
+# have caught up.
+docpython = "3.14"
 
 PYPROJECT = nox.project.load_toml("pyproject.toml")
 
