@@ -8,7 +8,12 @@ sphinx:
 build:
   os: ubuntu-lts-latest
   tools:
-    python: latest
+    # Build the docs only with a version of Python that Read the Docs
+    # supports (see build.tools.python in the configuration reference), and
+    # keep it the same as docpython in noxfile.py. Wait about six months after
+    # a new Python release before switching to it, so that Read the Docs and
+    # the dependencies (wheels for compiled packages) have caught up.
+    python: '3.14'
   apt_packages:
   - graphviz
   jobs:

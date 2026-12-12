@@ -19,6 +19,8 @@ nox -s typecheck                  # static type checking with ty
 
 - Running pytest directly needs the `tests` extra, because `pytest.ini` turns on `--arraydiff` and `doctest_plus` from pytest-astropy: `uv run --extra tests pytest xrtpy/response`.
 - `pytest.ini` takes precedence over `[tool.pytest]` in `pyproject.toml`. It collects tests and RST doctests from `xrtpy` and `docs`, and sets `xfail_strict = true`.
+- The `tests` nox sessions run doctests only for the newest supported Python (`maxpython` in `noxfile.py`).
+- Docs are built with `docpython` in `noxfile.py`, which must match `build.tools.python` in `.readthedocs.yaml` and be a version that Read the Docs supports. Wait about six months after a new Python release before switching to it.
 - The IDL comparison tests in `xrtpy/xrt_dem_iterative/tests/physical_data_testing/` are excluded by `norecursedirs` and from coverage. Run them by passing that path to pytest explicitly. They discover `.sav` cases in `data/validation/` automatically.
 - Docs build the gallery by executing every script in `examples/` (sphinx-gallery), so changes to the public API can break the docs build.
   - Read the Docs builds of pull requests don't run the examples that download data (`DOWNLOADING_EXAMPLES` in `docs/conf.py`) unless the pull request changes a path in `WATCHED_PATHS`. Their preview pages show code without output. All other builds, including `nox -s docs` and the `latest` and `stable` versions, run every example.
