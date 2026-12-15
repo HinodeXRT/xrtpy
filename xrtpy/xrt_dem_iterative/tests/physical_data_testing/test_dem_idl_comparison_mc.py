@@ -44,16 +44,17 @@ from pathlib import Path
 
 import numpy as np
 import pytest
-from utils_sav_io import (  # ty: ignore[import-not-found]
+
+from xrtpy.response.tools import generate_temperature_responses
+from xrtpy.xrt_dem_iterative import XRTDEMIterative
+
+from .utils_sav_io import (
     IDLMCResult,
     SavCase,
     discover_mc_cases,
     load_idl_mc_sav,
     load_idl_sav,
 )
-
-from xrtpy.response.tools import generate_temperature_responses
-from xrtpy.xrt_dem_iterative import XRTDEMIterative
 
 # ---------------------------------------------------------------------------
 # Constants

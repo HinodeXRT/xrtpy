@@ -35,6 +35,14 @@ There are several ways you can contribute to XRTpy:
 
    Help make XRTpy more accessible by improving existing docs, fixing typos, or adding new tutorials and usage examples.
 
+   Read the Docs builds a preview of the documentation for each pull request.
+   To keep these builds fast, the preview doesn't run the gallery examples that download data
+   (``DOWNLOADING_EXAMPLES`` in ``docs/conf.py``) unless the pull request changes files that could affect them
+   (``WATCHED_PATHS`` in ``docs/conf.py``), so their pages show the code without its output.
+   Every example runs when you build the documentation locally with ``nox -s docs``,
+   and in the ``latest`` and ``stable`` versions of the documentation.
+   If you add an example that downloads data, add its filename to ``DOWNLOADING_EXAMPLES``.
+
 ---
 
 Thank you for helping make XRTpy better for the whole community ☀️!
