@@ -100,7 +100,7 @@ def plot_dem(solver):
             color="gray",
             style="italic",
         )
-        plt.tight_layout(rect=[0, 0.05, 1, 1])  # ty: ignore[invalid-argument-type]
+        plt.tight_layout(rect=(0, 0.05, 1, 1))
     else:
         plt.tight_layout()
 
@@ -153,9 +153,9 @@ def plot_dem_mc(
 
     # Plot MC curves first (so base DEM renders on top)
     mc_handle = None
-    if has_mc and N > 0:
+    if mc_dem is not None and N > 0:
         for i in range(1, N + 1):
-            dem_i = np.clip(mc_dem[i, :], 1e-100, None)  # ty: ignore[not-subscriptable]
+            dem_i = np.clip(mc_dem[i, :], 1e-100, None)
             (line,) = ax.step(
                 logT,
                 np.log10(dem_i),
@@ -196,8 +196,8 @@ def plot_dem_mc(
 
     # y-limits - log_base_dem is already in log space
     logs = [log_base_dem]
-    if has_mc and N > 0:
-        logs.append(np.log10(np.clip(mc_dem[1:, :], 1e-100, None)).ravel())  # ty: ignore[not-subscriptable]
+    if mc_dem is not None and N > 0:
+        logs.append(np.log10(np.clip(mc_dem[1:, :], 1e-100, None)).ravel())
     logs_all = np.concatenate(logs)
 
     finite = np.isfinite(logs_all)
@@ -219,7 +219,7 @@ def plot_dem_mc(
             color="gray",
             style="italic",
         )
-        plt.tight_layout(rect=[0, 0.05, 1, 1])  # ty: ignore[invalid-argument-type]
+        plt.tight_layout(rect=(0, 0.05, 1, 1))
     else:
         plt.tight_layout()
 
