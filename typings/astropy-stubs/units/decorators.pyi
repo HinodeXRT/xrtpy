@@ -13,7 +13,7 @@ _P = ParamSpec("_P")
 _R = TypeVar("_R")
 
 @overload
-def quantity_input(
+def quantity_input[**P, R](
     func: Callable[_P, _R],
     /,
     *,
