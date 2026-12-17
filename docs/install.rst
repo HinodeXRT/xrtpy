@@ -1,17 +1,32 @@
 .. _XRTpy-install:
 
-****************
-Installing XRTpy
-****************
-
-Installing Python
-=================
+************
+Installation
+************
 
 To use ``xrtpy``, you will need to have Python |minpython|\ + installed on your system.
 We recommend following this :ref:`sunpy-tutorial-installing` guide, which walks you through installing Python.
 
-Installing XRTpy
-----------------
+Installing XRTpy with pip
+=========================
+
+This is for installing ``xrtpy`` within a Python environment, where ``pip`` has been used to install all previous packages.
+We recommend using a `Python virtual environment <https://packaging.python.org/guides/installing-using-pip-and-virtual-environments/>`__.
+
+Once the environment is active, install ``xrtpy`` with:
+
+.. code-block:: bash
+
+    $ pip install xrtpy
+
+.. warning::
+
+    If you get a ``PermissionError`` this means that you do not have the required administrative access to install new packages to your Python installation.
+    Do **not** install any Python packages using ``sudo``.
+    This error implies you have an incorrectly configured virtual environment or it is not activated.
+
+Installing XRTpy from conda-forge
+=================================
 
 To install ``xrtpy``, start by launching a terminal (under a UNIX-like system) or the miniforge Prompt (under Windows).
 Now we will create and activate a new virtual environment to install ``xrtpy`` into:
@@ -36,24 +51,29 @@ Now we have a fresh environment we can install ``xrtpy``:
 This will install ``xrtpy`` and all of its dependencies.
 If you want to install another package later, you can run ``conda install <package_name>``.
 
-pip
-~~~
+Installing XRTpy with uv
+========================
 
-This is for installing ``xrtpy`` within a Python environment, where ``pip`` has been used to install all previous packages.
-You will want to make sure you are using a `Python virtual environment <https://packaging.python.org/guides/installing-using-pip-and-virtual-environments/>`__.
-
-Once the environment active, to acquire a ``xrtpy`` installation:
+After `installing uv <https://docs.astral.sh/uv/getting-started/installation/>`__, create a virtual environment.
 
 .. code-block:: bash
 
-    $ pip install xrtpy
+    $ uv venv xrtpy-venv --python=3.15
 
+The above command will print out the command needed to activate the virtual environment, which depends on the shell you are using.
 
-.. warning::
+.. code-block:: bash
 
-    If you get a ``PermissionError`` this means that you do not have the required administrative access to install new packages to your Python installation.
-    Do **not** install any Python packages using ``sudo``.
-    This error implies you have an incorrectly configured virtual environment or it is not activated.
+    $ source xrtpy-venv/bin/activate  # bash, sh, zsh
+    $ xrtpy-venv/Scripts/activate  # PowerShell
+    $ source xrtpy-venv/bin/activate.fish  # fish
+    $ source xrtpy-venv/bin/activate.csh  # csh, tcsh
+
+To install XRTpy into this activated environment, run:
+
+.. code-block:: bash
+
+    $ uv pip install xrtpy
 
 .. note::
 
