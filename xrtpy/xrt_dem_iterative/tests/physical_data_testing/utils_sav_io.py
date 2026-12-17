@@ -322,7 +322,7 @@ def discover_cases(data_dir: str | Path) -> list[SavCase]:
     for sav_file in sorted(data_dir.glob("xrt_IDL_dem_*.sav")):
         try:
             cases.append(parse_sav_filename(sav_file))
-        except ValueError as exc:  # noqa: PERF203
+        except ValueError as exc:
             print(f"  Warning: skipping {sav_file.name} — {exc}")
     return cases
 
