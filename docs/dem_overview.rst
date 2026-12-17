@@ -60,6 +60,8 @@ The DEM workflow requires three main input pieces:
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 * Type: ``list`` of ``str``
 * Description: Names of the filters used in the observation, for example ``"Al-mesh"`` or ``"Be-thin"``.
+  See :ref:`xrtpy-filter-channels` for the available filters and
+  :ref:`xrtpy-double-filters` for the supported filter combinations.
 
 2. Temperature response functions
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
