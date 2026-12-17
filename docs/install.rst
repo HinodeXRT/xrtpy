@@ -64,10 +64,10 @@ The above command will print out the command needed to activate the virtual envi
 
 .. code-block:: bash
 
-    $ source .venv/bin/activate  # bash, sh, zsh
-    $ .venv/Scripts/activate  # PowerShell
-    $ source .venv/bin/activate.fish  # fish
-    $ source .venv/bin/activate.csh  # csh, tcsh
+    $ source xrtpy-venv/bin/activate  # bash, sh, zsh
+    $ xrtpy-venv/Scripts/activate  # PowerShell
+    $ source xrtpy-venv/bin/activate.fish  # fish
+    $ source xrtpy-venv/bin/activate.csh  # csh, tcsh
 
 To install XRTpy into this activate environment, run:
 
