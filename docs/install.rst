@@ -7,7 +7,7 @@ Installing XRTpy
 Installing Python
 =================
 
-To use ``xrtpy``, you will need to have Python |minpython|+ installed on your system.
+To use ``xrtpy``, you will need to have Python |minpython|\ + installed on your system.
 We recommend following this :ref:`sunpy-tutorial-installing` guide, which walks you through installing Python.
 
 Installing XRTpy
