@@ -13,7 +13,7 @@ Installing XRTpy with pip
 This is for installing ``xrtpy`` within a Python environment, where ``pip`` has been used to install all previous packages.
 We recommend using a `Python virtual environment <https://packaging.python.org/guides/installing-using-pip-and-virtual-environments/>`__.
 
-Once the environment active, to acquire a ``xrtpy`` installation:
+Once the environment is active, install ``xrtpy`` with:
 
 .. code-block:: bash
 
@@ -69,7 +69,7 @@ The above command will print out the command needed to activate the virtual envi
     $ source xrtpy-venv/bin/activate.fish  # fish
     $ source xrtpy-venv/bin/activate.csh  # csh, tcsh
 
-To install XRTpy into this activate environment, run:
+To install XRTpy into this activated environment, run:
 
 .. code-block:: bash
 
