@@ -56,21 +56,21 @@ Installing XRTpy with uv
 
 After `installing uv <https://docs.astral.sh/uv/getting-started/installation/>`__, create a virtual environment.
 
-```bash
-uv venv xrtpy-venv --python=3.15
-```
+.. code-block:: bash
+
+    $ uv venv xrtpy-venv --python=3.15
 
 The above command will print out the command needed to activate the virtual environment, which depends on the shell you are using.
 
-```bash
-source .venv/bin/activate  # bash, sh, zsh
-.venv/Scripts/activate  # PowerShell
-source .venv/bin/activate.fish  # fish
-source .venv/bin/activate.csh  # csh, tcsh
-```
+.. code-block:: bash
+
+    $ source .venv/bin/activate  # bash, sh, zsh
+    $ .venv/Scripts/activate  # PowerShell
+    $ source .venv/bin/activate.fish  # fish
+    $ source .venv/bin/activate.csh  # csh, tcsh
 
 To install XRTpy into this activate environment, run:
 
-```bash
-uv pip install xrtpy
-```
+.. code-block:: bash
+
+    $ uv pip install xrtpy
