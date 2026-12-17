@@ -147,6 +147,8 @@ XRT data products are available through the XRT website. These include:
 
 For more information, visit the `XRT data products`_ page.
 
+.. _xrtpy-double-filters:
+
 Double Filter Combinations
 --------------------------
 
@@ -176,6 +178,8 @@ The following combinations are currently supported:
 .. note::
    Only a subset of double filter combinations is currently supported. If you'd like to request additional combinations, please open an issue on GitHub or email the development team.
 
+
+.. _xrtpy-filter-channels:
 
 X-Ray Filter Channels
 ---------------------

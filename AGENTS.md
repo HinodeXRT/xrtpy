@@ -13,15 +13,19 @@ nox -s 'tests-3.15(all)'          # full test suite (also: (cov), (lowest-direct
 nox -s 'tests-3.15(all)' -- xrtpy/response/tests/test_channel.py::test_name  # one test
 nox -s lint                       # all pre-commit hooks on all files
 nox -s docs                       # Sphinx with -W -n (warnings and nitpicky refs are errors)
+nox -s docs-no-examples           # same, without running the gallery examples (~15 s)
 nox -s build                      # uv build + twine check
 nox -s typecheck                  # static type checking with ty
 ```
 
 - Running pytest directly needs the `tests` extra, because `pytest.ini` turns on `--arraydiff` and `doctest_plus` from pytest-astropy: `uv run --extra tests pytest xrtpy/response`.
 - `pytest.ini` takes precedence over `[tool.pytest]` in `pyproject.toml`. It collects tests and RST doctests from `xrtpy` and `docs`, and sets `xfail_strict = true`.
+- The `tests` nox sessions run doctests only for the newest supported Python (`maxpython` in `noxfile.py`).
+- Docs are built with `docpython` in `noxfile.py`, which must match `build.tools.python` in `.readthedocs.yaml` and be a version that Read the Docs supports. Wait about six months after a new Python release before switching to it.
 - The IDL comparison tests in `xrtpy/xrt_dem_iterative/tests/physical_data_testing/` are excluded by `norecursedirs` and from coverage. Run them by passing that path to pytest explicitly. They discover `.sav` cases in `data/validation/` automatically.
 - Docs build the gallery by executing every script in `examples/` (sphinx-gallery), so changes to the public API can break the docs build.
   - Read the Docs builds of pull requests don't run the examples that download data (`DOWNLOADING_EXAMPLES` in `docs/conf.py`) unless the pull request changes a path in `WATCHED_PATHS`. Their preview pages show code without output. All other builds, including `nox -s docs` and the `latest` and `stable` versions, run every example.
+  - To fix documentation build problems that aren't related to the examples (such as broken cross-references, Sphinx warnings or reST errors), use `nox -s docs-no-examples`. It skips running the gallery examples (`-D plot_gallery=0`), so it takes about 15 seconds and downloads no data instead of taking several minutes. Run `nox -s docs` when a change could affect the examples or their output.
   - When adding an example that downloads data, add it to `DOWNLOADING_EXAMPLES`. To keep an example from ever running, start its filename with `skip_`.
 
 ## Architecture
@@ -48,7 +52,7 @@ The scripts in `xrt_dem_validation/` and `IDL_scripts/` should not be run withou
 ## Conventions
 
 - Public functions and classes use `astropy.units` Quantities; properties annotate their return units with `typing.Annotated` (for example, `-> Annotated[u.Quantity, u.cm**2]`). Don't use `-> u.Quantity[u.cm**2]` or `-> u.cm**2`: ty rejects them. `@u.quantity_input` checks units at runtime, and the partial stub in `typings/astropy-stubs/` lets ty see the signatures of the functions it decorates.
-- Supported Python is `>=3.11`. CI tests 3.11 (lowest-direct dependency resolution) through 3.15.
+- Supported Python is `>=3.13`. CI tests 3.13 (lowest-direct dependency resolution) through 3.15.
 - The version is set statically in `pyproject.toml` (build backend `uv_build`); `xrtpy.__version__` comes from `importlib.metadata`.
 - New package data files go inside the package directory; `uv_build` includes them automatically. Package tests are excluded from the wheel.
 - Add changelog entries directly to `docs/changelog/<version>.rst` for the upcoming release, where `<version>` is the `version` in `pyproject.toml` (a workflow bumps it to the next development version after each release). Don't add files to `changelog/`.

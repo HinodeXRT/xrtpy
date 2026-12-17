@@ -1,0 +1,7 @@
+XRTpy v0.7.0
+============
+
+Deprecations and Removals
+-------------------------
+- Dropped support for Python 3.11 and 3.12. XRTpy now requires Python 3.13 or
+  later. (`#492 <https://github.com/HinodeXRT/xrtpy/pull/492>`__)

@@ -13,13 +13,13 @@ _P = ParamSpec("_P")
 _R = TypeVar("_R")
 
 @overload
-def quantity_input(
-    func: Callable[_P, _R],
+def quantity_input[**P, R](
+    func: Callable[P, R],
     /,
     *,
     strict_dimensionless: bool = ...,
     **kwargs: Any,
-) -> Callable[_P, _R]: ...
+) -> Callable[P, R]: ...
 @overload
 def quantity_input(
     func: None = None,

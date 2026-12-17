@@ -6,11 +6,17 @@ import nox_uv
 
 nox.options.default_venv_backend = "uv"
 
-supported_python_versions = ("3.11", "3.12", "3.13", "3.14", "3.15")
+supported_python_versions = ("3.13", "3.14", "3.15")
 
 maxpython = max(supported_python_versions)
 minpython = min(supported_python_versions)
-docpython = "3.13"
+
+# Build the docs only with a version of Python that Read the Docs supports,
+# and keep docpython the same as build.tools.python in .readthedocs.yaml.
+# Wait about six months after a new Python release before switching to it,
+# so that Read the Docs and the dependencies (wheels for compiled packages)
+# have caught up.
+docpython = "3.14"
 
 PYPROJECT = nox.project.load_toml("pyproject.toml")
 
@@ -42,25 +48,49 @@ test_specifiers: list = [
 ]
 
 
-@nox_uv.session(python=supported_python_versions, uv_groups=["test"])
+@nox.session(python=supported_python_versions)
 @nox.parametrize("test_specifier", test_specifiers)
 def tests(session, test_specifier: nox._parametrize.Param) -> None:
     """Run tests with pytest."""
-
-    install_options: tuple[str, ...] = (
-        ("--resolution=lowest-direct",) if test_specifier == "lowest-direct" else ()
-    )
 
     pytest_options: tuple[str, ...] = (
         with_coverage if test_specifier == "with code coverage" else ()
     )
 
-    # session.install("uv")
-    # session.install(".[tests]", *install_options)
+    # nox_uv.session would install the versions in uv.lock before every
+    # session, and leftover packages from it can break the lowest-direct one.
+    if test_specifier == "lowest-direct":
+        session.install(
+            ".",
+            *nox.project.dependency_groups(PYPROJECT, "test"),
+            "--resolution=lowest-direct",
+        )
+    else:
+        session.run_install(
+            "uv",
+            "sync",
+            "--locked",
+            "--no-default-groups",
+            "--group=test",
+            env={
+                "UV_PROJECT_ENVIRONMENT": session.virtualenv.location,
+                "UV_PYTHON": session.virtualenv.location,
+            },
+        )
 
     session.env["MPLBACKEND"] = "Agg"
 
-    session.run(*pytest_command, *pytest_options, *session.posargs)
+    # Run doctests only on the newest supported Python, since output such as
+    # reprs can change between versions. An empty doctest_plus turns off
+    # pytest-doctestplus, which collects docstring and RST doctests.
+    doctest_options = [] if session.python == maxpython else ["-o", "doctest_plus="]
+
+    session.run(
+        *pytest_command,
+        *pytest_options,
+        *doctest_options,
+        *session.posargs,
+    )
 
 
 @nox.session
@@ -97,6 +127,17 @@ def build(session: nox.Session) -> None:
     session.run("twine", "check", "dist/*", *session.posargs)
 
 
+sphinx_opts: tuple[str, ...] = (
+    "docs",
+    "docs/_build/html",
+    "-W",
+    "--keep-going",
+    "-b",
+    "html",
+    "-n",
+)
+
+
 @nox_uv.session(python=docpython, uv_groups=["docs"])
 def docs(session):
     """
@@ -104,15 +145,15 @@ def docs(session):
 
     This session may require installation of graphviz.
     """
-    sphinx_paths = ["docs", "docs/_build/html"]
-    sphinx_fail_on_warnings = ["-W", "--keep-going"]
-    sphinx_builder = ["-b", "html"]
-    sphinx_nitpicky = ["-n"]
-    sphinx_opts = (
-        sphinx_paths + sphinx_fail_on_warnings + sphinx_builder + sphinx_nitpicky
-    )
-    session.run(
-        "sphinx-build",
-        *sphinx_opts,
-        *session.posargs,
-    )
+    session.run("sphinx-build", *sphinx_opts, *session.posargs)
+
+
+@nox_uv.session(python=docpython, name="docs-no-examples", uv_groups=["docs"])
+def docs_no_examples(session):
+    """
+    Build documentation with Sphinx without running the gallery examples.
+
+    This is much faster than the ``docs`` session and needs no data downloads.
+    Examples that have not been run before appear without their output.
+    """
+    session.run("sphinx-build", *sphinx_opts, "-D", "plot_gallery=0", *session.posargs)
