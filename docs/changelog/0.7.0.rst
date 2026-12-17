@@ -5,3 +5,9 @@ Deprecations and Removals
 -------------------------
 - Dropped support for Python 3.11 and 3.12. XRTpy now requires Python 3.13 or
   later. (`#492 <https://github.com/HinodeXRT/xrtpy/pull/492>`__)
+- Removed the ``dev``, ``docs`` and ``tests`` optional dependency categories
+  (extras), which were deprecated in v0.6.0. They are replaced by the ``dev``,
+  ``docs`` and ``test`` `dependency groups
+  <https://packaging.python.org/en/latest/specifications/dependency-groups/>`__,
+  which are not included in built distributions. (`#415
+  <https://github.com/HinodeXRT/xrtpy/pull/415>`__)

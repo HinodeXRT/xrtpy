@@ -18,7 +18,7 @@ nox -s build                      # uv build + twine check
 nox -s typecheck                  # static type checking with ty
 ```
 
-- Running pytest directly needs the `tests` extra, because `pytest.ini` turns on `--arraydiff` and `doctest_plus` from pytest-astropy: `uv run --extra tests pytest xrtpy/response`.
+- Running pytest directly needs the `test` dependency group, because `pytest.ini` turns on `--arraydiff` and `doctest_plus` from pytest-astropy: `uv run --group test pytest xrtpy/response`.
 - `pytest.ini` takes precedence over `[tool.pytest]` in `pyproject.toml`. It collects tests and RST doctests from `xrtpy` and `docs`, and sets `xfail_strict = true`.
 - The `tests` nox sessions run doctests only for the newest supported Python (`maxpython` in `noxfile.py`).
 - Docs are built with `docpython` in `noxfile.py`, which must match `build.tools.python` in `.readthedocs.yaml` and be a version that Read the Docs supports. Wait about six months after a new Python release before switching to it.
