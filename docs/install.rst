@@ -74,3 +74,8 @@ To install XRTpy into this activate environment, run:
 .. code-block:: bash
 
     $ uv pip install xrtpy
+
+.. note::
+
+   If you noticed any places where the installation instructions could be improved or have become out of date, please create an issue on `XRTpy's GitHub repository`_.
+   It would really help!
