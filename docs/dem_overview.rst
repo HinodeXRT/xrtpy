@@ -33,6 +33,15 @@ XRTpy provides a Python implementation of the iterative spline fitting method
 originally available in IDL as `xrt_dem_iterative2.pro <https://hesperia.gsfc.nasa.gov/ssw/hinode/xrt/idl/util/xrt_dem_iterative2.pro>`__.
 The core solver is implemented in :class:`xrtpy.xrt_dem_iterative.XRTDEMIterative`.
 
+.. caution::
+
+   :class:`~xrtpy.xrt_dem_iterative.XRTDEMIterative` follows the method of
+   :file:`xrt_dem_iterative2.pro`, but it is not a line-by-line translation.
+   It uses a different spline, a different fitting library, and XRTpy's own
+   temperature responses, so its results can differ from the IDL routine,
+   especially at temperatures that the filters constrain poorly. See
+   :ref:`xrtpy-dem-idl-comparison` for details.
+
 Conceptually, the solver:
     1. Builds a regular grid in :math:`\log_{10}(T)` between user-specified bounds.
     2. Interpolates the filter temperature responses onto that grid.
@@ -40,7 +49,7 @@ Conceptually, the solver:
     4. Uses least-squares fitting (via ``lmfit``) to adjust the spline values so that the modeled filter intensities best match the observed intensities.
     5. Optionally performs Monte Carlo runs by perturbing the observed intensities with their uncertainties and re-solving the DEM many times to estimate uncertainties.
 
-This approach mirrors the structure and behavior of the IDL routine while providing a modern,
+This approach follows the structure of the IDL routine while providing a modern,
 fully open-source implementation in Python that integrates naturally with the scientific Python ecosystem.
 
 Required inputs
@@ -51,6 +60,8 @@ The DEM workflow requires three main input pieces:
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 * Type: ``list`` of ``str``
 * Description: Names of the filters used in the observation, for example ``"Al-mesh"`` or ``"Be-thin"``.
+  See :ref:`xrtpy-filter-channels` for the available filters and
+  :ref:`xrtpy-double-filters` for the supported filter combinations.
 
 2. Temperature response functions
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -180,6 +191,8 @@ for each realization.
 The arrays ``dem_solver.mc_dem``, ``dem_solver.mc_chisq``,
 ``dem_solver.mc_base_obs``, and ``dem_solver.mc_mod_obs`` are then available
 for custom analysis.
+
+.. _xrtpy-dem-idl-comparison:
 
 Comparison with IDL
 -------------------

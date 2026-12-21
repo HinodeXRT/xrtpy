@@ -7,7 +7,7 @@ import os
 import re
 import subprocess
 import warnings
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from packaging.version import Version
@@ -34,7 +34,7 @@ from sunpy.util.exceptions import (
 # -- Project information -------------------------------------------------------
 project = "XRTpy"
 author = "Joy Velasquez, Nick Murphy, and Jonathan Slavin"
-copyright = f"2021-{datetime.now(tz=timezone.utc).year}, {author}"
+copyright = f"2021-{datetime.now(tz=UTC).year}, {author}"
 
 # The full version, including alpha/beta/rc tags
 from xrtpy import __version__
