@@ -30,14 +30,6 @@ jobs:
       with:
         enable-cache: true
 
-    - name: Bump minimum requirements (experimental)
-      run: uvx bump-minimum-requirements --all-extras
-      continue-on-error: true
-
-    - name: Bump minimum requirements for dependency groups (experimental)
-      run: uvx bump-minimum-requirements --all-groups --drop-months=3 --cooldown-months=2
-      continue-on-error: true
-
     - name: Upgrade uv.lock
       run: uv lock --upgrade
 
@@ -73,7 +65,7 @@ jobs:
       uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
       with:
         title: Upgrade uv lockfile
-        commit-message: Upgrade uv.lock and bump minimum requirements
+        commit-message: Upgrade uv.lock
         # The PR body message is generated dynamically via `nox --session lock` in CI
         body-path: .github/content/upgrade-uv-lock-pr-template.md
         labels: upgrade uv.lock
