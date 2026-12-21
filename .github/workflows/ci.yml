@@ -18,7 +18,7 @@ jobs:
   tests:
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 30
+    timeout-minutes: 20
 
     strategy:
       fail-fast: false
@@ -31,29 +31,19 @@ jobs:
           nox_session: tests-3.15(all)
           python: '3.15'
 
-        - name: Tests, Python 3.14, Windows
-          os: windows-latest
-          nox_session: tests-3.14(all)
+        - name: Tests, Python 3.14, with code coverage, Ubuntu
+          os: ubuntu-latest
+          nox_session: tests-3.14(cov)
           python: '3.14'
 
-        - name: Tests, Python 3.13, Ubuntu
-          os: ubuntu-latest
-          nox_session: tests-3.13(all)
+        - name: Tests, Python 3.13, lowest direct dependencies, Windows
+          os: windows-latest
+          nox_session: tests-3.13(lowest-direct)
           python: '3.13'
 
-        - name: Tests, Python 3.12, with code coverage, macOS
-          os: macos-latest
-          nox_session: tests-3.12(cov)
-          python: '3.12'
-
-        - name: Tests, Python 3.11, lowest direct dependencies, Windows
-          os: windows-latest
-          nox_session: tests-3.11(lowest-direct)
-          python: '3.11'
-
-        - name: Packaging, Python 3.14, Ubuntu
+        - name: Packaging, Python 3.15, Ubuntu
           os: ubuntu-latest
-          python: '3.14'
+          python: '3.15'
           nox_session: build
 
         - name: Static type checking, Python 3.15, Ubuntu

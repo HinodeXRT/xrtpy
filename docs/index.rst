@@ -9,7 +9,7 @@ XRTpy Documentation
    :align: center
    :scale: 50%
 
-Welcome to the documentation for **XRTpy** (version |version|) — a Python_ package for analyzing data from the `X-Ray Telescope`_ (XRT) :cite:p:`golub:2007` aboard the Hinode_ spacecraft :cite:p:`kosugi:2007`.
+Welcome to the documentation for **XRTpy** (version |version|) — a Python_ |minpython|\ + package for analyzing data from the `X-Ray Telescope`_ (XRT) :cite:p:`golub:2007` aboard the Hinode_ spacecraft :cite:p:`kosugi:2007`.
 
 XRTpy is designed for solar physicists, astronomers, students, and anyone curious about the Sun's dynamic outer atmosphere.
 Whether you're conducting research or just beginning to explore the world of X-ray solar imaging, XRTpy gives you the tools to study the hot plasma of the solar corona using real space-based observations.
@@ -17,8 +17,8 @@ Whether you're conducting research or just beginning to explore the world of X-r
 .. note::
 
    **New in v0.6.0:** XRTpy now includes
-   :class:`~xrtpy.xrt_dem_iterative.XRTDEMIterative`, a Python implementation
-   of the IDL routine :file:`xrt_dem_iterative2.pro` for computing Differential
+   :class:`~xrtpy.xrt_dem_iterative.XRTDEMIterative`, a Python DEM solver based
+   on the IDL routine :file:`xrt_dem_iterative2.pro` for computing Differential
    Emission Measures from Hinode/XRT observations. See :ref:`xrtpy-dem-overview`
    and the :ref:`changelog <xrtpy-changelog>` for details.
 

@@ -64,7 +64,7 @@ logT = dem_solver.logT  # log10 temperature grid [K]
 
 # %%
 # 6) Plot DEM
-dem_solver.plot_dem()  # ty: ignore[missing-attribute]
+dem_solver.plot_dem()
 
 # %%
 # 7) Monte Carlo uncertainty estimate (optional)
@@ -80,4 +80,4 @@ dem_solver_mc = XRTDEMIterative(
 )
 
 dem_solver_mc.solve()
-dem_solver_mc.plot_dem_mc()  # ty: ignore[missing-attribute]
+dem_solver_mc.plot_dem_mc()
