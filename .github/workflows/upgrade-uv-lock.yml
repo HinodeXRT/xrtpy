@@ -18,6 +18,10 @@ jobs:
     runs-on: ubuntu-latest
     if: github.repository == 'HinodeXRT/xrtpy'
 
+    permissions:
+      contents: write
+      pull-requests: write
+
     steps:
 
     - name: Checkout code
