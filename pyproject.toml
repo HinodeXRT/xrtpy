@@ -157,6 +157,9 @@ filterwarnings = [
   "error",
   "ignore:FigureCanvasAgg is non-interactive:UserWarning",
   'ignore:\s*No intensity_uncertainties provided:UserWarning',
+  # parfive, which sunpy uses to download files, doesn't close its event loops
+  "ignore:unclosed <socket.socket .*family=1,:ResourceWarning",
+  "ignore:unclosed event loop:ResourceWarning",
 ]
 minversion = "9.2"
 norecursedirs = [
