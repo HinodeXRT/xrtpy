@@ -145,7 +145,6 @@ environment.extra-paths = [ "typings" ]
 addopts = [
   "--doctest-rst",
   "--arraydiff",
-  "--doctest-ignore-import-errors",
   "--doctest-continue-on-failure",
 ]
 doctest_optionflags = [
