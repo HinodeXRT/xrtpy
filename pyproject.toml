@@ -164,7 +164,6 @@ norecursedirs = [
   "docs/_build",
   "docs/generated",
   "examples",
-  "auto_examples",
   "xrtpy/xrt_dem_iterative/tests/physical_data_testing",
 ]
 strict = true
