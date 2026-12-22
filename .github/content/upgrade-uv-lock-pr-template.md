@@ -11,9 +11,6 @@ The lockfile was upgraded via [`uv lock --upgrade`]. This workflow also applies 
 > [!NOTE]
 > If it is necessary to temporarily place an upper limit on a dependency in [`pyproject.toml`], please [create an issue] to remove this upper limit before the next release.
 
-> [!CAUTION]
-> This workflow contains an experimental step to [bump-minimum-requirements].
-
 ## CI snapshot
 
 [![CI](https://github.com/HinodeXRT/xrtpy/actions/workflows/ci.yml/badge.svg)](https://github.com/HinodeXRT/xrtpy/actions/workflows/ci.yml)
@@ -22,7 +19,6 @@ The lockfile was upgraded via [`uv lock --upgrade`]. This workflow also applies 
 
 ## Dependencies upgraded by workflow
 
-[bump-minimum-requirements]: https://github.com/namurphy/bump-minimum-requirements
 [create an issue]: https://github.com/HinodeXRT/xrtpy/issues/new?title=Remove+upper+limit+on+version+of
 [pre-commit]: https://pre-commit.com
 [`pyproject.toml`]: https://github.com/HinodeXRT/xrtpy/blob/main/pyproject.toml
