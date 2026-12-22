@@ -169,7 +169,7 @@ norecursedirs = [
   "auto_examples",
   "xrtpy/xrt_dem_iterative/tests/physical_data_testing",
 ]
-strict_xfail = true
+strict = true
 testpaths = [ "xrtpy", "docs" ]
 
 [tool.coverage]
