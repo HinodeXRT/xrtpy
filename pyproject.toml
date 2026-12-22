@@ -59,7 +59,7 @@ test = [
   "pytest-xdist>=3.6.1",
 ]
 docs = [
-  "pydata-sphinx-theme>=0.16",
+  "pydata-sphinx-theme>=0.16.1",
   # Need pkg_resources for sphinxcontrib-bibtex
   # and this comes from setuptools
   # This is a bug upstream in the extension which
@@ -190,3 +190,15 @@ report.exclude_lines = [
   "ModuleNotFoundError",
   "raise NotImplementedError",
 ]
+
+[tool.bump-minimum-dependencies]
+drop-months = 24
+cooldown-months = 21
+require-wheels = true
+bump-markers = true
+# Since users can't access dependency groups, use a shorter drop window
+groups.drop-months = 6
+groups.cooldown-months = 4
+# use narrow version ranges for tools with rules that change over time
+groups.typecheck.drop-months = 1
+groups.typecheck.cooldown-months = 1

@@ -2,12 +2,12 @@ version = 1
 revision = 5
 requires-python = ">=3.13"
 resolution-markers = [
-    "python_full_version == '3.14.*' and sys_platform == 'win32'",
-    "python_full_version == '3.14.*' and sys_platform == 'emscripten'",
-    "python_full_version == '3.14.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
     "python_full_version >= '3.15' and sys_platform == 'win32'",
     "python_full_version >= '3.15' and sys_platform == 'emscripten'",
     "python_full_version >= '3.15' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version == '3.14.*' and sys_platform == 'win32'",
+    "python_full_version == '3.14.*' and sys_platform == 'emscripten'",
+    "python_full_version == '3.14.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
     "python_full_version < '3.14' and sys_platform == 'win32'",
     "python_full_version < '3.14' and sys_platform == 'emscripten'",
     "python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
@@ -1651,14 +1651,14 @@ wheels = [
 
 [[package]]
 name = "nox-uv"
-version = "0.8.2"
+version = "0.8.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "nox" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/8b/4f/b73e07a5c6ad00d2e1e355970442458fc17e6d758b056e7f3d32d67d3bc3/nox_uv-0.8.2.tar.gz", hash = "sha256:81b752a628effb60486b27271d0a9d738719285826f1129ba5869e67649992b4", size = 5998, upload-time = "2026-11-25T02:18:55.597Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/cf/43/aec8c79694348742ae359cf2314b7af3ca5b2e223ad2c7091b4707e68b65/nox_uv-0.8.3.tar.gz", hash = "sha256:18a58e0852978d16aa8544cc1a64401ba92fc6e2d0b39d45f2dec24c1d7d7aab", size = 6426, upload-time = "2026-12-22T03:06:48.847Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/7d/88/e21f8777fb01c76020a13db4a3de896e4885abb6b0d3376301ae65da091e/nox_uv-0.8.2-py3-none-any.whl", hash = "sha256:1d38f18cd0382447b297db0fc0e63178cc370123200af185c5f8e72546045c97", size = 5729, upload-time = "2026-11-25T02:18:54.431Z" },
+    { url = "https://files.pythonhosted.org/packages/a0/6e/b08c475ced03b792e00a5549ceb9d6254bb5d13029d2c106f66c8bb2fedc/nox_uv-0.8.3-py3-none-any.whl", hash = "sha256:91cfcc6573df9ff1965042d02b0fedfe7549609e9316ae4b9c31c72c59ff3ecc", size = 6135, upload-time = "2026-12-22T03:06:48.041Z" },
 ]
 
 [[package]]
@@ -2964,7 +2964,7 @@ requires-dist = [
 dev = [
     { name = "nox", specifier = ">=2026.10.20" },
     { name = "nox-uv", specifier = ">=0.8" },
-    { name = "pydata-sphinx-theme", specifier = ">=0.16" },
+    { name = "pydata-sphinx-theme", specifier = ">=0.16.1" },
     { name = "pytest", specifier = ">=8.3.1" },
     { name = "pytest-astropy", specifier = ">=0.11" },
     { name = "pytest-cov", specifier = ">=6" },
@@ -2980,7 +2980,7 @@ dev = [
     { name = "sunpy", extras = ["map", "net"], specifier = ">=6.1" },
 ]
 docs = [
-    { name = "pydata-sphinx-theme", specifier = ">=0.16" },
+    { name = "pydata-sphinx-theme", specifier = ">=0.16.1" },
     { name = "setuptools", specifier = ">=75.7" },
     { name = "sphinx", specifier = ">=8.2" },
     { name = "sphinx-automodapi", specifier = ">=0.18" },
