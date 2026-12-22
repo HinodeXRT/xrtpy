@@ -57,6 +57,12 @@ def tests(session, test_specifier: nox._parametrize.Param) -> None:
         with_coverage if test_specifier == "with code coverage" else ()
     )
 
+    # Old versions of dependencies emit many deprecation warnings, so don't
+    # turn warnings into errors when testing against them.
+    warning_options: tuple[str, ...] = (
+        ("-W", "default") if test_specifier == "lowest-direct" else ()
+    )
+    
     # nox_uv.session would install the versions in uv.lock before every
     # session, and leftover packages from it can break the lowest-direct one.
     if test_specifier == "lowest-direct":
