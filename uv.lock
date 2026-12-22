@@ -2929,7 +2929,7 @@ requires-dist = [
     { name = "nox", marker = "extra == 'dev'", specifier = ">=2026.10.20" },
     { name = "numpy", specifier = ">=2.2" },
     { name = "pydata-sphinx-theme", marker = "extra == 'docs'", specifier = ">=0.16.1" },
-    { name = "pytest", marker = "extra == 'tests'", specifier = ">=8.3.1" },
+    { name = "pytest", marker = "extra == 'tests'", specifier = ">=9.2" },
     { name = "pytest-astropy", marker = "extra == 'tests'", specifier = ">=0.11" },
     { name = "pytest-cov", marker = "extra == 'tests'", specifier = ">=6" },
     { name = "pytest-xdist", marker = "extra == 'tests'", specifier = ">=3.6.1" },
