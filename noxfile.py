@@ -2,6 +2,7 @@ import pathlib
 import sys
 
 import nox
+import nox_uv
 
 nox.options.default_venv_backend = "uv"
 
@@ -52,16 +53,30 @@ test_specifiers: list = [
 def tests(session, test_specifier: nox._parametrize.Param) -> None:
     """Run tests with pytest."""
 
-    install_options: tuple[str, ...] = (
-        ("--resolution=lowest-direct",) if test_specifier == "lowest-direct" else ()
-    )
-
     pytest_options: tuple[str, ...] = (
         with_coverage if test_specifier == "with code coverage" else ()
     )
 
-    session.install("uv")
-    session.install(".[tests]", *install_options)
+    # nox_uv.session would install the versions in uv.lock before every
+    # session, and leftover packages from it can break the lowest-direct one.
+    if test_specifier == "lowest-direct":
+        session.install(
+            ".",
+            *nox.project.dependency_groups(PYPROJECT, "test"),
+            "--resolution=lowest-direct",
+        )
+    else:
+        session.run_install(
+            "uv",
+            "sync",
+            "--locked",
+            "--no-default-groups",
+            "--group=test",
+            env={
+                "UV_PROJECT_ENVIRONMENT": session.virtualenv.location,
+                "UV_PYTHON": session.virtualenv.location,
+            },
+        )
 
     session.env["MPLBACKEND"] = "Agg"
 
@@ -94,7 +109,7 @@ def lint(session: nox.Session) -> None:
 @nox.session(python=maxpython)
 def typecheck(session: nox.Session) -> None:
     """Perform static type checking with ty."""
-    session.install(".[tests]", *nox.project.dependency_groups(PYPROJECT, "typecheck"))
+    session.install(".", *nox.project.dependency_groups(PYPROJECT, "test", "typecheck"))
     session.run(
         "ty",
         "check",
@@ -123,18 +138,17 @@ sphinx_opts: tuple[str, ...] = (
 )
 
 
-@nox.session(python=docpython)
+@nox_uv.session(python=docpython, uv_groups=["docs"])
 def docs(session):
     """
     Build documentation with Sphinx.
 
     This session may require installation of graphviz.
     """
-    session.install(".[docs]")
     session.run("sphinx-build", *sphinx_opts, *session.posargs)
 
 
-@nox.session(python=docpython, name="docs-no-examples")
+@nox_uv.session(python=docpython, name="docs-no-examples", uv_groups=["docs"])
 def docs_no_examples(session):
     """
     Build documentation with Sphinx without running the gallery examples.
@@ -142,5 +156,4 @@ def docs_no_examples(session):
     This is much faster than the ``docs`` session and needs no data downloads.
     Examples that have not been run before appear without their output.
     """
-    session.install(".[docs]")
     session.run("sphinx-build", *sphinx_opts, "-D", "plot_gallery=0", *session.posargs)

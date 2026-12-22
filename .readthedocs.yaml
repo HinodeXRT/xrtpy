@@ -27,18 +27,15 @@ build:
         fi
         git fetch origin main:refs/remotes/origin/main || true
       fi
+    install:
+    # Installing dependency groups requires pip 25.1 or later.
+    - pip install --upgrade pip
+    - pip install . --group docs
     build:
       html:
       - cd docs && $READTHEDOCS_VIRTUALENV_PATH/bin/python -m sphinx -T -v -b html -d _build/doctrees -D language=$READTHEDOCS_LANGUAGE . $READTHEDOCS_OUTPUT/html
     post_build:
     - echo $'\n'For help deciphering documentation build error messages, see:$'\n\n'\ \ https://xrtpy.readthedocs.io/en/latest/contributing.html#troubleshooting
-
-python:
-  install:
-  - method: pip
-    path: .
-    extra_requirements:
-    - docs
 
 formats:
 - htmlzip
