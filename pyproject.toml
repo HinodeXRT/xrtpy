@@ -158,6 +158,11 @@ doctest_optionflags = [
 ]
 doctest_plus = "enabled"
 faulthandler_timeout = 300
+filterwarnings = [
+  "error",
+  "ignore:FigureCanvasAgg is non-interactive:UserWarning",
+  'ignore:\s*No intensity_uncertainties provided:UserWarning',
+]
 minversion = "9.2"
 norecursedirs = [
   "build",
