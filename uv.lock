@@ -2965,7 +2965,7 @@ dev = [
     { name = "nox", specifier = ">=2026.10.20" },
     { name = "nox-uv", specifier = ">=0.8" },
     { name = "pydata-sphinx-theme", specifier = ">=0.16.1" },
-    { name = "pytest", specifier = ">=8.3.1" },
+    { name = "pytest", specifier = ">=9.2" },
     { name = "pytest-astropy", specifier = ">=0.11" },
     { name = "pytest-cov", specifier = ">=6" },
     { name = "pytest-xdist", specifier = ">=3.6.1" },
@@ -2996,7 +2996,7 @@ nox = [
     { name = "nox-uv", specifier = ">=0.8" },
 ]
 test = [
-    { name = "pytest", specifier = ">=8.3.1" },
+    { name = "pytest", specifier = ">=9.2" },
     { name = "pytest-astropy", specifier = ">=0.11" },
     { name = "pytest-cov", specifier = ">=6" },
     { name = "pytest-xdist", specifier = ">=3.6.1" },

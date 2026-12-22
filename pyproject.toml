@@ -53,7 +53,7 @@ dev = [
   { include-group = "test" },
 ]
 test = [
-  "pytest>=8.3.1",
+  "pytest>=9.2",
   "pytest-astropy>=0.11",
   "pytest-cov>=6",
   "pytest-xdist>=3.6.1",
@@ -113,7 +113,6 @@ build-backend.source-include = [
   "examples/**",
   "licenses/**",
   "noxfile.py",
-  "pytest.ini",
   "typings/**",
 ]
 build-backend.wheel-exclude = [
@@ -148,32 +147,33 @@ src.exclude = [ "xrt_dem_validation/" ]
 environment.extra-paths = [ "typings" ]
 
 [tool.pytest]
-ini_options.testpaths = [ "." ]
-ini_options.norecursedirs = [
-  "*egg-info*",
-  ".*cache*",
-  ".*env",
-  ".[tn]ox",
-  ".cov*",
-  ".git*",
-  ".hypothesis",
-  ".idea",
-  ".jupyter",
-  ".venv",
-  ".vscode",
-  "__pycache__",
-  "_dev",
-  "binder",
-  "build",
-  "changelog",
-  "dist",
-  "docs",
-  "licenses",
-  "node_modules",
-  "tools",
-  "venv",
+addopts = [
+  "--doctest-rst",
+  "-p",
+  "no:unraisableexception",
+  "--arraydiff",
+  "--doctest-ignore-import-errors",
+  "--doctest-continue-on-failure",
 ]
-ini_options.xfail_strict = true
+doctest_optionflags = [
+  "NORMALIZE_WHITESPACE",
+  "FLOAT_CMP",
+  "ELLIPSIS",
+  "IGNORE_EXCEPTION_DETAIL",
+]
+doctest_plus = "enabled"
+faulthandler_timeout = 300
+minversion = "9.2"
+norecursedirs = [
+  "build",
+  "docs/_build",
+  "docs/generated",
+  "examples",
+  "auto_examples",
+  "xrtpy/xrt_dem_iterative/tests/physical_data_testing",
+]
+strict_xfail = true
+testpaths = [ "xrtpy", "docs" ]
 
 [tool.coverage]
 run.source = [ "xrtpy" ]
