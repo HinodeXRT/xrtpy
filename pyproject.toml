@@ -144,8 +144,6 @@ environment.extra-paths = [ "typings" ]
 [tool.pytest]
 addopts = [
   "--doctest-rst",
-  "-p",
-  "no:unraisableexception",
   "--arraydiff",
   "--doctest-ignore-import-errors",
   "--doctest-continue-on-failure",
