@@ -151,7 +151,6 @@ doctest_optionflags = [
   "NORMALIZE_WHITESPACE",
   "FLOAT_CMP",
   "ELLIPSIS",
-  "IGNORE_EXCEPTION_DETAIL",
 ]
 doctest_plus = "enabled"
 faulthandler_timeout = 300
