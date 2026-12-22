@@ -144,30 +144,32 @@ environment.extra-paths = [ "typings" ]
 [tool.pytest]
 addopts = [
   "--doctest-rst",
-  "-p",
-  "no:unraisableexception",
-  "--arraydiff",
-  "--doctest-ignore-import-errors",
   "--doctest-continue-on-failure",
 ]
 doctest_optionflags = [
   "NORMALIZE_WHITESPACE",
   "FLOAT_CMP",
   "ELLIPSIS",
-  "IGNORE_EXCEPTION_DETAIL",
 ]
 doctest_plus = "enabled"
 faulthandler_timeout = 300
+filterwarnings = [
+  "error",
+  "ignore:FigureCanvasAgg is non-interactive:UserWarning",
+  'ignore:\s*No intensity_uncertainties provided:UserWarning',
+  # parfive, which sunpy uses to download files, doesn't close its event loops
+  "ignore:unclosed <socket.socket .*family=1,:ResourceWarning",
+  "ignore:unclosed event loop:ResourceWarning",
+]
 minversion = "9.2"
 norecursedirs = [
   "build",
   "docs/_build",
   "docs/generated",
   "examples",
-  "auto_examples",
   "xrtpy/xrt_dem_iterative/tests/physical_data_testing",
 ]
-strict_xfail = true
+strict = true
 testpaths = [ "xrtpy", "docs" ]
 
 [tool.coverage]
