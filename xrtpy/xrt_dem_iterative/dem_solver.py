@@ -36,14 +36,14 @@ class XRTDEMIterative:
         "Al-mesh", "Be-thin"). Must correspond one-to-one with the
         temperature_responses argument.
     observed_intensities : array-like
-        Observed intensities for each filter channel. Units are DN/s/pix.
+        Observed intensities for each filter channel. Units are :math:`\\mathrm{DN\\,s^{-1}\\,pix^{-1}}`.
     temperature_responses : list
         List of TemperatureResponseFundamental objects matching the filters.
-        Units are DN s^-1 pix^-1 cm^5. These can be created using
+        Units are :math:`\\mathrm{DN\\,s^{-1}\\,pix^{-1}\\,cm^{5}}`. These can be created using
         xrtpy.response.tools.generate_temperature_responses().
     intensity_uncertainties : array-like, optional
         Uncertainties in the observed intensities. If None, a default model
-        is used: max(0.03 * intensity, 2 DN/s/pix).
+        is used: max(0.03 * intensity, 2 :math:`\\mathrm{DN\\,s^{-1}\\,pix^{-1}}`).
     minimum_bound_temperature : float,  optional
         Minimum value of the log10(T) grid. Default is 5.5.
     maximum_bound_temperature : float,  optional
@@ -93,7 +93,7 @@ class XRTDEMIterative:
         response temperature ranges for all filters provided.
 
         - If ``intensity_uncertainties`` is not provided, a model-based uncertainty estimate is used:
-        max(0.03 * observed_intensity, 2 DN/s/pix), as in the IDL original.
+        max(0.03 * observed_intensity, 2 :math:`\\mathrm{DN\\,s^{-1}\\,pix^{-1}}`), as in the IDL original.
 
         - Default XRT filter names include:
         Al-mesh, Al-poly, C-poly, Ti-poly, Be-thin, Be-med, Al-med, Al-thick, Be-thick,
@@ -381,7 +381,7 @@ class XRTDEMIterative:
         Returns
         -------
         `~astropy.units.Quantity`
-            Intensities in DN/s/pix for each filter channel.
+            Intensities in :math:`\\mathrm{DN\\,s^{-1}\\,pix^{-1}}` for each filter channel.
             Where "pix" means a one-arcsecond, full-resolution XRT pixel.
         """
         return self._observed_intensities * (u.DN / u.s)
@@ -403,7 +403,7 @@ class XRTDEMIterative:
     @property
     def response_values(self):
         """
-        List of response values (DN cm^5 / pix / s) for each filter.
+        List of response values (:math:`\\mathrm{DN\\,s^{-1}\\,pix^{-1}\\,cm^{5}}`) for each filter.
         """
         return [r.response for r in self.responses]
 
@@ -431,7 +431,7 @@ class XRTDEMIterative:
     @property
     def min_observational_uncertainty(self):
         """
-        Default - Minimum absolute observational intensity uncertainty applied to DN/s/pix when intensity uncertainty is not provided.
+        Default - Minimum absolute observational intensity uncertainty applied to :math:`\\mathrm{DN\\,s^{-1}\\,pix^{-1}}` when intensity uncertainty is not provided.
         """
         return 2 * (u.DN / u.s)
 
@@ -451,12 +451,12 @@ class XRTDEMIterative:
         If the user supplied intensity_uncertainties, those values are returned.
         Otherwise a default model is used:
 
-            sigma = max(0.03 * intensity, 2 DN/s/pix)
+            sigma = max(0.03 * intensity, 2 :math:`\\mathrm{DN\\,s^{-1}\\,pix^{-1}}`)
 
         This behavior mirrors the default uncertainty logic of the IDL routine
         :file:`xrt_dem_iterative2.pro`.
 
-        Intensity uncertainties are in DN/s for each filter.
+        Intensity uncertainties are in :math:`\\mathrm{DN\\,s^{-1}}` for each filter.
 
         For details, see:
         https://hesperia.gsfc.nasa.gov/ssw/hinode/xrt/idl/util/xrt_dem_iterative2.pro
@@ -581,7 +581,7 @@ class XRTDEMIterative:
 
         Notes
         -----
-        - Response units (from XRTpy) are DN s^-1 pix^-1 cm^5.
+        - Response units (from XRTpy) are :math:`\\mathrm{DN\\,s^{-1}\\,pix^{-1}\\,cm^{5}}`.
         - Output matrix has shape (n_filters, n_temperatures).
         - Rows correspond to filters; columns correspond to temperature bins.
 
@@ -633,7 +633,7 @@ class XRTDEMIterative:
         """
         Response matrix (n_filters x n_temperatures) after interpolation.
 
-        Units: DN s^-1 pix^-1 cm⁵ per emission measure.
+        Units: :math:`\\mathrm{DN\\,s^{-1}\\,pix^{-1}\\,cm^{5}}` per emission measure.
 
         Equivalent to ``Res_Mat`` in IDL's :file:`xrt_dem_iterative2.pro`.
 
@@ -664,7 +664,7 @@ class XRTDEMIterative:
             log10(DEM(T)) = 1.0  for all temperature bins
 
         which corresponds to DEM(T) = 10 in the solver's scaled units, i.e.
-        10 * normalization_factor = 1e22 cm^-5 K^-1 with the default
+        10 * normalization_factor = 1e22 :math:`\\mathrm{cm^{-5}\\,K^{-1}}` with the default
         normalization. This reproduces the IDL initial condition exactly.
 
         Parameters
@@ -963,24 +963,24 @@ class XRTDEMIterative:
         logT : ndarray (n_T,)
             log10 temperature grid [K].
         dem : ndarray (n_T,)
-            Best-fit DEM(T) in physical units [cm^-5 K^-1].
+            Best-fit DEM(T) in physical units [:math:`\\mathrm{cm^{-5}\\,K^{-1}}`].
         chisq : float
             Chi-square of the base fit (sum of squared residuals).
         modeled_intensities : ndarray (n_channels,)
-            Best-fit modeled intensities in [DN s^-1 pix^-1].
+            Best-fit modeled intensities in [:math:`\\mathrm{DN\\,s^{-1}\\,pix^{-1}}`].
 
         Monte Carlo products
         --------------------
         mc_dem : ndarray (N+1, n_T)
             DEM curves for base (row 0) and each Monte Carlo run (rows 1..N),
-            in physical units [cm^-5 K^-1].
+            in physical units [:math:`\\mathrm{cm^{-5}\\,K^{-1}}`].
         mc_chisq : ndarray (N+1,)
             Chi-square values for base (index 0) and each MC run.
         mc_base_obs : ndarray (N+1, n_channels)
-            Observed intensities [DN s^-1 pix^-1] for base + each MC run.
+            Observed intensities [:math:`\\mathrm{DN\\,s^{-1}\\,pix^{-1}}`] for base + each MC run.
             Row 0 = original observation; rows 1..N = perturbed.
         mc_mod_obs : ndarray (N+1, n_channels)
-            Modeled intensities [DN s^-1 pix^-1] corresponding to mc_dem.
+            Modeled intensities [:math:`\\mathrm{DN\\,s^{-1}\\,pix^{-1}}`] corresponding to mc_dem.
         """
 
         # Validate inputs (IDL: argument checks near top)
