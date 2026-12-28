@@ -60,6 +60,12 @@ def tests(session, test_specifier: nox._parametrize.Param) -> None:
         with_coverage if test_specifier == "with code coverage" else ()
     )
 
+    # Old versions of dependencies emit many deprecation warnings, so don't
+    # turn warnings into errors when testing against them.
+    warning_options: tuple[str, ...] = (
+        ("-W", "default") if test_specifier == "lowest-direct" else ()
+    )
+
     session.install("uv")
     session.install(".[tests]", *install_options)
 
@@ -73,6 +79,7 @@ def tests(session, test_specifier: nox._parametrize.Param) -> None:
     session.run(
         *pytest_command,
         *pytest_options,
+        *warning_options,
         *doctest_options,
         *session.posargs,
     )

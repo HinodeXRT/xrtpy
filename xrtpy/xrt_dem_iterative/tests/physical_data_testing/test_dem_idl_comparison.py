@@ -48,6 +48,11 @@ from .utils_sav_io import (
     load_idl_sav,
 )
 
+# Some of the observations have intensities above this limit.
+pytestmark = pytest.mark.filterwarnings(
+    r"ignore:\s*One or more observed intensities are >= 2500 DN:UserWarning"
+)
+
 # ---------------------------------------------------------------------------
 # Tolerances
 # ---------------------------------------------------------------------------
