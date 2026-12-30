@@ -35,24 +35,46 @@ bibliography: paper.bib
 
 # Summary
 
-The Sun's outer atmosphere, the corona, contains plasma at a wide range of temperatures, from below one million to more than ten million kelvin. Knowing how much plasma exists at each temperature helps scientists understand how the corona is heated and what drives solar flares and other solar activity. This distribution of plasma with temperature is called the differential emission measure (DEM). It cannot be observed directly, so we estimate it from soft X-ray images taken through several filters, each sensitive to a different range of temperatures.
+# Summary
 
-The X-Ray Telescope (XRT) [@Golub:2007] on the Hinode spacecraft [@Kosugi:2007] has taken such images since 2006. XRTpy is an open-source Python package for analyzing XRT data [@Velasquez2024]. This paper presents `XRTDEMIterative`, the DEM solver introduced in XRTpy v0.6.0. It is a Python implementation of `xrt_dem_iterative2.pro`, a routine long used by the XRT community in the Interactive Data Language (IDL).
+The Sun's outer atmosphere, the corona, contains plasma spanning a wide range of temperatures, from below one million to more than ten million kelvin. Knowing how much plasma exists at each temperature helps scientists understand how the corona is heated and what drives solar flares and other solar activity. This temperature distribution—known as the differential emission measure (DEM)—cannot be observed directly. Instead, it is reconstructed from soft X-ray images taken through multiple filters, each sensitive to a different temperature range.
 
-Given the intensities measured in a set of XRT filters and the matching temperature responses, the solver describes the DEM as a smooth spline curve. It adjusts that curve by least-squares fitting until the predicted intensities best match the observed ones. Optional Monte Carlo runs repeat the fit with intensities varied within their uncertainties, showing how well the data constrain the solution at each temperature.
+The X-Ray Telescope (XRT) [@Golub:2007] aboard the Hinode spacecraft [@Kosugi:2007] has captured these observations since 2006. XRTpy is an open-source Python package for analyzing Hinode/XRT data [@Velasquez2024]. This paper introduces `XRTDEMIterative`, a DEM solver added in XRTpy v0.6.0. It provides a Python implementation of `xrt_dem_iterative2.pro`, a widely used routine from the SolarSoft Interactive Data Language (IDL) library.
+
+Given observed intensities across a set of XRT filters and their corresponding temperature responses, `XRTDEMIterative` models the DEM as a smooth spline curve and uses least-squares forward-fitting to match the observations. Optional Monte Carlo iterations repeat the fit while varying intensities within their measurement uncertainties, showing how well the data constrain the solution at each temperature. Integrating this solver into XRTpy maintains continuity with established XRT analysis methods while improving the accessibility and reproducibility of coronal thermal diagnostics in the open-source Python heliophysics ecosystem.
+
+
 
 # Statement of need
+# Statement of need
 
-DEM analysis is a standard way to study the temperature structure of the corona, and XRT's nine X-ray filters make it well suited to this work [@Weber:2004]. Until now, the established DEM routine for XRT, `xrt_dem_iterative2.pro`, was only available through SolarSoft, a library that runs in IDL. IDL is proprietary and requires a paid license, which limits who can run the analysis and makes results harder to reproduce.
+Determining the thermal structure of the solar corona is essential for studying coronal heating, active region evolution, and solar flares. XRT's nine X-ray filters cover a wide range of temperature sensitivities, making the instrument well suited for this work [@Weber:2004]. Earlier versions of XRTpy could compute instrumental temperature response functions and estimate coronal temperatures using the filter-ratio method [@Velasquez2024]. However, the filter-ratio method assumes the plasma has a single temperature, whereas coronal structures often contain plasma at multiple temperatures along the line of sight—requiring full DEM analysis.
 
-Earlier versions of XRTpy could estimate coronal temperature from the ratio of two filters, but that method assumes the plasma has a single temperature. Studying plasma at many temperatures meant leaving Python and finishing the analysis in IDL.
+Until now, the established DEM routine for XRT, `xrt_dem_iterative2.pro`, was only available through SolarSoft in IDL. Because IDL is proprietary and requires a paid license, it limits who can run the analysis, makes results harder to reproduce, and forced Python users to leave their workflow and finish their analysis in IDL.
 
-`XRTDEMIterative` removes that step. Users can calculate XRT temperature responses, solve for the DEM, and estimate its uncertainty within one open-source Python package. It is intended for solar physicists who use XRT data, including students and researchers without access to IDL, and for current users of the IDL routine who want to move their work to Python. Because XRTpy builds on the wider scientific Python ecosystem, including SunPy [@SunPy:2020], DEM results can be used directly in existing Python workflows.
+`XRTDEMIterative` removes that barrier. Users can now compute XRT temperature responses, reconstruct the DEM, and estimate its uncertainty within a single open-source Python package. It is intended for solar physicists working with XRT data—including students and researchers without access to IDL, as well as current IDL users migrating their workflows to Python. Because XRTpy builds on the wider scientific Python ecosystem, including SunPy [@SunPy:2020], DEM results integrate directly into existing Python workflows and support interoperability with complementary heliophysics tools.
+
 
 
 # State of the field
 
-<!-- Other DEM tools, and why this was built in XRTpy. -->
+
+
+Several open-source Python tools can already estimate DEMs. `demregpy` implements the regularized inversion method of @Hannah:2012. EMToolKit [@EMToolKit] is a framework for calculating and visualizing DEMs, and includes the method of @Plowman:2020. SunKit-DEM [@sunkit-dem] defines a common interface for DEM methods, but it is currently unmaintained and provides little functionality for computing DEMs itself.
+
+None of these packages provides the method in `xrt_dem_iterative2.pro`, which is widely used for XRT analysis and has been available only in IDL. This matters because DEM results depend on the method and its assumptions [@DelZanna:2018]. Researchers who want to reproduce or extend earlier XRT studies in Python need this specific method, not only a general DEM solver. `XRTDEMIterative` fills that gap and complements the existing tools by giving users another method for comparison.
+
+We added the solver to XRTpy, rather than contributing it to one of these packages or creating a new one, because it depends closely on XRT's filter definitions and temperature responses, which XRTpy already provides. This also lets users carry out the full analysis, from instrument response to DEM, in one tested package maintained by members of the XRT team.
+
+# State of the field
+
+Reconstructing a DEM is an ill-posed inverse problem, meaning multiple numerical approaches have been developed—including spline-based forward fitting [@Weber:2004], regularized inversion [@Hannah:2012], and sparse inversion [@Cheung:2015]. Because these methods differ in their assumptions and treatment of uncertainties, DEM results depend on the chosen algorithm [@DelZanna:2018].
+
+Several open-source Python tools already exist for DEM analysis. `demregpy` implements the regularized inversion method of @Hannah:2012, while `EMToolKit` [@EMToolKit] provides a framework for calculating and visualizing DEMs that includes the method of @Plowman:2020. `sunkit-dem` [@sunkit-dem] focuses on defining a common interface for DEM methods within the SunPy ecosystem rather than providing built-in solvers.
+
+None of these packages implements the spline-based forward-fitting method of `xrt_dem_iterative2.pro`, which is widely used for XRT analysis and was previously available only in IDL. Researchers who want to reproduce or extend earlier XRT studies in Python need this specific method—not just a general DEM solver. `XRTDEMIterative` fills that gap, with emphasis on numerical verification against the original IDL routine, while complementing existing Python tools by giving users another method for comparison.
+
+We added the solver directly to XRTpy rather than creating a standalone package or contributing it elsewhere because it depends closely on XRT's filter definitions and temperature responses, which XRTpy already provides. This allows users to run the full workflow—from instrument response to DEM—within a single tested package maintained by members of the XRT team.
 
 # Software design
 
