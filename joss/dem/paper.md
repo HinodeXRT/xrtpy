@@ -43,7 +43,12 @@ Given the intensities measured in a set of XRT filters and the matching temperat
 
 # Statement of need
 
-<!-- The problem, who it's for, and why IDL-only is a barrier. -->
+DEM analysis is a standard way to study the temperature structure of the corona, and XRT's nine X-ray filters make it well suited to this work [@Weber:2004]. Until now, the established DEM routine for XRT, `xrt_dem_iterative2.pro`, was only available through SolarSoft, a library that runs in IDL. IDL is proprietary and requires a paid license, which limits who can run the analysis and makes results harder to reproduce.
+
+Earlier versions of XRTpy could estimate coronal temperature from the ratio of two filters, but that method assumes the plasma has a single temperature. Studying plasma at many temperatures meant leaving Python and finishing the analysis in IDL.
+
+`XRTDEMIterative` removes that step. Users can calculate XRT temperature responses, solve for the DEM, and estimate its uncertainty within one open-source Python package. It is intended for solar physicists who use XRT data, including students and researchers without access to IDL, and for current users of the IDL routine who want to move their work to Python. Because XRTpy builds on the wider scientific Python ecosystem, including SunPy [@SunPy:2020], DEM results can be used directly in existing Python workflows.
+
 
 # State of the field
 
