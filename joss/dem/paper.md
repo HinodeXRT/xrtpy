@@ -78,7 +78,19 @@ We added the solver directly to XRTpy rather than creating a standalone package 
 
 # Software design
 
-<!-- Main design choices and trade-offs, and differences from IDL. -->
+The DEM solver is implemented through the `XRTDEMIterative` class in the `xrtpy.xrt_dem_iterative` subpackage. It follows the forward-fitting methodology of `xrt_dem_iterative2.pro`, but is not a line-by-line translation. We preserved the core elements of the method—including the uniform $\log_{10}(T)$ grid, flat initial DEM, and default intensity uncertainties—while replacing IDL-specific dependencies with maintained, open-source Python libraries. This makes the solver easier to install, test, and extend, while acknowledging that numerical results can differ slightly from IDL.
+
+The observed intensity $I_i$ in the $i$th filter channel is related to the DEM through the filter's temperature response $R_i(T)$:
+
+$$
+I_i = \int R_i(T)\,\mathrm{DEM}(T)\,dT.
+$$
+
+Because there are typically far more temperature bins than filters, inverting this equation has no unique solution. `XRTDEMIterative` handles this by parameterizing $\log_{10}(\mathrm{DEM})$ as a smooth spline with a small number of adjustable knots: one fewer than the number of filters, up to seven. This guarantees a positive, smooth DEM at the cost of not resolving fine temperature structure. 
+
+The spline knots are optimized via nonlinear least-squares fitting using `lmfit` [@lmfit] in place of IDL's `MPFIT`, and the spline itself uses SciPy's natural `CubicSpline` [@SciPy:2020] rather than IDL's tension spline. Together with minor differences between XRTpy and SolarSoft temperature responses, these choices are the main known sources of disagreement—primarily in temperature ranges that are poorly constrained by the observations—and are documented in the package.
+
+By design, temperature responses are passed to `XRTDEMIterative` as XRTpy objects rather than computed internally, allowing users to inspect responses and select the observation date and abundance model before fitting. When Monte Carlo runs are requested to propagate measurement uncertainties, every individual solution is stored rather than just summary statistics, so users can inspect the full spread of results. The repository also includes 162 synthetic DEMs with known solutions, alongside IDL and XRTpy outputs and comparison scripts for verification.
 
 # Research impact statement
 
