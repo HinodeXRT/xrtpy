@@ -490,7 +490,7 @@ class EffectiveAreaFundamental:
         ]
 
         # Snell's law
-        sin_a = (n_o * np.sin(incidence_angle)) / index
+        sin_a = (n_o * np.sin(incidence_angle)) / np.array(index)
 
         cos_a = 1
 

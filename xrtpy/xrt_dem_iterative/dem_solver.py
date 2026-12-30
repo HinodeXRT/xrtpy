@@ -322,7 +322,9 @@ class XRTDEMIterative:
         if np.any(self._observed_intensities < 0):
             bad = self._observed_intensities < 0
             bad_channels = [
-                ch for ch, m in zip(self.observed_channel, bad, strict=False) if m
+                ch
+                for ch, m in zip(self.observed_channel, bad.tolist(), strict=False)
+                if m
             ]
             bad_values = self._observed_intensities[bad]
 
@@ -342,7 +344,9 @@ class XRTDEMIterative:
         if np.any(self._observed_intensities >= 2500):
             bad = self._observed_intensities >= 2500
             bad_channels = [
-                ch for ch, m in zip(self.observed_channel, bad, strict=False) if m
+                ch
+                for ch, m in zip(self.observed_channel, bad.tolist(), strict=False)
+                if m
             ]
             bad_values = self._observed_intensities[bad]
 
