@@ -338,11 +338,12 @@ copybutton_prompt_is_regexp = True
 
 # Annotations like `Annotated[u.Quantity, u.cm**2]`, or the equivalent
 # `u.Quantity[u.cm**2]`, are typing.Annotated objects, which autodoc renders
-# as `Annotated[Quantity, Unit("cm2")]`.
+# as `Annotated[Quantity, Unit("cm2")]`, or as
+# `Annotated[Quantity, Unit(dimensionless)]` for dimensionless quantities.
 _ANNOTATED_QUANTITY = re.compile(
     r"~?(?:typing\.)?Annotated\["
     r"~?(?:astropy\.units\.(?:quantity\.)?)?Quantity, "
-    r"Unit\(\"([^\"]*)\"\)\]"
+    r"Unit\((?:\"([^\"]*)\"|dimensionless)\)\]"
 )
 
 
@@ -351,19 +352,21 @@ def _readable_quantity_annotations(
 ):
     """
     Render ``Annotated[Quantity, Unit("X")]`` as ``Quantity['X']``, with the
-    unit in Unicode (e.g., ``Quantity['cm³ ph Å⁻¹ s⁻¹ sr⁻¹']``).
+    unit in Unicode (e.g., ``Quantity['cm³ ph Å⁻¹ s⁻¹ sr⁻¹']``), and
+    ``Annotated[Quantity, Unit(dimensionless)]`` as
+    ``Quantity['dimensionless']``.
     """
+
+    def _replacement(match: re.Match[str]) -> str:
+        # The group is None for Unit(dimensionless), which has no quotes.
+        unit = match.group(1)
+        name = u.Unit(unit).to_string("unicode") if unit else "dimensionless"
+        return f"~astropy.units.Quantity['{name}']"
 
     def _rewrite(text: str | None) -> str | None:
         if not text:
             return text
-        return _ANNOTATED_QUANTITY.sub(
-            lambda match: (
-                "~astropy.units.Quantity"
-                f"['{u.Unit(match.group(1)).to_string('unicode')}']"
-            ),
-            text,
-        )
+        return _ANNOTATED_QUANTITY.sub(_replacement, text)
 
     return _rewrite(signature), _rewrite(return_annotation)
 
