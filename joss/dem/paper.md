@@ -92,9 +92,12 @@ The spline knots are optimized via nonlinear least-squares fitting using `lmfit`
 
 By design, temperature responses are passed to `XRTDEMIterative` as XRTpy objects rather than computed internally, allowing users to inspect responses and select the observation date and abundance model before fitting. When Monte Carlo runs are requested to propagate measurement uncertainties, every individual solution is stored rather than just summary statistics, so users can inspect the full spread of results. The repository also includes 162 synthetic DEMs with known solutions, alongside IDL and XRTpy outputs and comparison scripts for verification.
 
+
 # Research impact statement
 
-<!-- Evidence of real use, plus the 162-DEM validation. -->
+XRTpy is already used in published solar physics research. @Cranmer:2026 used its temperature responses to test theories of coronal heating, and @Sand:2026 used it to analyze XRT observations of a hot ultraviolet burst. @Xie:2025a used its effective areas in a DEM study of a solar flare, and @Xie:2025b used its image deconvolution and filter-ratio tools to study plasma flows above a filament eruption. These studies relied on XRT responses, temperature diagnostics, or DEMs—capabilities that `XRTDEMIterative` now brings together in one open-source package.
+
+To verify the solver's reliability, we tested it on a suite of 162 synthetic DEMs with known solutions—spanning single-peaked and multipeaked distributions of varying widths and peak temperatures—using simulated intensities across 14 XRT filter channels. For each case, we ran a baseline reconstruction and 1,000 Monte Carlo realizations in both Python and IDL. In v0.6.0, the best fit reproduced the input intensities with $\chi^2 < 1$ in 117 of the 162 cases. The synthetic datasets, IDL outputs, and comparison scripts are included in the repository so others can reproduce these tests or benchmark other DEM methods.
 
 # AI usage disclosure
 
